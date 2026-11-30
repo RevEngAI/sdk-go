@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DecompLines** | **[]int32** |  | 
+**FunctionAddressSpace** | Pointer to **string** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** |  | 
 **FunctionName** | **string** |  | 
 **FunctionVaddr** | **int64** |  | 
@@ -59,6 +60,31 @@ SetDecompLines sets DecompLines field to given value.
 `func (o *FunctionUsage) UnsetDecompLines()`
 
 UnsetDecompLines ensures that no value is present for DecompLines, not even an explicit nil
+### GetFunctionAddressSpace
+
+`func (o *FunctionUsage) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *FunctionUsage) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *FunctionUsage) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *FunctionUsage) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
+
 ### GetFunctionId
 
 `func (o *FunctionUsage) GetFunctionId() int64`

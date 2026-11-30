@@ -23,6 +23,8 @@ type IndirectCallSite struct {
 	// Vaddr of the indirect call instruction.
 	InstVaddr int64 `json:"inst_vaddr"`
 	IsExternal bool `json:"is_external"`
+	// The target's address space. Absent for the binary's primary address space.
+	TargetAddressSpace *string `json:"target_address_space,omitempty"`
 	TargetName *string `json:"target_name,omitempty"`
 	// Resolved call target vaddr.
 	TargetVaddr int64 `json:"target_vaddr"`
@@ -131,6 +133,38 @@ func (o *IndirectCallSite) SetIsExternal(v bool) {
 	o.IsExternal = v
 }
 
+// GetTargetAddressSpace returns the TargetAddressSpace field value if set, zero value otherwise.
+func (o *IndirectCallSite) GetTargetAddressSpace() string {
+	if o == nil || IsNil(o.TargetAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.TargetAddressSpace
+}
+
+// GetTargetAddressSpaceOk returns a tuple with the TargetAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IndirectCallSite) GetTargetAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.TargetAddressSpace) {
+		return nil, false
+	}
+	return o.TargetAddressSpace, true
+}
+
+// HasTargetAddressSpace returns a boolean if a field has been set.
+func (o *IndirectCallSite) HasTargetAddressSpace() bool {
+	if o != nil && !IsNil(o.TargetAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetTargetAddressSpace gets a reference to the given string and assigns it to the TargetAddressSpace field.
+func (o *IndirectCallSite) SetTargetAddressSpace(v string) {
+	o.TargetAddressSpace = &v
+}
+
 // GetTargetName returns the TargetName field value if set, zero value otherwise.
 func (o *IndirectCallSite) GetTargetName() string {
 	if o == nil || IsNil(o.TargetName) {
@@ -202,6 +236,9 @@ func (o IndirectCallSite) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["inst_vaddr"] = o.InstVaddr
 	toSerialize["is_external"] = o.IsExternal
+	if !IsNil(o.TargetAddressSpace) {
+		toSerialize["target_address_space"] = o.TargetAddressSpace
+	}
 	if !IsNil(o.TargetName) {
 		toSerialize["target_name"] = o.TargetName
 	}
@@ -254,6 +291,7 @@ func (o *IndirectCallSite) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "callee_function_id")
 		delete(additionalProperties, "inst_vaddr")
 		delete(additionalProperties, "is_external")
+		delete(additionalProperties, "target_address_space")
 		delete(additionalProperties, "target_name")
 		delete(additionalProperties, "target_vaddr")
 		o.AdditionalProperties = additionalProperties

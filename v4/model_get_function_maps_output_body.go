@@ -19,9 +19,11 @@ var _ MappedNullable = &GetFunctionMapsOutputBody{}
 
 // GetFunctionMapsOutputBody struct for GetFunctionMapsOutputBody
 type GetFunctionMapsOutputBody struct {
+	// Function ID (as a string key) to address space, for functions outside the primary space only. Omitted when every function is in the primary space.
+	AddressSpaceMap map[string]string `json:"address_space_map,omitempty"`
 	// Function ID (as a string key) to virtual address, for every function in the analysis's binary.
 	FunctionMap map[string]int64 `json:"function_map"`
-	// Virtual address (as a string key) to function ID — the inverse of function_map.
+	// Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.
 	InverseFunctionMap map[string]int64 `json:"inverse_function_map"`
 	// Virtual address (as a string key) to mangled function name. Empty string for a function with no mangled name.
 	NameMap map[string]string `json:"name_map"`
@@ -48,6 +50,38 @@ func NewGetFunctionMapsOutputBody(functionMap map[string]int64, inverseFunctionM
 func NewGetFunctionMapsOutputBodyWithDefaults() *GetFunctionMapsOutputBody {
 	this := GetFunctionMapsOutputBody{}
 	return &this
+}
+
+// GetAddressSpaceMap returns the AddressSpaceMap field value if set, zero value otherwise.
+func (o *GetFunctionMapsOutputBody) GetAddressSpaceMap() map[string]string {
+	if o == nil || IsNil(o.AddressSpaceMap) {
+		var ret map[string]string
+		return ret
+	}
+	return o.AddressSpaceMap
+}
+
+// GetAddressSpaceMapOk returns a tuple with the AddressSpaceMap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetFunctionMapsOutputBody) GetAddressSpaceMapOk() (map[string]string, bool) {
+	if o == nil || IsNil(o.AddressSpaceMap) {
+		return map[string]string{}, false
+	}
+	return o.AddressSpaceMap, true
+}
+
+// HasAddressSpaceMap returns a boolean if a field has been set.
+func (o *GetFunctionMapsOutputBody) HasAddressSpaceMap() bool {
+	if o != nil && !IsNil(o.AddressSpaceMap) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddressSpaceMap gets a reference to the given map[string]string and assigns it to the AddressSpaceMap field.
+func (o *GetFunctionMapsOutputBody) SetAddressSpaceMap(v map[string]string) {
+	o.AddressSpaceMap = v
 }
 
 // GetFunctionMap returns the FunctionMap field value
@@ -132,6 +166,9 @@ func (o GetFunctionMapsOutputBody) MarshalJSON() ([]byte, error) {
 
 func (o GetFunctionMapsOutputBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AddressSpaceMap) {
+		toSerialize["address_space_map"] = o.AddressSpaceMap
+	}
 	toSerialize["function_map"] = o.FunctionMap
 	toSerialize["inverse_function_map"] = o.InverseFunctionMap
 	toSerialize["name_map"] = o.NameMap
@@ -180,6 +217,7 @@ func (o *GetFunctionMapsOutputBody) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address_space_map")
 		delete(additionalProperties, "function_map")
 		delete(additionalProperties, "inverse_function_map")
 		delete(additionalProperties, "name_map")

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Message** | Pointer to **string** |  | [optional] 
 **ToolCallId** | Pointer to **string** |  | [optional] 
+**Updated** | Pointer to [**[]EntityUpdate**](EntityUpdate.md) |  | [optional] 
 
 ## Methods
 
@@ -76,6 +77,41 @@ SetToolCallId sets ToolCallId field to given value.
 
 HasToolCallId returns a boolean if a field has been set.
 
+### GetUpdated
+
+`func (o *ToolCallProgressData) GetUpdated() []EntityUpdate`
+
+GetUpdated returns the Updated field if non-nil, zero value otherwise.
+
+### GetUpdatedOk
+
+`func (o *ToolCallProgressData) GetUpdatedOk() (*[]EntityUpdate, bool)`
+
+GetUpdatedOk returns a tuple with the Updated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpdated
+
+`func (o *ToolCallProgressData) SetUpdated(v []EntityUpdate)`
+
+SetUpdated sets Updated field to given value.
+
+### HasUpdated
+
+`func (o *ToolCallProgressData) HasUpdated() bool`
+
+HasUpdated returns a boolean if a field has been set.
+
+### SetUpdatedNil
+
+`func (o *ToolCallProgressData) SetUpdatedNil(b bool)`
+
+ SetUpdatedNil sets the value for Updated to be an explicit nil
+
+### UnsetUpdated
+`func (o *ToolCallProgressData) UnsetUpdated()`
+
+UnsetUpdated ensures that no value is present for Updated, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

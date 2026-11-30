@@ -14,61 +14,88 @@ import (
 	"fmt"
 )
 
-// checks if the AnalysisFunctions type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &AnalysisFunctions{}
+// checks if the VaddrRange type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &VaddrRange{}
 
-// AnalysisFunctions struct for AnalysisFunctions
-type AnalysisFunctions struct {
-	// The functions associated with the analysis
-	Functions []Function `json:"functions"`
+// VaddrRange struct for VaddrRange
+type VaddrRange struct {
+	// First address after the range.
+	End int64 `json:"end"`
+	// First address in the range.
+	Start int64 `json:"start"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _AnalysisFunctions AnalysisFunctions
+type _VaddrRange VaddrRange
 
-// NewAnalysisFunctions instantiates a new AnalysisFunctions object
+// NewVaddrRange instantiates a new VaddrRange object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnalysisFunctions(functions []Function) *AnalysisFunctions {
-	this := AnalysisFunctions{}
-	this.Functions = functions
+func NewVaddrRange(end int64, start int64) *VaddrRange {
+	this := VaddrRange{}
+	this.End = end
+	this.Start = start
 	return &this
 }
 
-// NewAnalysisFunctionsWithDefaults instantiates a new AnalysisFunctions object
+// NewVaddrRangeWithDefaults instantiates a new VaddrRange object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewAnalysisFunctionsWithDefaults() *AnalysisFunctions {
-	this := AnalysisFunctions{}
+func NewVaddrRangeWithDefaults() *VaddrRange {
+	this := VaddrRange{}
 	return &this
 }
 
-// GetFunctions returns the Functions field value
-func (o *AnalysisFunctions) GetFunctions() []Function {
+// GetEnd returns the End field value
+func (o *VaddrRange) GetEnd() int64 {
 	if o == nil {
-		var ret []Function
+		var ret int64
 		return ret
 	}
 
-	return o.Functions
+	return o.End
 }
 
-// GetFunctionsOk returns a tuple with the Functions field value
+// GetEndOk returns a tuple with the End field value
 // and a boolean to check if the value has been set.
-func (o *AnalysisFunctions) GetFunctionsOk() ([]Function, bool) {
+func (o *VaddrRange) GetEndOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Functions, true
+	return &o.End, true
 }
 
-// SetFunctions sets field value
-func (o *AnalysisFunctions) SetFunctions(v []Function) {
-	o.Functions = v
+// SetEnd sets field value
+func (o *VaddrRange) SetEnd(v int64) {
+	o.End = v
 }
 
-func (o AnalysisFunctions) MarshalJSON() ([]byte, error) {
+// GetStart returns the Start field value
+func (o *VaddrRange) GetStart() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.Start
+}
+
+// GetStartOk returns a tuple with the Start field value
+// and a boolean to check if the value has been set.
+func (o *VaddrRange) GetStartOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Start, true
+}
+
+// SetStart sets field value
+func (o *VaddrRange) SetStart(v int64) {
+	o.Start = v
+}
+
+func (o VaddrRange) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -76,9 +103,10 @@ func (o AnalysisFunctions) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o AnalysisFunctions) ToMap() (map[string]interface{}, error) {
+func (o VaddrRange) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["functions"] = o.Functions
+	toSerialize["end"] = o.End
+	toSerialize["start"] = o.Start
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -87,12 +115,13 @@ func (o AnalysisFunctions) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *AnalysisFunctions) UnmarshalJSON(data []byte) (err error) {
+func (o *VaddrRange) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"functions",
+		"end",
+		"start",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -109,58 +138,59 @@ func (o *AnalysisFunctions) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varAnalysisFunctions := _AnalysisFunctions{}
+	varVaddrRange := _VaddrRange{}
 
-	err = json.Unmarshal(data, &varAnalysisFunctions)
+	err = json.Unmarshal(data, &varVaddrRange)
 
 	if err != nil {
 		return err
 	}
 
-	*o = AnalysisFunctions(varAnalysisFunctions)
+	*o = VaddrRange(varVaddrRange)
 
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "functions")
+		delete(additionalProperties, "end")
+		delete(additionalProperties, "start")
 		o.AdditionalProperties = additionalProperties
 	}
 
 	return err
 }
 
-type NullableAnalysisFunctions struct {
-	value *AnalysisFunctions
+type NullableVaddrRange struct {
+	value *VaddrRange
 	isSet bool
 }
 
-func (v NullableAnalysisFunctions) Get() *AnalysisFunctions {
+func (v NullableVaddrRange) Get() *VaddrRange {
 	return v.value
 }
 
-func (v *NullableAnalysisFunctions) Set(val *AnalysisFunctions) {
+func (v *NullableVaddrRange) Set(val *VaddrRange) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableAnalysisFunctions) IsSet() bool {
+func (v NullableVaddrRange) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableAnalysisFunctions) Unset() {
+func (v *NullableVaddrRange) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableAnalysisFunctions(val *AnalysisFunctions) *NullableAnalysisFunctions {
-	return &NullableAnalysisFunctions{value: val, isSet: true}
+func NewNullableVaddrRange(val *VaddrRange) *NullableVaddrRange {
+	return &NullableVaddrRange{value: val, isSet: true}
 }
 
-func (v NullableAnalysisFunctions) MarshalJSON() ([]byte, error) {
+func (v NullableVaddrRange) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableAnalysisFunctions) UnmarshalJSON(src []byte) error {
+func (v *NullableVaddrRange) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

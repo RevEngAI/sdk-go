@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CreatedAt** | **time.Time** |  | 
 **Details** | **map[string]interface{}** | Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps. | 
+**EvidenceIds** | **[]int64** | Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out. | 
 **FindingId** | **int64** |  | 
 **FindingType** | **string** |  | 
 **InvestigationId** | **int64** |  | 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewFindingBody
 
-`func NewFindingBody(createdAt time.Time, details map[string]interface{}, findingId int64, findingType string, investigationId int64, severity string, source string, summary string, title string, ) *FindingBody`
+`func NewFindingBody(createdAt time.Time, details map[string]interface{}, evidenceIds []int64, findingId int64, findingType string, investigationId int64, severity string, source string, summary string, title string, ) *FindingBody`
 
 NewFindingBody instantiates a new FindingBody object
 This constructor will assign default values to properties that have it defined,
@@ -71,6 +72,26 @@ and a boolean to check if the value has been set.
 `func (o *FindingBody) SetDetails(v map[string]interface{})`
 
 SetDetails sets Details field to given value.
+
+
+### GetEvidenceIds
+
+`func (o *FindingBody) GetEvidenceIds() []int64`
+
+GetEvidenceIds returns the EvidenceIds field if non-nil, zero value otherwise.
+
+### GetEvidenceIdsOk
+
+`func (o *FindingBody) GetEvidenceIdsOk() (*[]int64, bool)`
+
+GetEvidenceIdsOk returns a tuple with the EvidenceIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEvidenceIds
+
+`func (o *FindingBody) SetEvidenceIds(v []int64)`
+
+SetEvidenceIds sets EvidenceIds field to given value.
 
 
 ### GetFindingId

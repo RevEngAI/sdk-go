@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Address** | **int64** | Virtual address of the function | 
+**AddressSpace** | Pointer to **string** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **Capabilities** | **[]string** | Capability categories the function exhibits | 
 **CapabilityImplementations** | Pointer to [**[]CapabilityImplementation**](CapabilityImplementation.md) | How the function implements each assigned capability. Absent when the run did not record any. | [optional] 
 **Id** | **int64** | ID of the function | 
@@ -49,6 +50,31 @@ and a boolean to check if the value has been set.
 
 SetAddress sets Address field to given value.
 
+
+### GetAddressSpace
+
+`func (o *TriageFunction) GetAddressSpace() string`
+
+GetAddressSpace returns the AddressSpace field if non-nil, zero value otherwise.
+
+### GetAddressSpaceOk
+
+`func (o *TriageFunction) GetAddressSpaceOk() (*string, bool)`
+
+GetAddressSpaceOk returns a tuple with the AddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAddressSpace
+
+`func (o *TriageFunction) SetAddressSpace(v string)`
+
+SetAddressSpace sets AddressSpace field to given value.
+
+### HasAddressSpace
+
+`func (o *TriageFunction) HasAddressSpace() bool`
+
+HasAddressSpace returns a boolean if a field has been set.
 
 ### GetCapabilities
 

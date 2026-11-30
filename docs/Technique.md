@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Description** | **string** | How the technique appears in this binary | 
 **EndAddr** | **string** | End address of the containing function, hex-encoded | 
 **FunctionAddr** | **string** | Address of the containing function, hex-encoded | 
+**FunctionAddressSpace** | Pointer to **string** | The containing function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** | ID of the containing function | 
 **FunctionName** | **string** | Name of the containing function | 
 **StartAddr** | **string** | Start address of the containing function, hex-encoded | 
@@ -93,6 +94,31 @@ and a boolean to check if the value has been set.
 
 SetFunctionAddr sets FunctionAddr field to given value.
 
+
+### GetFunctionAddressSpace
+
+`func (o *Technique) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *Technique) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *Technique) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *Technique) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
 
 ### GetFunctionId
 

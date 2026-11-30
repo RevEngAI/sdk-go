@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**FunctionAddressSpace** | Pointer to **string** | The caller&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** |  | 
 **FunctionName** | **string** |  | 
 **FunctionVaddr** | **int64** |  | 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewImportedFunctionCallerEntryWithDefaults instantiates a new ImportedFunctionCallerEntry object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetFunctionAddressSpace
+
+`func (o *ImportedFunctionCallerEntry) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *ImportedFunctionCallerEntry) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *ImportedFunctionCallerEntry) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *ImportedFunctionCallerEntry) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
 
 ### GetFunctionId
 

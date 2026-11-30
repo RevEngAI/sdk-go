@@ -21,8 +21,16 @@ var _ MappedNullable = &CapabilityImplementation{}
 type CapabilityImplementation struct {
 	// Capability this summary describes
 	Capability string `json:"capability"`
+	// Lines of the listing that implement this capability. Absent when the run did not record a snippet.
+	Code *string `json:"code,omitempty"`
+	// Last line of the snippet in its listing, 1-based and inclusive. Absent when the run did not record a snippet.
+	FinishLine *int64 `json:"finish_line,omitempty"`
+	// First line of the snippet in its listing, 1-based. Absent when the run did not record a snippet.
+	StartingLine *int64 `json:"starting_line,omitempty"`
 	// How the function implements this capability
 	Summary string `json:"summary"`
+	// Listing the snippet was taken from. Absent when the run did not record a snippet.
+	Type *string `json:"type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -71,6 +79,102 @@ func (o *CapabilityImplementation) SetCapability(v string) {
 	o.Capability = v
 }
 
+// GetCode returns the Code field value if set, zero value otherwise.
+func (o *CapabilityImplementation) GetCode() string {
+	if o == nil || IsNil(o.Code) {
+		var ret string
+		return ret
+	}
+	return *o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CapabilityImplementation) GetCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.Code) {
+		return nil, false
+	}
+	return o.Code, true
+}
+
+// HasCode returns a boolean if a field has been set.
+func (o *CapabilityImplementation) HasCode() bool {
+	if o != nil && !IsNil(o.Code) {
+		return true
+	}
+
+	return false
+}
+
+// SetCode gets a reference to the given string and assigns it to the Code field.
+func (o *CapabilityImplementation) SetCode(v string) {
+	o.Code = &v
+}
+
+// GetFinishLine returns the FinishLine field value if set, zero value otherwise.
+func (o *CapabilityImplementation) GetFinishLine() int64 {
+	if o == nil || IsNil(o.FinishLine) {
+		var ret int64
+		return ret
+	}
+	return *o.FinishLine
+}
+
+// GetFinishLineOk returns a tuple with the FinishLine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CapabilityImplementation) GetFinishLineOk() (*int64, bool) {
+	if o == nil || IsNil(o.FinishLine) {
+		return nil, false
+	}
+	return o.FinishLine, true
+}
+
+// HasFinishLine returns a boolean if a field has been set.
+func (o *CapabilityImplementation) HasFinishLine() bool {
+	if o != nil && !IsNil(o.FinishLine) {
+		return true
+	}
+
+	return false
+}
+
+// SetFinishLine gets a reference to the given int64 and assigns it to the FinishLine field.
+func (o *CapabilityImplementation) SetFinishLine(v int64) {
+	o.FinishLine = &v
+}
+
+// GetStartingLine returns the StartingLine field value if set, zero value otherwise.
+func (o *CapabilityImplementation) GetStartingLine() int64 {
+	if o == nil || IsNil(o.StartingLine) {
+		var ret int64
+		return ret
+	}
+	return *o.StartingLine
+}
+
+// GetStartingLineOk returns a tuple with the StartingLine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CapabilityImplementation) GetStartingLineOk() (*int64, bool) {
+	if o == nil || IsNil(o.StartingLine) {
+		return nil, false
+	}
+	return o.StartingLine, true
+}
+
+// HasStartingLine returns a boolean if a field has been set.
+func (o *CapabilityImplementation) HasStartingLine() bool {
+	if o != nil && !IsNil(o.StartingLine) {
+		return true
+	}
+
+	return false
+}
+
+// SetStartingLine gets a reference to the given int64 and assigns it to the StartingLine field.
+func (o *CapabilityImplementation) SetStartingLine(v int64) {
+	o.StartingLine = &v
+}
+
 // GetSummary returns the Summary field value
 func (o *CapabilityImplementation) GetSummary() string {
 	if o == nil {
@@ -95,6 +199,38 @@ func (o *CapabilityImplementation) SetSummary(v string) {
 	o.Summary = v
 }
 
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *CapabilityImplementation) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CapabilityImplementation) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *CapabilityImplementation) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *CapabilityImplementation) SetType(v string) {
+	o.Type = &v
+}
+
 func (o CapabilityImplementation) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,7 +242,19 @@ func (o CapabilityImplementation) MarshalJSON() ([]byte, error) {
 func (o CapabilityImplementation) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["capability"] = o.Capability
+	if !IsNil(o.Code) {
+		toSerialize["code"] = o.Code
+	}
+	if !IsNil(o.FinishLine) {
+		toSerialize["finish_line"] = o.FinishLine
+	}
+	if !IsNil(o.StartingLine) {
+		toSerialize["starting_line"] = o.StartingLine
+	}
 	toSerialize["summary"] = o.Summary
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,7 +300,11 @@ func (o *CapabilityImplementation) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "capability")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "finish_line")
+		delete(additionalProperties, "starting_line")
 		delete(additionalProperties, "summary")
+		delete(additionalProperties, "type")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -808,6 +808,7 @@ func (a *ConversationsAPIService) ListConversationsExecute(r ApiListConversation
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 500 {
 			var v APIError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -816,6 +817,7 @@ func (a *ConversationsAPIService) ListConversationsExecute(r ApiListConversation
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 

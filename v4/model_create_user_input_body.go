@@ -19,7 +19,7 @@ var _ MappedNullable = &CreateUserInputBody{}
 
 // CreateUserInputBody struct for CreateUserInputBody
 type CreateUserInputBody struct {
-	// Initial credit balance in credits (1 credit = 1000 units); defaults to 10 credits
+	// Initial credit balance in credits (1 credit = 1000 units); defaults to 100 credits
 	Credits *int64 `json:"credits,omitempty"`
 	// Email address
 	Email string `json:"email" validate:"regexp=^[^@\\\\s]+@[^@\\\\s]+\\\\.[^@\\\\s]+$"`

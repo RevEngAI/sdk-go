@@ -26,12 +26,12 @@ type RollupBody struct {
 	AgentStatus NullableString `json:"agent_status"`
 	// Agents run on the investigation's files that you may see, each with its state across the files. Empty until an agent has run.
 	Agents []AgentBody `json:"agents"`
-	// Files in the investigation that you are permitted to see.
+	// Files in the investigation, analyses and stored files alike, including analyses you could not see on your own.
 	FileCount int64 `json:"file_count"`
 	Findings FindingCountsBody `json:"findings"`
 	// The highest severity among the findings, independent of the investigation's own severity. Null when there are no findings.
 	FindingsSeverity NullableString `json:"findings_severity"`
-	// Name of the first file added that you are permitted to see. Null when there is none.
+	// Name of the first file added. Null when there is none.
 	FirstFileName NullableString `json:"first_file_name"`
 	// The latest of an edit to the investigation, a file being added and a finding being recorded.
 	LastActivityAt time.Time `json:"last_activity_at"`

@@ -19,6 +19,8 @@ var _ MappedNullable = &AnalysisStringFunction{}
 
 // AnalysisStringFunction struct for AnalysisStringFunction
 type AnalysisStringFunction struct {
+	// The function's address space. Absent for the binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	FunctionId NullableInt64 `json:"function_id"`
 	FunctionVaddr int64 `json:"function_vaddr"`
 	AdditionalProperties map[string]interface{}
@@ -43,6 +45,38 @@ func NewAnalysisStringFunction(functionId NullableInt64, functionVaddr int64) *A
 func NewAnalysisStringFunctionWithDefaults() *AnalysisStringFunction {
 	this := AnalysisStringFunction{}
 	return &this
+}
+
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *AnalysisStringFunction) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AnalysisStringFunction) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *AnalysisStringFunction) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *AnalysisStringFunction) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
 }
 
 // GetFunctionId returns the FunctionId field value
@@ -105,6 +139,9 @@ func (o AnalysisStringFunction) MarshalJSON() ([]byte, error) {
 
 func (o AnalysisStringFunction) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId.Get()
 	toSerialize["function_vaddr"] = o.FunctionVaddr
 
@@ -151,6 +188,7 @@ func (o *AnalysisStringFunction) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_vaddr")
 		o.AdditionalProperties = additionalProperties

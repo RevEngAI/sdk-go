@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AddressSpace** | Pointer to **string** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **Capability** | **string** |  | 
 **Description** | **string** |  | 
 **FunctionId** | **int64** |  | 
@@ -29,6 +30,31 @@ will change when the set of required properties is changed
 NewCapabilityEntryWithDefaults instantiates a new CapabilityEntry object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAddressSpace
+
+`func (o *CapabilityEntry) GetAddressSpace() string`
+
+GetAddressSpace returns the AddressSpace field if non-nil, zero value otherwise.
+
+### GetAddressSpaceOk
+
+`func (o *CapabilityEntry) GetAddressSpaceOk() (*string, bool)`
+
+GetAddressSpaceOk returns a tuple with the AddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAddressSpace
+
+`func (o *CapabilityEntry) SetAddressSpace(v string)`
+
+SetAddressSpace sets AddressSpace field to given value.
+
+### HasAddressSpace
+
+`func (o *CapabilityEntry) HasAddressSpace() bool`
+
+HasAddressSpace returns a boolean if a field has been set.
 
 ### GetCapability
 

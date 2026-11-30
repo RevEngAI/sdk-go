@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Capabilities** | **[]string** | Capabilities attributed to the function | 
+**FunctionAddressSpace** | Pointer to **string** | That function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionName** | **string** | Name of the function the capability was found in | 
 **FunctionVaddr** | **int64** | Virtual address of that function | 
 
@@ -57,6 +58,31 @@ SetCapabilities sets Capabilities field to given value.
 `func (o *AnalysisCapabilityBody) UnsetCapabilities()`
 
 UnsetCapabilities ensures that no value is present for Capabilities, not even an explicit nil
+### GetFunctionAddressSpace
+
+`func (o *AnalysisCapabilityBody) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *AnalysisCapabilityBody) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *AnalysisCapabilityBody) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *AnalysisCapabilityBody) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
+
 ### GetFunctionName
 
 `func (o *AnalysisCapabilityBody) GetFunctionName() string`

@@ -20,6 +20,7 @@ var _ MappedNullable = &ResolvedEntity{}
 // ResolvedEntity struct for ResolvedEntity
 type ResolvedEntity struct {
 	AddrToken NullableString `json:"addr_token"`
+	AddressSpace NullableString `json:"address_space,omitempty"`
 	AllAddrTokens []string `json:"all_addr_tokens"`
 	BitOffset NullableInt64 `json:"bit_offset"`
 	ByteOffset NullableInt64 `json:"byte_offset"`
@@ -115,6 +116,48 @@ func (o *ResolvedEntity) GetAddrTokenOk() (*string, bool) {
 // SetAddrToken sets field value
 func (o *ResolvedEntity) SetAddrToken(v string) {
 	o.AddrToken.Set(&v)
+}
+
+// GetAddressSpace returns the AddressSpace field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ResolvedEntity) GetAddressSpace() string {
+	if o == nil || IsNil(o.AddressSpace.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AddressSpace.Get()
+}
+
+// GetAddressSpaceOk returns a tuple with the AddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ResolvedEntity) GetAddressSpaceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AddressSpace.Get(), o.AddressSpace.IsSet()
+}
+
+// HasAddressSpace returns a boolean if a field has been set.
+func (o *ResolvedEntity) HasAddressSpace() bool {
+	if o != nil && o.AddressSpace.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAddressSpace gets a reference to the given NullableString and assigns it to the AddressSpace field.
+func (o *ResolvedEntity) SetAddressSpace(v string) {
+	o.AddressSpace.Set(&v)
+}
+// SetAddressSpaceNil sets the value for AddressSpace to be an explicit nil
+func (o *ResolvedEntity) SetAddressSpaceNil() {
+	o.AddressSpace.Set(nil)
+}
+
+// UnsetAddressSpace ensures that no value is present for AddressSpace, not even an explicit nil
+func (o *ResolvedEntity) UnsetAddressSpace() {
+	o.AddressSpace.Unset()
 }
 
 // GetAllAddrTokens returns the AllAddrTokens field value
@@ -832,6 +875,9 @@ func (o ResolvedEntity) MarshalJSON() ([]byte, error) {
 func (o ResolvedEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["addr_token"] = o.AddrToken.Get()
+	if o.AddressSpace.IsSet() {
+		toSerialize["address_space"] = o.AddressSpace.Get()
+	}
 	if o.AllAddrTokens != nil {
 		toSerialize["all_addr_tokens"] = o.AllAddrTokens
 	}
@@ -934,6 +980,7 @@ func (o *ResolvedEntity) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "addr_token")
+		delete(additionalProperties, "address_space")
 		delete(additionalProperties, "all_addr_tokens")
 		delete(additionalProperties, "bit_offset")
 		delete(additionalProperties, "byte_offset")

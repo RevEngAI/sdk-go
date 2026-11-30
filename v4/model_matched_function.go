@@ -29,6 +29,8 @@ type MatchedFunction struct {
 	Confidence float64 `json:"confidence"`
 	// Whether the candidate's name came from debug info
 	Debug bool `json:"debug"`
+	// The candidate's address space. Absent for its binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	// Candidate function ID
 	FunctionId int64 `json:"function_id"`
 	// Candidate function name
@@ -194,6 +196,38 @@ func (o *MatchedFunction) SetDebug(v bool) {
 	o.Debug = v
 }
 
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *MatchedFunction) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MatchedFunction) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *MatchedFunction) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *MatchedFunction) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
+}
+
 // GetFunctionId returns the FunctionId field value
 func (o *MatchedFunction) GetFunctionId() int64 {
 	if o == nil {
@@ -353,6 +387,9 @@ func (o MatchedFunction) ToMap() (map[string]interface{}, error) {
 	toSerialize["binary_name"] = o.BinaryName
 	toSerialize["confidence"] = o.Confidence
 	toSerialize["debug"] = o.Debug
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId
 	toSerialize["function_name"] = o.FunctionName
 	toSerialize["function_vaddr"] = o.FunctionVaddr
@@ -417,6 +454,7 @@ func (o *MatchedFunction) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "binary_name")
 		delete(additionalProperties, "confidence")
 		delete(additionalProperties, "debug")
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_name")
 		delete(additionalProperties, "function_vaddr")

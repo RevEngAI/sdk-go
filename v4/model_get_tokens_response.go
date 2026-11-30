@@ -27,6 +27,10 @@ type GetTokensResponse struct {
 	PlaceholderToRenderedToken map[string]RenderedToken `json:"placeholder_to_rendered_token"`
 	// The overrides on this function, keyed by token, each carrying who chose it. Null until a run has succeeded.
 	PlaceholderToUserOverride map[string]Token `json:"placeholder_to_user_override"`
+	// What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model's output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model's place. Absent until a run has succeeded.
+	Source *string `json:"source,omitempty"`
+	// Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+	Truncation *TraceTruncationResult `json:"truncation,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -149,6 +153,70 @@ func (o *GetTokensResponse) SetPlaceholderToUserOverride(v map[string]Token) {
 	o.PlaceholderToUserOverride = v
 }
 
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *GetTokensResponse) GetSource() string {
+	if o == nil || IsNil(o.Source) {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetTokensResponse) GetSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.Source) {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *GetTokensResponse) HasSource() bool {
+	if o != nil && !IsNil(o.Source) {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *GetTokensResponse) SetSource(v string) {
+	o.Source = &v
+}
+
+// GetTruncation returns the Truncation field value if set, zero value otherwise.
+func (o *GetTokensResponse) GetTruncation() TraceTruncationResult {
+	if o == nil || IsNil(o.Truncation) {
+		var ret TraceTruncationResult
+		return ret
+	}
+	return *o.Truncation
+}
+
+// GetTruncationOk returns a tuple with the Truncation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetTokensResponse) GetTruncationOk() (*TraceTruncationResult, bool) {
+	if o == nil || IsNil(o.Truncation) {
+		return nil, false
+	}
+	return o.Truncation, true
+}
+
+// HasTruncation returns a boolean if a field has been set.
+func (o *GetTokensResponse) HasTruncation() bool {
+	if o != nil && !IsNil(o.Truncation) {
+		return true
+	}
+
+	return false
+}
+
+// SetTruncation gets a reference to the given TraceTruncationResult and assigns it to the Truncation field.
+func (o *GetTokensResponse) SetTruncation(v TraceTruncationResult) {
+	o.Truncation = &v
+}
+
 func (o GetTokensResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -163,6 +231,12 @@ func (o GetTokensResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["analysis_id"] = o.AnalysisId
 	toSerialize["placeholder_to_rendered_token"] = o.PlaceholderToRenderedToken
 	toSerialize["placeholder_to_user_override"] = o.PlaceholderToUserOverride
+	if !IsNil(o.Source) {
+		toSerialize["source"] = o.Source
+	}
+	if !IsNil(o.Truncation) {
+		toSerialize["truncation"] = o.Truncation
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -213,6 +287,8 @@ func (o *GetTokensResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "analysis_id")
 		delete(additionalProperties, "placeholder_to_rendered_token")
 		delete(additionalProperties, "placeholder_to_user_override")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "truncation")
 		o.AdditionalProperties = additionalProperties
 	}
 

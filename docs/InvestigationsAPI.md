@@ -4,19 +4,99 @@ All URIs are relative to *https://api.reveng.ai*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**V3AnalyseInvestigationEvidence**](InvestigationsAPI.md#V3AnalyseInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 [**V3CreateInvestigation**](InvestigationsAPI.md#V3CreateInvestigation) | **Post** /v3/investigations | Create an investigation.
 [**V3CreateInvestigationConversation**](InvestigationsAPI.md#V3CreateInvestigationConversation) | **Post** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
 [**V3DeleteInvestigation**](InvestigationsAPI.md#V3DeleteInvestigation) | **Delete** /v3/investigations/{investigation_id} | Delete an investigation.
+[**V3DeleteInvestigationEvidence**](InvestigationsAPI.md#V3DeleteInvestigationEvidence) | **Delete** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
+[**V3DownloadInvestigationEvidence**](InvestigationsAPI.md#V3DownloadInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
 [**V3GetInvestigation**](InvestigationsAPI.md#V3GetInvestigation) | **Get** /v3/investigations/{investigation_id} | Get an investigation.
 [**V3GetInvestigationFinding**](InvestigationsAPI.md#V3GetInvestigationFinding) | **Get** /v3/investigations/{investigation_id}/findings/{finding_id} | Get a finding of an investigation.
 [**V3ListInvestigationAgentRuns**](InvestigationsAPI.md#V3ListInvestigationAgentRuns) | **Get** /v3/investigations/agent-runs | List agent runs on investigations.
 [**V3ListInvestigationConversations**](InvestigationsAPI.md#V3ListInvestigationConversations) | **Get** /v3/investigations/{investigation_id}/conversations | List the conversations of an investigation.
+[**V3ListInvestigationEvidence**](InvestigationsAPI.md#V3ListInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence | List the evidence of an investigation.
 [**V3ListInvestigationFindings**](InvestigationsAPI.md#V3ListInvestigationFindings) | **Get** /v3/investigations/{investigation_id}/findings | List the findings of an investigation.
 [**V3ListInvestigationSpend**](InvestigationsAPI.md#V3ListInvestigationSpend) | **Get** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**V3ListInvestigations**](InvestigationsAPI.md#V3ListInvestigations) | **Get** /v3/investigations | List investigations.
 [**V3PatchInvestigation**](InvestigationsAPI.md#V3PatchInvestigation) | **Patch** /v3/investigations/{investigation_id} | Update an investigation.
 [**V3SetInvestigationBudget**](InvestigationsAPI.md#V3SetInvestigationBudget) | **Put** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
+[**V3UploadInvestigationEvidence**](InvestigationsAPI.md#V3UploadInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
 
+
+
+## V3AnalyseInvestigationEvidence
+
+> EvidenceBody V3AnalyseInvestigationEvidence(ctx, investigationId, evidenceId).AnalyseEvidenceRequest(analyseEvidenceRequest).Execute()
+
+Analyse a file held as evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v4"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+	analyseEvidenceRequest := *revengai.NewAnalyseEvidenceRequest([]revengai.AnalyseEvidenceOperation{*revengai.NewAnalyseEvidenceOperation("Operation_example")}) // AnalyseEvidenceRequest | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3AnalyseInvestigationEvidence(context.Background(), investigationId, evidenceId).AnalyseEvidenceRequest(analyseEvidenceRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3AnalyseInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3AnalyseInvestigationEvidence`: EvidenceBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3AnalyseInvestigationEvidence`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3AnalyseInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **analyseEvidenceRequest** | [**AnalyseEvidenceRequest**](AnalyseEvidenceRequest.md) |  | 
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## V3CreateInvestigation
@@ -205,6 +285,148 @@ Other parameters are passed through a pointer to a apiV3DeleteInvestigationReque
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3DeleteInvestigationEvidence
+
+> V3DeleteInvestigationEvidence(ctx, investigationId, evidenceId).Execute()
+
+Remove a piece of evidence from an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v4"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.InvestigationsAPI.V3DeleteInvestigationEvidence(context.Background(), investigationId, evidenceId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3DeleteInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3DeleteInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3DownloadInvestigationEvidence
+
+> V3DownloadInvestigationEvidence(ctx, investigationId, evidenceId).Execute()
+
+Download a piece of evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v4"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.InvestigationsAPI.V3DownloadInvestigationEvidence(context.Background(), investigationId, evidenceId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3DownloadInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3DownloadInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 
 ### Return type
@@ -505,6 +727,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ListConversationsOutputBody**](ListConversationsOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3ListInvestigationEvidence
+
+> ListEvidenceOutputBody V3ListInvestigationEvidence(ctx, investigationId).Execute()
+
+List the evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v4"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3ListInvestigationEvidence(context.Background(), investigationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3ListInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListInvestigationEvidence`: ListEvidenceOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3ListInvestigationEvidence`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ListEvidenceOutputBody**](ListEvidenceOutputBody.md)
 
 ### Authorization
 
@@ -891,6 +1183,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3UploadInvestigationEvidence
+
+> EvidenceBody V3UploadInvestigationEvidence(ctx, investigationId).File(file).Execute()
+
+Upload a file as evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v4"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	file := os.NewFile(1234, "some_file") // *os.File | The file's raw bytes. Its filename becomes the evidence's name.
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3UploadInvestigationEvidence(context.Background(), investigationId).File(file).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3UploadInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3UploadInvestigationEvidence`: EvidenceBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3UploadInvestigationEvidence`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3UploadInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **file** | ***os.File** | The file&#39;s raw bytes. Its filename becomes the evidence&#39;s name. | 
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

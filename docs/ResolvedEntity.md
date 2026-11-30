@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AddrToken** | **NullableString** |  | 
+**AddressSpace** | Pointer to **NullableString** |  | [optional] 
 **AllAddrTokens** | **[]string** |  | 
 **BitOffset** | **NullableInt64** |  | 
 **ByteOffset** | **NullableInt64** |  | 
@@ -81,6 +82,41 @@ SetAddrToken sets AddrToken field to given value.
 `func (o *ResolvedEntity) UnsetAddrToken()`
 
 UnsetAddrToken ensures that no value is present for AddrToken, not even an explicit nil
+### GetAddressSpace
+
+`func (o *ResolvedEntity) GetAddressSpace() string`
+
+GetAddressSpace returns the AddressSpace field if non-nil, zero value otherwise.
+
+### GetAddressSpaceOk
+
+`func (o *ResolvedEntity) GetAddressSpaceOk() (*string, bool)`
+
+GetAddressSpaceOk returns a tuple with the AddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAddressSpace
+
+`func (o *ResolvedEntity) SetAddressSpace(v string)`
+
+SetAddressSpace sets AddressSpace field to given value.
+
+### HasAddressSpace
+
+`func (o *ResolvedEntity) HasAddressSpace() bool`
+
+HasAddressSpace returns a boolean if a field has been set.
+
+### SetAddressSpaceNil
+
+`func (o *ResolvedEntity) SetAddressSpaceNil(b bool)`
+
+ SetAddressSpaceNil sets the value for AddressSpace to be an explicit nil
+
+### UnsetAddressSpace
+`func (o *ResolvedEntity) UnsetAddressSpace()`
+
+UnsetAddressSpace ensures that no value is present for AddressSpace, not even an explicit nil
 ### GetAllAddrTokens
 
 `func (o *ResolvedEntity) GetAllAddrTokens() []string`

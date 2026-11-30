@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CompletedAt** | Pointer to **time.Time** | When this run last completed. Absent until status&#x3D;COMPLETED. | [optional] 
 **Messages** | [**[]ProgressMessage**](ProgressMessage.md) | Log messages emitted during execution | 
+**Passes** | Pointer to [**[]ProgressPass**](ProgressPass.md) | Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none. | [optional] 
 **Percent** | **int64** | Overall completion as a percentage, weighted by step duration | 
 **Status** | **string** | Current workflow status | 
 **Step** | **string** | Name of the current step | 
@@ -90,6 +91,41 @@ SetMessages sets Messages field to given value.
 `func (o *GetMatchesStatusOutputBody) UnsetMessages()`
 
 UnsetMessages ensures that no value is present for Messages, not even an explicit nil
+### GetPasses
+
+`func (o *GetMatchesStatusOutputBody) GetPasses() []ProgressPass`
+
+GetPasses returns the Passes field if non-nil, zero value otherwise.
+
+### GetPassesOk
+
+`func (o *GetMatchesStatusOutputBody) GetPassesOk() (*[]ProgressPass, bool)`
+
+GetPassesOk returns a tuple with the Passes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPasses
+
+`func (o *GetMatchesStatusOutputBody) SetPasses(v []ProgressPass)`
+
+SetPasses sets Passes field to given value.
+
+### HasPasses
+
+`func (o *GetMatchesStatusOutputBody) HasPasses() bool`
+
+HasPasses returns a boolean if a field has been set.
+
+### SetPassesNil
+
+`func (o *GetMatchesStatusOutputBody) SetPassesNil(b bool)`
+
+ SetPassesNil sets the value for Passes to be an explicit nil
+
+### UnsetPasses
+`func (o *GetMatchesStatusOutputBody) UnsetPasses()`
+
+UnsetPasses ensures that no value is present for Passes, not even an explicit nil
 ### GetPercent
 
 `func (o *GetMatchesStatusOutputBody) GetPercent() int64`

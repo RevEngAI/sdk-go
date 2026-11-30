@@ -20,6 +20,8 @@ var _ MappedNullable = &FunctionUsage{}
 // FunctionUsage struct for FunctionUsage
 type FunctionUsage struct {
 	DecompLines []int32 `json:"decomp_lines"`
+	// The function's address space. Absent for the binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	FunctionId int64 `json:"function_id"`
 	FunctionName string `json:"function_name"`
 	FunctionVaddr int64 `json:"function_vaddr"`
@@ -75,6 +77,38 @@ func (o *FunctionUsage) GetDecompLinesOk() ([]int32, bool) {
 // SetDecompLines sets field value
 func (o *FunctionUsage) SetDecompLines(v []int32) {
 	o.DecompLines = v
+}
+
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *FunctionUsage) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FunctionUsage) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *FunctionUsage) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *FunctionUsage) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
 }
 
 // GetFunctionId returns the FunctionId field value
@@ -186,6 +220,9 @@ func (o FunctionUsage) ToMap() (map[string]interface{}, error) {
 	if o.DecompLines != nil {
 		toSerialize["decomp_lines"] = o.DecompLines
 	}
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId
 	toSerialize["function_name"] = o.FunctionName
 	toSerialize["function_vaddr"] = o.FunctionVaddr
@@ -238,6 +275,7 @@ func (o *FunctionUsage) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "decomp_lines")
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_name")
 		delete(additionalProperties, "function_vaddr")
