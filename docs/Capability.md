@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Capability** | **string** | The capability itself | 
 **Description** | **string** | What the function does to exhibit the capability | 
+**FunctionAddressSpace** | Pointer to **string** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** | ID of the function | 
 **FunctionName** | **string** | Name of the function | 
 **FunctionVaddr** | **string** | Virtual address of the function, hex-encoded | 
@@ -69,6 +70,31 @@ and a boolean to check if the value has been set.
 
 SetDescription sets Description field to given value.
 
+
+### GetFunctionAddressSpace
+
+`func (o *Capability) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *Capability) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *Capability) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *Capability) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
 
 ### GetFunctionId
 

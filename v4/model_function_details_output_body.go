@@ -24,6 +24,8 @@ type FunctionDetailsOutputBody struct {
 	BinaryId int64 `json:"binary_id"`
 	Creation time.Time `json:"creation"`
 	Debug bool `json:"debug"`
+	// The function's address space. Absent for the binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	FunctionId int64 `json:"function_id"`
 	FunctionName string `json:"function_name"`
 	FunctionSize int64 `json:"function_size"`
@@ -154,6 +156,38 @@ func (o *FunctionDetailsOutputBody) GetDebugOk() (*bool, bool) {
 // SetDebug sets field value
 func (o *FunctionDetailsOutputBody) SetDebug(v bool) {
 	o.Debug = v
+}
+
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *FunctionDetailsOutputBody) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FunctionDetailsOutputBody) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *FunctionDetailsOutputBody) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *FunctionDetailsOutputBody) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
 }
 
 // GetFunctionId returns the FunctionId field value
@@ -330,6 +364,9 @@ func (o FunctionDetailsOutputBody) ToMap() (map[string]interface{}, error) {
 	toSerialize["binary_id"] = o.BinaryId
 	toSerialize["creation"] = o.Creation
 	toSerialize["debug"] = o.Debug
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId
 	toSerialize["function_name"] = o.FunctionName
 	toSerialize["function_size"] = o.FunctionSize
@@ -394,6 +431,7 @@ func (o *FunctionDetailsOutputBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "binary_id")
 		delete(additionalProperties, "creation")
 		delete(additionalProperties, "debug")
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_name")
 		delete(additionalProperties, "function_size")

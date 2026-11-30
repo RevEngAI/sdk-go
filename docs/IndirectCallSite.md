@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **CalleeFunctionId** | Pointer to **int64** |  | [optional] 
 **InstVaddr** | **int64** | Vaddr of the indirect call instruction. | 
 **IsExternal** | **bool** |  | 
+**TargetAddressSpace** | Pointer to **string** | The target&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **TargetName** | Pointer to **string** |  | [optional] 
 **TargetVaddr** | **int64** | Resolved call target vaddr. | 
 
@@ -93,6 +94,31 @@ and a boolean to check if the value has been set.
 
 SetIsExternal sets IsExternal field to given value.
 
+
+### GetTargetAddressSpace
+
+`func (o *IndirectCallSite) GetTargetAddressSpace() string`
+
+GetTargetAddressSpace returns the TargetAddressSpace field if non-nil, zero value otherwise.
+
+### GetTargetAddressSpaceOk
+
+`func (o *IndirectCallSite) GetTargetAddressSpaceOk() (*string, bool)`
+
+GetTargetAddressSpaceOk returns a tuple with the TargetAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTargetAddressSpace
+
+`func (o *IndirectCallSite) SetTargetAddressSpace(v string)`
+
+SetTargetAddressSpace sets TargetAddressSpace field to given value.
+
+### HasTargetAddressSpace
+
+`func (o *IndirectCallSite) HasTargetAddressSpace() bool`
+
+HasTargetAddressSpace returns a boolean if a field has been set.
 
 ### GetTargetName
 

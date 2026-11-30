@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **BinaryName** | **string** | Binary name | 
 **Confidence** | **float64** | Softmax-normalised confidence over the candidate pool | 
 **Debug** | **bool** | Whether the candidate&#39;s name came from debug info | 
+**FunctionAddressSpace** | Pointer to **string** | The candidate&#39;s address space. Absent for its binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** | Candidate function ID | 
 **FunctionName** | **string** | Candidate function name | 
 **FunctionVaddr** | **int64** | Candidate&#39;s virtual address inside its binary | 
@@ -134,6 +135,31 @@ and a boolean to check if the value has been set.
 
 SetDebug sets Debug field to given value.
 
+
+### GetFunctionAddressSpace
+
+`func (o *MatchedFunction) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *MatchedFunction) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *MatchedFunction) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *MatchedFunction) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
 
 ### GetFunctionId
 

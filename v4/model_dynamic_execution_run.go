@@ -26,6 +26,8 @@ type DynamicExecutionRun struct {
 	CreatedAt time.Time `json:"created_at"`
 	// Run ID
 	Id string `json:"id"`
+	// Who started the run
+	SourceType string `json:"source_type"`
 	// Run status
 	Status string `json:"status"`
 	AdditionalProperties map[string]interface{}
@@ -37,11 +39,12 @@ type _DynamicExecutionRun DynamicExecutionRun
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDynamicExecutionRun(config DynamicExecutionRunConfig, createdAt time.Time, id string, status string) *DynamicExecutionRun {
+func NewDynamicExecutionRun(config DynamicExecutionRunConfig, createdAt time.Time, id string, sourceType string, status string) *DynamicExecutionRun {
 	this := DynamicExecutionRun{}
 	this.Config = config
 	this.CreatedAt = createdAt
 	this.Id = id
+	this.SourceType = sourceType
 	this.Status = status
 	return &this
 }
@@ -126,6 +129,30 @@ func (o *DynamicExecutionRun) SetId(v string) {
 	o.Id = v
 }
 
+// GetSourceType returns the SourceType field value
+func (o *DynamicExecutionRun) GetSourceType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SourceType
+}
+
+// GetSourceTypeOk returns a tuple with the SourceType field value
+// and a boolean to check if the value has been set.
+func (o *DynamicExecutionRun) GetSourceTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SourceType, true
+}
+
+// SetSourceType sets field value
+func (o *DynamicExecutionRun) SetSourceType(v string) {
+	o.SourceType = v
+}
+
 // GetStatus returns the Status field value
 func (o *DynamicExecutionRun) GetStatus() string {
 	if o == nil {
@@ -163,6 +190,7 @@ func (o DynamicExecutionRun) ToMap() (map[string]interface{}, error) {
 	toSerialize["config"] = o.Config
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["id"] = o.Id
+	toSerialize["source_type"] = o.SourceType
 	toSerialize["status"] = o.Status
 
 	for key, value := range o.AdditionalProperties {
@@ -180,6 +208,7 @@ func (o *DynamicExecutionRun) UnmarshalJSON(data []byte) (err error) {
 		"config",
 		"created_at",
 		"id",
+		"source_type",
 		"status",
 	}
 
@@ -213,6 +242,7 @@ func (o *DynamicExecutionRun) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "config")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "source_type")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties
 	}

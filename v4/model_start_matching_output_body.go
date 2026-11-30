@@ -23,6 +23,8 @@ type StartMatchingOutputBody struct {
 	MatchId string `json:"match_id"`
 	// Log messages emitted during execution
 	Messages []ProgressMessage `json:"messages"`
+	// Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none.
+	Passes []ProgressPass `json:"passes,omitempty"`
 	// Overall completion as a percentage, weighted by step duration
 	Percent int64 `json:"percent"`
 	// Current workflow status
@@ -119,6 +121,39 @@ func (o *StartMatchingOutputBody) GetMessagesOk() ([]ProgressMessage, bool) {
 // SetMessages sets field value
 func (o *StartMatchingOutputBody) SetMessages(v []ProgressMessage) {
 	o.Messages = v
+}
+
+// GetPasses returns the Passes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StartMatchingOutputBody) GetPasses() []ProgressPass {
+	if o == nil {
+		var ret []ProgressPass
+		return ret
+	}
+	return o.Passes
+}
+
+// GetPassesOk returns a tuple with the Passes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StartMatchingOutputBody) GetPassesOk() ([]ProgressPass, bool) {
+	if o == nil || IsNil(o.Passes) {
+		return nil, false
+	}
+	return o.Passes, true
+}
+
+// HasPasses returns a boolean if a field has been set.
+func (o *StartMatchingOutputBody) HasPasses() bool {
+	if o != nil && !IsNil(o.Passes) {
+		return true
+	}
+
+	return false
+}
+
+// SetPasses gets a reference to the given []ProgressPass and assigns it to the Passes field.
+func (o *StartMatchingOutputBody) SetPasses(v []ProgressPass) {
+	o.Passes = v
 }
 
 // GetPercent returns the Percent field value
@@ -375,6 +410,9 @@ func (o StartMatchingOutputBody) ToMap() (map[string]interface{}, error) {
 	if o.Messages != nil {
 		toSerialize["messages"] = o.Messages
 	}
+	if o.Passes != nil {
+		toSerialize["passes"] = o.Passes
+	}
 	toSerialize["percent"] = o.Percent
 	toSerialize["status"] = o.Status
 	toSerialize["step"] = o.Step
@@ -442,6 +480,7 @@ func (o *StartMatchingOutputBody) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "match_id")
 		delete(additionalProperties, "messages")
+		delete(additionalProperties, "passes")
 		delete(additionalProperties, "percent")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "step")

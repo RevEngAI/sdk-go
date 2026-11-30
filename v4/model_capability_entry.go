@@ -19,6 +19,8 @@ var _ MappedNullable = &CapabilityEntry{}
 
 // CapabilityEntry struct for CapabilityEntry
 type CapabilityEntry struct {
+	// The function's address space. Absent for the binary's primary address space.
+	AddressSpace *string `json:"address_space,omitempty"`
 	Capability string `json:"capability"`
 	Description string `json:"description"`
 	FunctionId int64 `json:"function_id"`
@@ -51,6 +53,38 @@ func NewCapabilityEntry(capability string, description string, functionId int64,
 func NewCapabilityEntryWithDefaults() *CapabilityEntry {
 	this := CapabilityEntry{}
 	return &this
+}
+
+// GetAddressSpace returns the AddressSpace field value if set, zero value otherwise.
+func (o *CapabilityEntry) GetAddressSpace() string {
+	if o == nil || IsNil(o.AddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.AddressSpace
+}
+
+// GetAddressSpaceOk returns a tuple with the AddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CapabilityEntry) GetAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.AddressSpace) {
+		return nil, false
+	}
+	return o.AddressSpace, true
+}
+
+// HasAddressSpace returns a boolean if a field has been set.
+func (o *CapabilityEntry) HasAddressSpace() bool {
+	if o != nil && !IsNil(o.AddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddressSpace gets a reference to the given string and assigns it to the AddressSpace field.
+func (o *CapabilityEntry) SetAddressSpace(v string) {
+	o.AddressSpace = &v
 }
 
 // GetCapability returns the Capability field value
@@ -207,6 +241,9 @@ func (o CapabilityEntry) MarshalJSON() ([]byte, error) {
 
 func (o CapabilityEntry) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AddressSpace) {
+		toSerialize["address_space"] = o.AddressSpace
+	}
 	toSerialize["capability"] = o.Capability
 	toSerialize["description"] = o.Description
 	toSerialize["function_id"] = o.FunctionId
@@ -261,6 +298,7 @@ func (o *CapabilityEntry) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "address_space")
 		delete(additionalProperties, "capability")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "function_id")

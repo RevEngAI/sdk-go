@@ -4,9 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CalleeAddressSpace** | Pointer to **string** | The callee&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **CalleeFunctionId** | Pointer to **int64** |  | [optional] 
 **CalleeName** | Pointer to **string** |  | [optional] 
 **CalleeVaddr** | **int64** |  | 
+**CallerAddressSpace** | Pointer to **string** | The caller&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **CallerFunctionId** | **int64** |  | 
 **CallerName** | Pointer to **string** |  | [optional] 
 **CallerVaddr** | **int64** | Entry vaddr of the caller function (joined from function_t). | 
@@ -33,6 +35,31 @@ will change when the set of required properties is changed
 NewCallEdgeWithDefaults instantiates a new CallEdge object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCalleeAddressSpace
+
+`func (o *CallEdge) GetCalleeAddressSpace() string`
+
+GetCalleeAddressSpace returns the CalleeAddressSpace field if non-nil, zero value otherwise.
+
+### GetCalleeAddressSpaceOk
+
+`func (o *CallEdge) GetCalleeAddressSpaceOk() (*string, bool)`
+
+GetCalleeAddressSpaceOk returns a tuple with the CalleeAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalleeAddressSpace
+
+`func (o *CallEdge) SetCalleeAddressSpace(v string)`
+
+SetCalleeAddressSpace sets CalleeAddressSpace field to given value.
+
+### HasCalleeAddressSpace
+
+`func (o *CallEdge) HasCalleeAddressSpace() bool`
+
+HasCalleeAddressSpace returns a boolean if a field has been set.
 
 ### GetCalleeFunctionId
 
@@ -103,6 +130,31 @@ and a boolean to check if the value has been set.
 
 SetCalleeVaddr sets CalleeVaddr field to given value.
 
+
+### GetCallerAddressSpace
+
+`func (o *CallEdge) GetCallerAddressSpace() string`
+
+GetCallerAddressSpace returns the CallerAddressSpace field if non-nil, zero value otherwise.
+
+### GetCallerAddressSpaceOk
+
+`func (o *CallEdge) GetCallerAddressSpaceOk() (*string, bool)`
+
+GetCallerAddressSpaceOk returns a tuple with the CallerAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCallerAddressSpace
+
+`func (o *CallEdge) SetCallerAddressSpace(v string)`
+
+SetCallerAddressSpace sets CallerAddressSpace field to given value.
+
+### HasCallerAddressSpace
+
+`func (o *CallEdge) HasCallerAddressSpace() bool`
+
+HasCallerAddressSpace returns a boolean if a field has been set.
 
 ### GetCallerFunctionId
 

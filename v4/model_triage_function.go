@@ -21,6 +21,8 @@ var _ MappedNullable = &TriageFunction{}
 type TriageFunction struct {
 	// Virtual address of the function
 	Address int64 `json:"address"`
+	// The function's address space. Absent for the binary's primary address space.
+	AddressSpace *string `json:"address_space,omitempty"`
 	// Capability categories the function exhibits
 	Capabilities []string `json:"capabilities"`
 	// How the function implements each assigned capability. Absent when the run did not record any.
@@ -80,6 +82,38 @@ func (o *TriageFunction) GetAddressOk() (*int64, bool) {
 // SetAddress sets field value
 func (o *TriageFunction) SetAddress(v int64) {
 	o.Address = v
+}
+
+// GetAddressSpace returns the AddressSpace field value if set, zero value otherwise.
+func (o *TriageFunction) GetAddressSpace() string {
+	if o == nil || IsNil(o.AddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.AddressSpace
+}
+
+// GetAddressSpaceOk returns a tuple with the AddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TriageFunction) GetAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.AddressSpace) {
+		return nil, false
+	}
+	return o.AddressSpace, true
+}
+
+// HasAddressSpace returns a boolean if a field has been set.
+func (o *TriageFunction) HasAddressSpace() bool {
+	if o != nil && !IsNil(o.AddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddressSpace gets a reference to the given string and assigns it to the AddressSpace field.
+func (o *TriageFunction) SetAddressSpace(v string) {
+	o.AddressSpace = &v
 }
 
 // GetCapabilities returns the Capabilities field value
@@ -224,6 +258,9 @@ func (o TriageFunction) MarshalJSON() ([]byte, error) {
 func (o TriageFunction) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["address"] = o.Address
+	if !IsNil(o.AddressSpace) {
+		toSerialize["address_space"] = o.AddressSpace
+	}
 	if o.Capabilities != nil {
 		toSerialize["capabilities"] = o.Capabilities
 	}
@@ -281,6 +318,7 @@ func (o *TriageFunction) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "address")
+		delete(additionalProperties, "address_space")
 		delete(additionalProperties, "capabilities")
 		delete(additionalProperties, "capability_implementations")
 		delete(additionalProperties, "id")

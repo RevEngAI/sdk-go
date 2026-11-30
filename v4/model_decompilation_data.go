@@ -21,8 +21,12 @@ var _ MappedNullable = &DecompilationData{}
 type DecompilationData struct {
 	// Source code with placeholders replaced
 	Decompilation *string `json:"decompilation,omitempty"`
+	// What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model's output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model's place. Absent until a run has succeeded.
+	Source *string `json:"source,omitempty"`
 	// Task status
 	Status string `json:"status"`
+	// Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+	Truncation *TraceTruncationResult `json:"truncation,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -78,6 +82,38 @@ func (o *DecompilationData) SetDecompilation(v string) {
 	o.Decompilation = &v
 }
 
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *DecompilationData) GetSource() string {
+	if o == nil || IsNil(o.Source) {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DecompilationData) GetSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.Source) {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *DecompilationData) HasSource() bool {
+	if o != nil && !IsNil(o.Source) {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *DecompilationData) SetSource(v string) {
+	o.Source = &v
+}
+
 // GetStatus returns the Status field value
 func (o *DecompilationData) GetStatus() string {
 	if o == nil {
@@ -102,6 +138,38 @@ func (o *DecompilationData) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetTruncation returns the Truncation field value if set, zero value otherwise.
+func (o *DecompilationData) GetTruncation() TraceTruncationResult {
+	if o == nil || IsNil(o.Truncation) {
+		var ret TraceTruncationResult
+		return ret
+	}
+	return *o.Truncation
+}
+
+// GetTruncationOk returns a tuple with the Truncation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DecompilationData) GetTruncationOk() (*TraceTruncationResult, bool) {
+	if o == nil || IsNil(o.Truncation) {
+		return nil, false
+	}
+	return o.Truncation, true
+}
+
+// HasTruncation returns a boolean if a field has been set.
+func (o *DecompilationData) HasTruncation() bool {
+	if o != nil && !IsNil(o.Truncation) {
+		return true
+	}
+
+	return false
+}
+
+// SetTruncation gets a reference to the given TraceTruncationResult and assigns it to the Truncation field.
+func (o *DecompilationData) SetTruncation(v TraceTruncationResult) {
+	o.Truncation = &v
+}
+
 func (o DecompilationData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -115,7 +183,13 @@ func (o DecompilationData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Decompilation) {
 		toSerialize["decompilation"] = o.Decompilation
 	}
+	if !IsNil(o.Source) {
+		toSerialize["source"] = o.Source
+	}
 	toSerialize["status"] = o.Status
+	if !IsNil(o.Truncation) {
+		toSerialize["truncation"] = o.Truncation
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -160,7 +234,9 @@ func (o *DecompilationData) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "decompilation")
+		delete(additionalProperties, "source")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "truncation")
 		o.AdditionalProperties = additionalProperties
 	}
 

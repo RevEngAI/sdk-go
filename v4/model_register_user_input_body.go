@@ -31,6 +31,8 @@ type RegisterUserInputBody struct {
 	LastName string `json:"last_name"`
 	// Password (minimum 10 characters)
 	Password string `json:"password"`
+	// Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured.
+	Profile *RegistrationProfile `json:"profile,omitempty"`
 	// Username
 	Username string `json:"username"`
 	AdditionalProperties map[string]interface{}
@@ -220,6 +222,38 @@ func (o *RegisterUserInputBody) SetPassword(v string) {
 	o.Password = v
 }
 
+// GetProfile returns the Profile field value if set, zero value otherwise.
+func (o *RegisterUserInputBody) GetProfile() RegistrationProfile {
+	if o == nil || IsNil(o.Profile) {
+		var ret RegistrationProfile
+		return ret
+	}
+	return *o.Profile
+}
+
+// GetProfileOk returns a tuple with the Profile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegisterUserInputBody) GetProfileOk() (*RegistrationProfile, bool) {
+	if o == nil || IsNil(o.Profile) {
+		return nil, false
+	}
+	return o.Profile, true
+}
+
+// HasProfile returns a boolean if a field has been set.
+func (o *RegisterUserInputBody) HasProfile() bool {
+	if o != nil && !IsNil(o.Profile) {
+		return true
+	}
+
+	return false
+}
+
+// SetProfile gets a reference to the given RegistrationProfile and assigns it to the Profile field.
+func (o *RegisterUserInputBody) SetProfile(v RegistrationProfile) {
+	o.Profile = &v
+}
+
 // GetUsername returns the Username field value
 func (o *RegisterUserInputBody) GetUsername() string {
 	if o == nil {
@@ -264,6 +298,9 @@ func (o RegisterUserInputBody) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["last_name"] = o.LastName
 	toSerialize["password"] = o.Password
+	if !IsNil(o.Profile) {
+		toSerialize["profile"] = o.Profile
+	}
 	toSerialize["username"] = o.Username
 
 	for key, value := range o.AdditionalProperties {
@@ -318,6 +355,7 @@ func (o *RegisterUserInputBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "invite_code")
 		delete(additionalProperties, "last_name")
 		delete(additionalProperties, "password")
+		delete(additionalProperties, "profile")
 		delete(additionalProperties, "username")
 		o.AdditionalProperties = additionalProperties
 	}

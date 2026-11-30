@@ -7,13 +7,14 @@ Name | Type | Description | Notes
 **Config** | [**DynamicExecutionRunConfig**](DynamicExecutionRunConfig.md) | Parameters the run was started with | 
 **CreatedAt** | **time.Time** | When the run was started | 
 **Id** | **string** | Run ID | 
+**SourceType** | **string** | Who started the run | 
 **Status** | **string** | Run status | 
 
 ## Methods
 
 ### NewDynamicExecutionRun
 
-`func NewDynamicExecutionRun(config DynamicExecutionRunConfig, createdAt time.Time, id string, status string, ) *DynamicExecutionRun`
+`func NewDynamicExecutionRun(config DynamicExecutionRunConfig, createdAt time.Time, id string, sourceType string, status string, ) *DynamicExecutionRun`
 
 NewDynamicExecutionRun instantiates a new DynamicExecutionRun object
 This constructor will assign default values to properties that have it defined,
@@ -86,6 +87,26 @@ and a boolean to check if the value has been set.
 `func (o *DynamicExecutionRun) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetSourceType
+
+`func (o *DynamicExecutionRun) GetSourceType() string`
+
+GetSourceType returns the SourceType field if non-nil, zero value otherwise.
+
+### GetSourceTypeOk
+
+`func (o *DynamicExecutionRun) GetSourceTypeOk() (*string, bool)`
+
+GetSourceTypeOk returns a tuple with the SourceType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceType
+
+`func (o *DynamicExecutionRun) SetSourceType(v string)`
+
+SetSourceType sets SourceType field to given value.
 
 
 ### GetStatus

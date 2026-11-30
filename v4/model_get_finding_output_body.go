@@ -20,11 +20,13 @@ var _ MappedNullable = &GetFindingOutputBody{}
 
 // GetFindingOutputBody struct for GetFindingOutputBody
 type GetFindingOutputBody struct {
-	// Analyses the finding was derived from that you are permitted to see.
+	// Analyses the finding was derived from, including analyses you could not see on your own. Deleted analyses are left out.
 	AnalysisIds []int64 `json:"analysis_ids"`
 	CreatedAt time.Time `json:"created_at"`
 	// Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps.
 	Details map[string]interface{} `json:"details"`
+	// Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.
+	EvidenceIds []int64 `json:"evidence_ids"`
 	FindingId int64 `json:"finding_id"`
 	FindingType string `json:"finding_type"`
 	InvestigationId int64 `json:"investigation_id"`
@@ -42,11 +44,12 @@ type _GetFindingOutputBody GetFindingOutputBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetFindingOutputBody(analysisIds []int64, createdAt time.Time, details map[string]interface{}, findingId int64, findingType string, investigationId int64, severity string, source string, summary string, title string) *GetFindingOutputBody {
+func NewGetFindingOutputBody(analysisIds []int64, createdAt time.Time, details map[string]interface{}, evidenceIds []int64, findingId int64, findingType string, investigationId int64, severity string, source string, summary string, title string) *GetFindingOutputBody {
 	this := GetFindingOutputBody{}
 	this.AnalysisIds = analysisIds
 	this.CreatedAt = createdAt
 	this.Details = details
+	this.EvidenceIds = evidenceIds
 	this.FindingId = findingId
 	this.FindingType = findingType
 	this.InvestigationId = investigationId
@@ -135,6 +138,30 @@ func (o *GetFindingOutputBody) GetDetailsOk() (map[string]interface{}, bool) {
 // SetDetails sets field value
 func (o *GetFindingOutputBody) SetDetails(v map[string]interface{}) {
 	o.Details = v
+}
+
+// GetEvidenceIds returns the EvidenceIds field value
+func (o *GetFindingOutputBody) GetEvidenceIds() []int64 {
+	if o == nil {
+		var ret []int64
+		return ret
+	}
+
+	return o.EvidenceIds
+}
+
+// GetEvidenceIdsOk returns a tuple with the EvidenceIds field value
+// and a boolean to check if the value has been set.
+func (o *GetFindingOutputBody) GetEvidenceIdsOk() ([]int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EvidenceIds, true
+}
+
+// SetEvidenceIds sets field value
+func (o *GetFindingOutputBody) SetEvidenceIds(v []int64) {
+	o.EvidenceIds = v
 }
 
 // GetFindingId returns the FindingId field value
@@ -318,6 +345,7 @@ func (o GetFindingOutputBody) ToMap() (map[string]interface{}, error) {
 	toSerialize["analysis_ids"] = o.AnalysisIds
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["details"] = o.Details
+	toSerialize["evidence_ids"] = o.EvidenceIds
 	toSerialize["finding_id"] = o.FindingId
 	toSerialize["finding_type"] = o.FindingType
 	toSerialize["investigation_id"] = o.InvestigationId
@@ -341,6 +369,7 @@ func (o *GetFindingOutputBody) UnmarshalJSON(data []byte) (err error) {
 		"analysis_ids",
 		"created_at",
 		"details",
+		"evidence_ids",
 		"finding_id",
 		"finding_type",
 		"investigation_id",
@@ -380,6 +409,7 @@ func (o *GetFindingOutputBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "analysis_ids")
 		delete(additionalProperties, "created_at")
 		delete(additionalProperties, "details")
+		delete(additionalProperties, "evidence_ids")
 		delete(additionalProperties, "finding_id")
 		delete(additionalProperties, "finding_type")
 		delete(additionalProperties, "investigation_id")

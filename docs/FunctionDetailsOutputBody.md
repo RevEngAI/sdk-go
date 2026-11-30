@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **BinaryId** | **int64** |  | 
 **Creation** | **time.Time** |  | 
 **Debug** | **bool** |  | 
+**FunctionAddressSpace** | Pointer to **string** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **FunctionId** | **int64** |  | 
 **FunctionName** | **string** |  | 
 **FunctionSize** | **int64** |  | 
@@ -113,6 +114,31 @@ and a boolean to check if the value has been set.
 
 SetDebug sets Debug field to given value.
 
+
+### GetFunctionAddressSpace
+
+`func (o *FunctionDetailsOutputBody) GetFunctionAddressSpace() string`
+
+GetFunctionAddressSpace returns the FunctionAddressSpace field if non-nil, zero value otherwise.
+
+### GetFunctionAddressSpaceOk
+
+`func (o *FunctionDetailsOutputBody) GetFunctionAddressSpaceOk() (*string, bool)`
+
+GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionAddressSpace
+
+`func (o *FunctionDetailsOutputBody) SetFunctionAddressSpace(v string)`
+
+SetFunctionAddressSpace sets FunctionAddressSpace field to given value.
+
+### HasFunctionAddressSpace
+
+`func (o *FunctionDetailsOutputBody) HasFunctionAddressSpace() bool`
+
+HasFunctionAddressSpace returns a boolean if a field has been set.
 
 ### GetFunctionId
 

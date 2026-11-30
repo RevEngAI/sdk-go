@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **InviteCode** | Pointer to **string** | Invite code from the registration email | [optional] 
 **LastName** | **string** | Last name | 
 **Password** | **string** | Password (minimum 10 characters) | 
+**Profile** | Pointer to [**RegistrationProfile**](RegistrationProfile.md) | Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured. | [optional] 
 **Username** | **string** | Username | 
 
 ## Methods
@@ -160,6 +161,31 @@ and a boolean to check if the value has been set.
 
 SetPassword sets Password field to given value.
 
+
+### GetProfile
+
+`func (o *RegisterUserInputBody) GetProfile() RegistrationProfile`
+
+GetProfile returns the Profile field if non-nil, zero value otherwise.
+
+### GetProfileOk
+
+`func (o *RegisterUserInputBody) GetProfileOk() (*RegistrationProfile, bool)`
+
+GetProfileOk returns a tuple with the Profile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProfile
+
+`func (o *RegisterUserInputBody) SetProfile(v RegistrationProfile)`
+
+SetProfile sets Profile field to given value.
+
+### HasProfile
+
+`func (o *RegisterUserInputBody) HasProfile() bool`
+
+HasProfile returns a boolean if a field has been set.
 
 ### GetUsername
 

@@ -23,6 +23,8 @@ type Capability struct {
 	Capability string `json:"capability"`
 	// What the function does to exhibit the capability
 	Description string `json:"description"`
+	// The function's address space. Absent for the binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	// ID of the function
 	FunctionId int64 `json:"function_id"`
 	// Name of the function
@@ -105,6 +107,38 @@ func (o *Capability) GetDescriptionOk() (*string, bool) {
 // SetDescription sets field value
 func (o *Capability) SetDescription(v string) {
 	o.Description = v
+}
+
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *Capability) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Capability) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *Capability) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *Capability) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
 }
 
 // GetFunctionId returns the FunctionId field value
@@ -215,6 +249,9 @@ func (o Capability) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["capability"] = o.Capability
 	toSerialize["description"] = o.Description
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId
 	toSerialize["function_name"] = o.FunctionName
 	toSerialize["function_vaddr"] = o.FunctionVaddr
@@ -269,6 +306,7 @@ func (o *Capability) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "capability")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_name")
 		delete(additionalProperties, "function_vaddr")

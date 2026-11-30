@@ -15,6 +15,8 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
+	"time"
 )
 
 
@@ -119,6 +121,7 @@ func (a *BillingAPIService) V3GetCreditEstimatesExecute(r ApiV3GetCreditEstimate
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 500 {
 			var v APIError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -127,6 +130,272 @@ func (a *BillingAPIService) V3GetCreditEstimatesExecute(r ApiV3GetCreditEstimate
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiV3ListUserCreditTransactionsRequest struct {
+	ctx context.Context
+	ApiService *BillingAPIService
+	userId int64
+	pageSize *int64
+	nextPageToken *string
+	analysisId *int64
+	withoutAnalysis *bool
+	direction *[]string
+	kind *[]string
+	refundStatus *string
+	from *time.Time
+	to *time.Time
+}
+
+// Maximum number of entries in the page
+func (r ApiV3ListUserCreditTransactionsRequest) PageSize(pageSize int64) ApiV3ListUserCreditTransactionsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Opaque cursor from a previous response&#39;s next_page_token. Send the same filters with it
+func (r ApiV3ListUserCreditTransactionsRequest) NextPageToken(nextPageToken string) ApiV3ListUserCreditTransactionsRequest {
+	r.nextPageToken = &nextPageToken
+	return r
+}
+
+// Only entries for this analysis. Cannot be combined with without_analysis
+func (r ApiV3ListUserCreditTransactionsRequest) AnalysisId(analysisId int64) ApiV3ListUserCreditTransactionsRequest {
+	r.analysisId = &analysisId
+	return r
+}
+
+// Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id
+func (r ApiV3ListUserCreditTransactionsRequest) WithoutAnalysis(withoutAnalysis bool) ApiV3ListUserCreditTransactionsRequest {
+	r.withoutAnalysis = &withoutAnalysis
+	return r
+}
+
+// Only entries in one of these directions. Leave empty for all
+func (r ApiV3ListUserCreditTransactionsRequest) Direction(direction []string) ApiV3ListUserCreditTransactionsRequest {
+	r.direction = &direction
+	return r
+}
+
+// Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all
+func (r ApiV3ListUserCreditTransactionsRequest) Kind(kind []string) ApiV3ListUserCreditTransactionsRequest {
+	r.kind = &kind
+	return r
+}
+
+// refunded keeps only refunded charges and their refunds; not_refunded drops them
+func (r ApiV3ListUserCreditTransactionsRequest) RefundStatus(refundStatus string) ApiV3ListUserCreditTransactionsRequest {
+	r.refundStatus = &refundStatus
+	return r
+}
+
+// Only entries at or after this time, in RFC 3339
+func (r ApiV3ListUserCreditTransactionsRequest) From(from time.Time) ApiV3ListUserCreditTransactionsRequest {
+	r.from = &from
+	return r
+}
+
+// Only entries before this time, in RFC 3339. Must be after from
+func (r ApiV3ListUserCreditTransactionsRequest) To(to time.Time) ApiV3ListUserCreditTransactionsRequest {
+	r.to = &to
+	return r
+}
+
+func (r ApiV3ListUserCreditTransactionsRequest) Execute() (*ListUserCreditTransactionsOutputBody, *http.Response, error) {
+	return r.ApiService.V3ListUserCreditTransactionsExecute(r)
+}
+
+/*
+V3ListUserCreditTransactions List a user's credit transactions
+
+Returns every movement of the user's credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.
+
+**Error codes:**
+- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userId User whose credit history to list
+ @return ApiV3ListUserCreditTransactionsRequest
+*/
+func (a *BillingAPIService) V3ListUserCreditTransactions(ctx context.Context, userId int64) ApiV3ListUserCreditTransactionsRequest {
+	return ApiV3ListUserCreditTransactionsRequest{
+		ApiService: a,
+		ctx: ctx,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return ListUserCreditTransactionsOutputBody
+func (a *BillingAPIService) V3ListUserCreditTransactionsExecute(r ApiV3ListUserCreditTransactionsRequest) (*ListUserCreditTransactionsOutputBody, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListUserCreditTransactionsOutputBody
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BillingAPIService.V3ListUserCreditTransactions")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v3/users/{user_id}/credit-transactions"
+	localVarPath = strings.Replace(localVarPath, "{"+"user_id"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.userId < 1 {
+		return localVarReturnValue, nil, reportError("userId must be greater than 1")
+	}
+
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	} else {
+		var defaultValue int64 = 100
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.nextPageToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next_page_token", r.nextPageToken, "form", "")
+	}
+	if r.analysisId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "analysis_id", r.analysisId, "form", "")
+	}
+	if r.withoutAnalysis != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "without_analysis", r.withoutAnalysis, "form", "")
+	}
+	if r.direction != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "direction", r.direction, "form", "csv")
+	}
+	if r.kind != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "kind", r.kind, "form", "csv")
+	}
+	if r.refundStatus != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "refund_status", r.refundStatus, "form", "")
+	} else {
+		var defaultValue string = "any"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "refund_status", defaultValue, "form", "")
+		r.refundStatus = &defaultValue
+	}
+	if r.from != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "from", r.from, "form", "")
+	}
+	if r.to != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "to", r.to, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["APIKey"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v APIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 

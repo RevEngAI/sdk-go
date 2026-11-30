@@ -6,7 +6,6 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetAnalysisFunctionsPaginated**](AnalysesResultsMetadataAPI.md#GetAnalysisFunctionsPaginated) | **Get** /v2/analyses/{analysis_id}/functions | Get functions from analysis
 [**GetCapabilities**](AnalysesResultsMetadataAPI.md#GetCapabilities) | **Get** /v2/analyses/{analysis_id}/capabilities | Gets the capabilities from the analysis
-[**GetFunctionsList**](AnalysesResultsMetadataAPI.md#GetFunctionsList) | **Get** /v2/analyses/{analysis_id}/functions/list | Gets functions from analysis
 [**GetTags**](AnalysesResultsMetadataAPI.md#GetTags) | **Get** /v2/analyses/{analysis_id}/tags | Get function tags with maliciousness score
 [**V3GetAnalysisFeedback**](AnalysesResultsMetadataAPI.md#V3GetAnalysisFeedback) | **Get** /v3/analyses/{analysis_id}/feedback/{type} | Get the caller&#39;s feedback on an analysis.
 [**V3GetAnalysisXref**](AnalysesResultsMetadataAPI.md#V3GetAnalysisXref) | **Get** /v3/analyses/{analysis_id}/xrefs/{vaddr} | Look up xrefs by virtual address.
@@ -143,88 +142,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**BaseResponseCapabilities**](BaseResponseCapabilities.md)
-
-### Authorization
-
-[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetFunctionsList
-
-> BaseResponseAnalysisFunctions GetFunctionsList(ctx, analysisId).SearchTerm(searchTerm).MinVAddr(minVAddr).MaxVAddr(maxVAddr).IncludeEmbeddings(includeEmbeddings).Page(page).PageSize(pageSize).Execute()
-
-Gets functions from analysis
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
-)
-
-func main() {
-	analysisId := int32(56) // int32 | 
-	searchTerm := "searchTerm_example" // string |  (optional)
-	minVAddr := int32(56) // int32 |  (optional)
-	maxVAddr := int32(56) // int32 |  (optional)
-	includeEmbeddings := true // bool |  (optional) (default to true)
-	page := int32(56) // int32 | The page number to retrieve. (optional) (default to 1)
-	pageSize := int32(56) // int32 | Number of items per page. (optional) (default to 1000)
-
-	configuration := revengai.NewConfiguration()
-	apiClient := revengai.NewAPIClient(configuration)
-	resp, r, err := apiClient.AnalysesResultsMetadataAPI.GetFunctionsList(context.Background(), analysisId).SearchTerm(searchTerm).MinVAddr(minVAddr).MaxVAddr(maxVAddr).IncludeEmbeddings(includeEmbeddings).Page(page).PageSize(pageSize).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AnalysesResultsMetadataAPI.GetFunctionsList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetFunctionsList`: BaseResponseAnalysisFunctions
-	fmt.Fprintf(os.Stdout, "Response from `AnalysesResultsMetadataAPI.GetFunctionsList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**analysisId** | **int32** |  | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetFunctionsListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **searchTerm** | **string** |  | 
- **minVAddr** | **int32** |  | 
- **maxVAddr** | **int32** |  | 
- **includeEmbeddings** | **bool** |  | [default to true]
- **page** | **int32** | The page number to retrieve. | [default to 1]
- **pageSize** | **int32** | Number of items per page. | [default to 1000]
-
-### Return type
-
-[**BaseResponseAnalysisFunctions**](BaseResponseAnalysisFunctions.md)
 
 ### Authorization
 

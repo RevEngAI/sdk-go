@@ -25,6 +25,8 @@ type Technique struct {
 	EndAddr string `json:"end_addr"`
 	// Address of the containing function, hex-encoded
 	FunctionAddr string `json:"function_addr"`
+	// The containing function's address space. Absent for the binary's primary address space.
+	FunctionAddressSpace *string `json:"function_address_space,omitempty"`
 	// ID of the containing function
 	FunctionId int64 `json:"function_id"`
 	// Name of the containing function
@@ -141,6 +143,38 @@ func (o *Technique) GetFunctionAddrOk() (*string, bool) {
 // SetFunctionAddr sets field value
 func (o *Technique) SetFunctionAddr(v string) {
 	o.FunctionAddr = v
+}
+
+// GetFunctionAddressSpace returns the FunctionAddressSpace field value if set, zero value otherwise.
+func (o *Technique) GetFunctionAddressSpace() string {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.FunctionAddressSpace
+}
+
+// GetFunctionAddressSpaceOk returns a tuple with the FunctionAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Technique) GetFunctionAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.FunctionAddressSpace) {
+		return nil, false
+	}
+	return o.FunctionAddressSpace, true
+}
+
+// HasFunctionAddressSpace returns a boolean if a field has been set.
+func (o *Technique) HasFunctionAddressSpace() bool {
+	if o != nil && !IsNil(o.FunctionAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunctionAddressSpace gets a reference to the given string and assigns it to the FunctionAddressSpace field.
+func (o *Technique) SetFunctionAddressSpace(v string) {
+	o.FunctionAddressSpace = &v
 }
 
 // GetFunctionId returns the FunctionId field value
@@ -324,6 +358,9 @@ func (o Technique) ToMap() (map[string]interface{}, error) {
 	toSerialize["description"] = o.Description
 	toSerialize["end_addr"] = o.EndAddr
 	toSerialize["function_addr"] = o.FunctionAddr
+	if !IsNil(o.FunctionAddressSpace) {
+		toSerialize["function_address_space"] = o.FunctionAddressSpace
+	}
 	toSerialize["function_id"] = o.FunctionId
 	toSerialize["function_name"] = o.FunctionName
 	toSerialize["start_addr"] = o.StartAddr
@@ -386,6 +423,7 @@ func (o *Technique) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "end_addr")
 		delete(additionalProperties, "function_addr")
+		delete(additionalProperties, "function_address_space")
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "function_name")
 		delete(additionalProperties, "start_addr")

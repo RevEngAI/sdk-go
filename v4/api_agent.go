@@ -6206,6 +6206,7 @@ func (a *AgentAPIService) V3ListOperationPrerequisitesExecute(r ApiV3ListOperati
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 500 {
 			var v APIError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -6214,6 +6215,7 @@ func (a *AgentAPIService) V3ListOperationPrerequisitesExecute(r ApiV3ListOperati
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 

@@ -20,6 +20,7 @@ var _ MappedNullable = &ToolCallProgressData{}
 type ToolCallProgressData struct {
 	Message *string `json:"message,omitempty"`
 	ToolCallId *string `json:"tool_call_id,omitempty"`
+	Updated []EntityUpdate `json:"updated,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -106,6 +107,39 @@ func (o *ToolCallProgressData) SetToolCallId(v string) {
 	o.ToolCallId = &v
 }
 
+// GetUpdated returns the Updated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ToolCallProgressData) GetUpdated() []EntityUpdate {
+	if o == nil {
+		var ret []EntityUpdate
+		return ret
+	}
+	return o.Updated
+}
+
+// GetUpdatedOk returns a tuple with the Updated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ToolCallProgressData) GetUpdatedOk() ([]EntityUpdate, bool) {
+	if o == nil || IsNil(o.Updated) {
+		return nil, false
+	}
+	return o.Updated, true
+}
+
+// HasUpdated returns a boolean if a field has been set.
+func (o *ToolCallProgressData) HasUpdated() bool {
+	if o != nil && !IsNil(o.Updated) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdated gets a reference to the given []EntityUpdate and assigns it to the Updated field.
+func (o *ToolCallProgressData) SetUpdated(v []EntityUpdate) {
+	o.Updated = v
+}
+
 func (o ToolCallProgressData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o ToolCallProgressData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ToolCallId) {
 		toSerialize["tool_call_id"] = o.ToolCallId
+	}
+	if o.Updated != nil {
+		toSerialize["updated"] = o.Updated
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -146,6 +183,7 @@ func (o *ToolCallProgressData) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "message")
 		delete(additionalProperties, "tool_call_id")
+		delete(additionalProperties, "updated")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -153,7 +153,6 @@ Class | Method | HTTP request | Description
 *AnalysesCoreAPI* | [**InsertAnalysisLog**](docs/AnalysesCoreAPI.md#insertanalysislog) | **Post** /v2/analyses/{analysis_id}/logs | Insert a log entry for an analysis
 *AnalysesCoreAPI* | [**ListAnalyses**](docs/AnalysesCoreAPI.md#listanalyses) | **Get** /v2/analyses/list | Gets the most recent analyses
 *AnalysesCoreAPI* | [**LookupBinaryId**](docs/AnalysesCoreAPI.md#lookupbinaryid) | **Get** /v2/analyses/lookup/{binary_id} | Gets the analysis ID from binary ID
-*AnalysesCoreAPI* | [**RequeueAnalysis**](docs/AnalysesCoreAPI.md#requeueanalysis) | **Post** /v2/analyses/{analysis_id}/requeue | Requeue Analysis
 *AnalysesCoreAPI* | [**StartAnalysisFunctionMatching**](docs/AnalysesCoreAPI.md#startanalysisfunctionmatching) | **Post** /v3/analyses/{analysis_id}/functions/matches | Start function matching for an analysis
 *AnalysesCoreAPI* | [**UpdateAnalysis**](docs/AnalysesCoreAPI.md#updateanalysis) | **Patch** /v2/analyses/{analysis_id} | Update Analysis
 *AnalysesCoreAPI* | [**UpdateAnalysisTags**](docs/AnalysesCoreAPI.md#updateanalysistags) | **Patch** /v2/analyses/{analysis_id}/tags | Update Analysis Tags
@@ -204,7 +203,6 @@ Class | Method | HTTP request | Description
 *AnalysesCoreAPI* | [**V3UpgradeAnalysisModel**](docs/AnalysesCoreAPI.md#v3upgradeanalysismodel) | **Post** /v3/analyses/{analysis_id}/upgrade-model | Re-analyse on the latest model
 *AnalysesResultsMetadataAPI* | [**GetAnalysisFunctionsPaginated**](docs/AnalysesResultsMetadataAPI.md#getanalysisfunctionspaginated) | **Get** /v2/analyses/{analysis_id}/functions | Get functions from analysis
 *AnalysesResultsMetadataAPI* | [**GetCapabilities**](docs/AnalysesResultsMetadataAPI.md#getcapabilities) | **Get** /v2/analyses/{analysis_id}/capabilities | Gets the capabilities from the analysis
-*AnalysesResultsMetadataAPI* | [**GetFunctionsList**](docs/AnalysesResultsMetadataAPI.md#getfunctionslist) | **Get** /v2/analyses/{analysis_id}/functions/list | Gets functions from analysis
 *AnalysesResultsMetadataAPI* | [**GetTags**](docs/AnalysesResultsMetadataAPI.md#gettags) | **Get** /v2/analyses/{analysis_id}/tags | Get function tags with maliciousness score
 *AnalysesResultsMetadataAPI* | [**V3GetAnalysisFeedback**](docs/AnalysesResultsMetadataAPI.md#v3getanalysisfeedback) | **Get** /v3/analyses/{analysis_id}/feedback/{type} | Get the caller&#39;s feedback on an analysis.
 *AnalysesResultsMetadataAPI* | [**V3GetAnalysisXref**](docs/AnalysesResultsMetadataAPI.md#v3getanalysisxref) | **Get** /v3/analyses/{analysis_id}/xrefs/{vaddr} | Look up xrefs by virtual address.
@@ -222,6 +220,7 @@ Class | Method | HTTP request | Description
 *AuthenticationUsersAPI* | [**V3ListUsers**](docs/AuthenticationUsersAPI.md#v3listusers) | **Get** /v3/users | Search users
 *AuthenticationUsersAPI* | [**V3SubmitUserFeedback**](docs/AuthenticationUsersAPI.md#v3submituserfeedback) | **Post** /v3/users/feedback | Submit feedback
 *BillingAPI* | [**V3GetCreditEstimates**](docs/BillingAPI.md#v3getcreditestimates) | **Get** /v3/credit-estimates | Get credit estimates.
+*BillingAPI* | [**V3ListUserCreditTransactions**](docs/BillingAPI.md#v3listusercredittransactions) | **Get** /v3/users/{user_id}/credit-transactions | List a user&#39;s credit transactions
 *BinariesAPI* | [**DownloadZippedBinary**](docs/BinariesAPI.md#downloadzippedbinary) | **Get** /v2/binaries/{binary_id}/download-zipped | Downloads a zipped binary with password protection
 *BinariesAPI* | [**GetBinaryAdditionalDetails**](docs/BinariesAPI.md#getbinaryadditionaldetails) | **Get** /v2/binaries/{binary_id}/additional-details | Gets the additional details of a binary
 *BinariesAPI* | [**GetBinaryAdditionalDetailsStatus**](docs/BinariesAPI.md#getbinaryadditionaldetailsstatus) | **Get** /v2/binaries/{binary_id}/additional-details/status | Gets the status of the additional details task for a binary
@@ -293,6 +292,7 @@ Class | Method | HTTP request | Description
 *FunctionsAIDecompilationAPI* | [**RegenerateAiDecompilationSummary**](docs/FunctionsAIDecompilationAPI.md#regenerateaidecompilationsummary) | **Post** /v3/functions/{function_id}/ai-decompilation/summary | Regenerate AI decompilation summary
 *FunctionsAIDecompilationAPI* | [**StreamAiDecompilation**](docs/FunctionsAIDecompilationAPI.md#streamaidecompilation) | **Get** /v3/functions/{function_id}/ai-decompilation/events | Stream live AI decompilation output (SSE)
 *FunctionsAIDecompilationAPI* | [**UpsertAiDecompilationRating**](docs/FunctionsAIDecompilationAPI.md#upsertaidecompilationrating) | **Patch** /v2/functions/{function_id}/ai-decompilation/rating | Upsert rating for AI decompilation
+*FunctionsAIDecompilationAPI* | [**V3AbortAiDecompilationPostprocess**](docs/FunctionsAIDecompilationAPI.md#v3abortaidecompilationpostprocess) | **Post** /v3/functions/{function_id}/ai-decompilation/postprocess/abort | Stop AI decompilation post-processing
 *FunctionsAIDecompilationAPI* | [**V3AcceptAiDecompilationTypeSuggestions**](docs/FunctionsAIDecompilationAPI.md#v3acceptaidecompilationtypesuggestions) | **Post** /v3/functions/{function_id}/ai-decompilation/type-suggestions/accept | Accept AI decompilation type suggestions
 *FunctionsAIDecompilationAPI* | [**V3GetAiDecompilationLineAttributions**](docs/FunctionsAIDecompilationAPI.md#v3getaidecompilationlineattributions) | **Get** /v3/functions/{function_id}/ai-decompilation/line-attributions | Get AI decompilation line attributions
 *FunctionsAIDecompilationAPI* | [**V3GetAiDecompilationRating**](docs/FunctionsAIDecompilationAPI.md#v3getaidecompilationrating) | **Get** /v3/functions/{function_id}/ai-decompilation/rating | Get AI decompilation rating
@@ -338,18 +338,23 @@ Class | Method | HTTP request | Description
 *FunctionsRenamingHistoryAPI* | [**RevertFunctionName_0**](docs/FunctionsRenamingHistoryAPI.md#revertfunctionname_0) | **Post** /v3/functions/{function_id}/history/{history_id}/revert | Revert function name
 *IAMUsersAPI* | [**GetMe**](docs/IAMUsersAPI.md#getme) | **Get** /v2/iam/me | Get current user
 *IAMUsersAPI* | [**GetMyPermissions**](docs/IAMUsersAPI.md#getmypermissions) | **Get** /v2/iam/me/permissions | Get current user permissions
+*InvestigationsAPI* | [**V3AnalyseInvestigationEvidence**](docs/InvestigationsAPI.md#v3analyseinvestigationevidence) | **Post** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 *InvestigationsAPI* | [**V3CreateInvestigation**](docs/InvestigationsAPI.md#v3createinvestigation) | **Post** /v3/investigations | Create an investigation.
 *InvestigationsAPI* | [**V3CreateInvestigationConversation**](docs/InvestigationsAPI.md#v3createinvestigationconversation) | **Post** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
 *InvestigationsAPI* | [**V3DeleteInvestigation**](docs/InvestigationsAPI.md#v3deleteinvestigation) | **Delete** /v3/investigations/{investigation_id} | Delete an investigation.
+*InvestigationsAPI* | [**V3DeleteInvestigationEvidence**](docs/InvestigationsAPI.md#v3deleteinvestigationevidence) | **Delete** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
+*InvestigationsAPI* | [**V3DownloadInvestigationEvidence**](docs/InvestigationsAPI.md#v3downloadinvestigationevidence) | **Get** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
 *InvestigationsAPI* | [**V3GetInvestigation**](docs/InvestigationsAPI.md#v3getinvestigation) | **Get** /v3/investigations/{investigation_id} | Get an investigation.
 *InvestigationsAPI* | [**V3GetInvestigationFinding**](docs/InvestigationsAPI.md#v3getinvestigationfinding) | **Get** /v3/investigations/{investigation_id}/findings/{finding_id} | Get a finding of an investigation.
 *InvestigationsAPI* | [**V3ListInvestigationAgentRuns**](docs/InvestigationsAPI.md#v3listinvestigationagentruns) | **Get** /v3/investigations/agent-runs | List agent runs on investigations.
 *InvestigationsAPI* | [**V3ListInvestigationConversations**](docs/InvestigationsAPI.md#v3listinvestigationconversations) | **Get** /v3/investigations/{investigation_id}/conversations | List the conversations of an investigation.
+*InvestigationsAPI* | [**V3ListInvestigationEvidence**](docs/InvestigationsAPI.md#v3listinvestigationevidence) | **Get** /v3/investigations/{investigation_id}/evidence | List the evidence of an investigation.
 *InvestigationsAPI* | [**V3ListInvestigationFindings**](docs/InvestigationsAPI.md#v3listinvestigationfindings) | **Get** /v3/investigations/{investigation_id}/findings | List the findings of an investigation.
 *InvestigationsAPI* | [**V3ListInvestigationSpend**](docs/InvestigationsAPI.md#v3listinvestigationspend) | **Get** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 *InvestigationsAPI* | [**V3ListInvestigations**](docs/InvestigationsAPI.md#v3listinvestigations) | **Get** /v3/investigations | List investigations.
 *InvestigationsAPI* | [**V3PatchInvestigation**](docs/InvestigationsAPI.md#v3patchinvestigation) | **Patch** /v3/investigations/{investigation_id} | Update an investigation.
 *InvestigationsAPI* | [**V3SetInvestigationBudget**](docs/InvestigationsAPI.md#v3setinvestigationbudget) | **Put** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
+*InvestigationsAPI* | [**V3UploadInvestigationEvidence**](docs/InvestigationsAPI.md#v3uploadinvestigationevidence) | **Post** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
 *ModelsAPI* | [**GetModels**](docs/ModelsAPI.md#getmodels) | **Get** /v2/models | Gets models
 *ReportsAPI* | [**CreatePdfReport**](docs/ReportsAPI.md#createpdfreport) | **Post** /v3/analyses/{analysis_id}/pdf | Start PDF report generation
 *ReportsAPI* | [**DownloadPdfReport**](docs/ReportsAPI.md#downloadpdfreport) | **Get** /v3/analyses/{analysis_id}/pdf | Download generated PDF report
@@ -364,6 +369,7 @@ Class | Method | HTTP request | Description
 
  - [APICombinationEvidence](docs/APICombinationEvidence.md)
  - [APIError](docs/APIError.md)
+ - [AbortPostprocessOutputBody](docs/AbortPostprocessOutputBody.md)
  - [AcceptTypeSuggestionsInputBody](docs/AcceptTypeSuggestionsInputBody.md)
  - [AcceptTypeSuggestionsOutputBody](docs/AcceptTypeSuggestionsOutputBody.md)
  - [AcceptedType](docs/AcceptedType.md)
@@ -389,6 +395,8 @@ Class | Method | HTTP request | Description
  - [AgentStatusCountsBody](docs/AgentStatusCountsBody.md)
  - [AgentWorkflowUsageOutputBody](docs/AgentWorkflowUsageOutputBody.md)
  - [AiDecompilationRating](docs/AiDecompilationRating.md)
+ - [AnalyseEvidenceOperation](docs/AnalyseEvidenceOperation.md)
+ - [AnalyseEvidenceRequest](docs/AnalyseEvidenceRequest.md)
  - [AnalysisAccessBody](docs/AnalysisAccessBody.md)
  - [AnalysisAccessInfo](docs/AnalysisAccessInfo.md)
  - [AnalysisBasicInfoOutputBody](docs/AnalysisBasicInfoOutputBody.md)
@@ -407,7 +415,6 @@ Class | Method | HTTP request | Description
  - [AnalysisDetailResponse](docs/AnalysisDetailResponse.md)
  - [AnalysisFunctionEntry](docs/AnalysisFunctionEntry.md)
  - [AnalysisFunctionMapping](docs/AnalysisFunctionMapping.md)
- - [AnalysisFunctions](docs/AnalysisFunctions.md)
  - [AnalysisFunctionsList](docs/AnalysisFunctionsList.md)
  - [AnalysisLogEntry](docs/AnalysisLogEntry.md)
  - [AnalysisLogMessage](docs/AnalysisLogMessage.md)
@@ -450,7 +457,6 @@ Class | Method | HTTP request | Description
  - [BaseResponseAnalysisCreateResponse](docs/BaseResponseAnalysisCreateResponse.md)
  - [BaseResponseAnalysisDetailResponse](docs/BaseResponseAnalysisDetailResponse.md)
  - [BaseResponseAnalysisFunctionMapping](docs/BaseResponseAnalysisFunctionMapping.md)
- - [BaseResponseAnalysisFunctions](docs/BaseResponseAnalysisFunctions.md)
  - [BaseResponseAnalysisFunctionsList](docs/BaseResponseAnalysisFunctionsList.md)
  - [BaseResponseAnalysisTags](docs/BaseResponseAnalysisTags.md)
  - [BaseResponseAnalysisUpdateTagsResponse](docs/BaseResponseAnalysisUpdateTagsResponse.md)
@@ -471,7 +477,6 @@ Class | Method | HTTP request | Description
  - [BaseResponseCollectionTagsUpdateResponse](docs/BaseResponseCollectionTagsUpdateResponse.md)
  - [BaseResponseCommentResponse](docs/BaseResponseCommentResponse.md)
  - [BaseResponseConfigResponse](docs/BaseResponseConfigResponse.md)
- - [BaseResponseCreated](docs/BaseResponseCreated.md)
  - [BaseResponseDict](docs/BaseResponseDict.md)
  - [BaseResponseFunctionBlocksResponse](docs/BaseResponseFunctionBlocksResponse.md)
  - [BaseResponseFunctionCapabilityResponse](docs/BaseResponseFunctionCapabilityResponse.md)
@@ -614,7 +619,7 @@ Class | Method | HTTP request | Description
  - [CreateUnionDataType](docs/CreateUnionDataType.md)
  - [CreateUnknownDataType](docs/CreateUnknownDataType.md)
  - [CreateUserInputBody](docs/CreateUserInputBody.md)
- - [Created](docs/Created.md)
+ - [CreditTransactionBody](docs/CreditTransactionBody.md)
  - [CryptoCall](docs/CryptoCall.md)
  - [CryptoDirectMatch](docs/CryptoDirectMatch.md)
  - [CryptoExplainMetadata](docs/CryptoExplainMetadata.md)
@@ -702,8 +707,10 @@ Class | Method | HTTP request | Description
  - [EventTypesApplied](docs/EventTypesApplied.md)
  - [EventTypesSuggested](docs/EventTypesSuggested.md)
  - [EventWarning](docs/EventWarning.md)
+ - [EvidenceBody](docs/EvidenceBody.md)
  - [EvidenceEffect](docs/EvidenceEffect.md)
  - [EvidenceInner](docs/EvidenceInner.md)
+ - [EvidenceSandboxConfig](docs/EvidenceSandboxConfig.md)
  - [EvidenceStrength](docs/EvidenceStrength.md)
  - [Example](docs/Example.md)
  - [ExecutionCall](docs/ExecutionCall.md)
@@ -739,7 +746,6 @@ Class | Method | HTTP request | Description
  - [FindingBody](docs/FindingBody.md)
  - [FindingCountsBody](docs/FindingCountsBody.md)
  - [FormFile](docs/FormFile.md)
- - [Function](docs/Function.md)
  - [FunctionBlockDestinationResponse](docs/FunctionBlockDestinationResponse.md)
  - [FunctionBlockResponse](docs/FunctionBlockResponse.md)
  - [FunctionBlocksResponse](docs/FunctionBlocksResponse.md)
@@ -843,6 +849,7 @@ Class | Method | HTTP request | Description
  - [ListConversationsOutputBody](docs/ListConversationsOutputBody.md)
  - [ListDataTypeFunctionsBody](docs/ListDataTypeFunctionsBody.md)
  - [ListDynamicExecutionRunsOutputBody](docs/ListDynamicExecutionRunsOutputBody.md)
+ - [ListEvidenceOutputBody](docs/ListEvidenceOutputBody.md)
  - [ListExampleAnalysesOutputBody](docs/ListExampleAnalysesOutputBody.md)
  - [ListFindingsOutputBody](docs/ListFindingsOutputBody.md)
  - [ListFunctionGlobalsOutputBody](docs/ListFunctionGlobalsOutputBody.md)
@@ -858,6 +865,7 @@ Class | Method | HTTP request | Description
  - [ListSecretStoreOutputBody](docs/ListSecretStoreOutputBody.md)
  - [ListSpendOutputBody](docs/ListSpendOutputBody.md)
  - [ListTeamsOutputBody](docs/ListTeamsOutputBody.md)
+ - [ListUserCreditTransactionsOutputBody](docs/ListUserCreditTransactionsOutputBody.md)
  - [ListUsersOutputBody](docs/ListUsersOutputBody.md)
  - [LocationOutputBody](docs/LocationOutputBody.md)
  - [Logs](docs/Logs.md)
@@ -948,13 +956,13 @@ Class | Method | HTTP request | Description
  - [ProductOutput](docs/ProductOutput.md)
  - [ProductSummary](docs/ProductSummary.md)
  - [ProgressMessage](docs/ProgressMessage.md)
+ - [ProgressPass](docs/ProgressPass.md)
  - [ProseEvent](docs/ProseEvent.md)
  - [ProtocolsAgentResponse](docs/ProtocolsAgentResponse.md)
  - [PublicTeamBody](docs/PublicTeamBody.md)
  - [PublicUserBody](docs/PublicUserBody.md)
  - [QueuedWorkflowTaskResponse](docs/QueuedWorkflowTaskResponse.md)
  - [RatingOutputBody](docs/RatingOutputBody.md)
- - [ReAnalysisForm](docs/ReAnalysisForm.md)
  - [Recent](docs/Recent.md)
  - [RecordedFeedback](docs/RecordedFeedback.md)
  - [ReferencedConstant](docs/ReferencedConstant.md)
@@ -962,6 +970,7 @@ Class | Method | HTTP request | Description
  - [RefreshBody](docs/RefreshBody.md)
  - [RegenerateOutputBody](docs/RegenerateOutputBody.md)
  - [RegisterUserInputBody](docs/RegisterUserInputBody.md)
+ - [RegistrationProfile](docs/RegistrationProfile.md)
  - [RegistryOperation](docs/RegistryOperation.md)
  - [RelatedBinary](docs/RelatedBinary.md)
  - [RelativeBinaryResponse](docs/RelativeBinaryResponse.md)
@@ -1125,6 +1134,7 @@ Class | Method | HTTP request | Description
  - [ToolCallResultData](docs/ToolCallResultData.md)
  - [ToolCallStartData](docs/ToolCallStartData.md)
  - [ToolConfirmationRequiredData](docs/ToolConfirmationRequiredData.md)
+ - [TraceTruncationResult](docs/TraceTruncationResult.md)
  - [TriageFunction](docs/TriageFunction.md)
  - [TriageFunctionResponse](docs/TriageFunctionResponse.md)
  - [TriageReportResponse](docs/TriageReportResponse.md)
@@ -1185,6 +1195,7 @@ Class | Method | HTTP request | Description
  - [UserCredits](docs/UserCredits.md)
  - [UserIdentity](docs/UserIdentity.md)
  - [UserProfile](docs/UserProfile.md)
+ - [VaddrRange](docs/VaddrRange.md)
  - [VirusTotalScanMetadata](docs/VirusTotalScanMetadata.md)
  - [VirusTotalScanResult](docs/VirusTotalScanResult.md)
  - [WarningEvent](docs/WarningEvent.md)

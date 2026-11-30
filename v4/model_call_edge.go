@@ -19,9 +19,13 @@ var _ MappedNullable = &CallEdge{}
 
 // CallEdge struct for CallEdge
 type CallEdge struct {
+	// The callee's address space. Absent for the binary's primary address space.
+	CalleeAddressSpace *string `json:"callee_address_space,omitempty"`
 	CalleeFunctionId *int64 `json:"callee_function_id,omitempty"`
 	CalleeName *string `json:"callee_name,omitempty"`
 	CalleeVaddr int64 `json:"callee_vaddr"`
+	// The caller's address space. Absent for the binary's primary address space.
+	CallerAddressSpace *string `json:"caller_address_space,omitempty"`
 	CallerFunctionId int64 `json:"caller_function_id"`
 	CallerName *string `json:"caller_name,omitempty"`
 	// Entry vaddr of the caller function (joined from function_t).
@@ -57,6 +61,38 @@ func NewCallEdge(calleeVaddr int64, callerFunctionId int64, callerVaddr int64, i
 func NewCallEdgeWithDefaults() *CallEdge {
 	this := CallEdge{}
 	return &this
+}
+
+// GetCalleeAddressSpace returns the CalleeAddressSpace field value if set, zero value otherwise.
+func (o *CallEdge) GetCalleeAddressSpace() string {
+	if o == nil || IsNil(o.CalleeAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.CalleeAddressSpace
+}
+
+// GetCalleeAddressSpaceOk returns a tuple with the CalleeAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CallEdge) GetCalleeAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.CalleeAddressSpace) {
+		return nil, false
+	}
+	return o.CalleeAddressSpace, true
+}
+
+// HasCalleeAddressSpace returns a boolean if a field has been set.
+func (o *CallEdge) HasCalleeAddressSpace() bool {
+	if o != nil && !IsNil(o.CalleeAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalleeAddressSpace gets a reference to the given string and assigns it to the CalleeAddressSpace field.
+func (o *CallEdge) SetCalleeAddressSpace(v string) {
+	o.CalleeAddressSpace = &v
 }
 
 // GetCalleeFunctionId returns the CalleeFunctionId field value if set, zero value otherwise.
@@ -145,6 +181,38 @@ func (o *CallEdge) GetCalleeVaddrOk() (*int64, bool) {
 // SetCalleeVaddr sets field value
 func (o *CallEdge) SetCalleeVaddr(v int64) {
 	o.CalleeVaddr = v
+}
+
+// GetCallerAddressSpace returns the CallerAddressSpace field value if set, zero value otherwise.
+func (o *CallEdge) GetCallerAddressSpace() string {
+	if o == nil || IsNil(o.CallerAddressSpace) {
+		var ret string
+		return ret
+	}
+	return *o.CallerAddressSpace
+}
+
+// GetCallerAddressSpaceOk returns a tuple with the CallerAddressSpace field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CallEdge) GetCallerAddressSpaceOk() (*string, bool) {
+	if o == nil || IsNil(o.CallerAddressSpace) {
+		return nil, false
+	}
+	return o.CallerAddressSpace, true
+}
+
+// HasCallerAddressSpace returns a boolean if a field has been set.
+func (o *CallEdge) HasCallerAddressSpace() bool {
+	if o != nil && !IsNil(o.CallerAddressSpace) {
+		return true
+	}
+
+	return false
+}
+
+// SetCallerAddressSpace gets a reference to the given string and assigns it to the CallerAddressSpace field.
+func (o *CallEdge) SetCallerAddressSpace(v string) {
+	o.CallerAddressSpace = &v
 }
 
 // GetCallerFunctionId returns the CallerFunctionId field value
@@ -349,6 +417,9 @@ func (o CallEdge) MarshalJSON() ([]byte, error) {
 
 func (o CallEdge) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CalleeAddressSpace) {
+		toSerialize["callee_address_space"] = o.CalleeAddressSpace
+	}
 	if !IsNil(o.CalleeFunctionId) {
 		toSerialize["callee_function_id"] = o.CalleeFunctionId
 	}
@@ -356,6 +427,9 @@ func (o CallEdge) ToMap() (map[string]interface{}, error) {
 		toSerialize["callee_name"] = o.CalleeName
 	}
 	toSerialize["callee_vaddr"] = o.CalleeVaddr
+	if !IsNil(o.CallerAddressSpace) {
+		toSerialize["caller_address_space"] = o.CallerAddressSpace
+	}
 	toSerialize["caller_function_id"] = o.CallerFunctionId
 	if !IsNil(o.CallerName) {
 		toSerialize["caller_name"] = o.CallerName
@@ -416,9 +490,11 @@ func (o *CallEdge) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "callee_address_space")
 		delete(additionalProperties, "callee_function_id")
 		delete(additionalProperties, "callee_name")
 		delete(additionalProperties, "callee_vaddr")
+		delete(additionalProperties, "caller_address_space")
 		delete(additionalProperties, "caller_function_id")
 		delete(additionalProperties, "caller_name")
 		delete(additionalProperties, "caller_vaddr")
