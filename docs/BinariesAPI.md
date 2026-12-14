@@ -19,7 +19,10 @@ Method | HTTP request | Description
 [**V3GetBinaryExternals**](BinariesAPI.md#V3GetBinaryExternals) | **Get** /v3/binaries/{binary_id}/externals | Get third-party threat-intel lookups for a binary.
 [**V3GetBinaryRelated**](BinariesAPI.md#V3GetBinaryRelated) | **Get** /v3/binaries/{binary_id}/related | Get the binaries related to this one by unpacking.
 [**V3GetBinaryRelatedStatus**](BinariesAPI.md#V3GetBinaryRelatedStatus) | **Get** /v3/binaries/{binary_id}/related/status | Get the archive-unpacking status for a binary.
+[**V3ListLibraries**](BinariesAPI.md#V3ListLibraries) | **Get** /v3/libraries | Look up the libraries of binaries in the RevEng.AI library corpus.
 [**V3ListMalwareFamilies**](BinariesAPI.md#V3ListMalwareFamilies) | **Get** /v3/malware-families | Look up the malware families of binaries in the RevEng.AI malware corpus.
+[**V3ListTopLibraries**](BinariesAPI.md#V3ListTopLibraries) | **Get** /v3/libraries/top | List the libraries most matched in the last 7 days.
+[**V3ListTopMalwareFamilies**](BinariesAPI.md#V3ListTopMalwareFamilies) | **Get** /v3/malware-families/top | List the malware families most matched in the last 7 days.
 [**V3SearchBinaries**](BinariesAPI.md#V3SearchBinaries) | **Get** /v3/binaries | Search binaries
 [**V3UploadFile**](BinariesAPI.md#V3UploadFile) | **Post** /v3/upload | Upload a file.
 
@@ -40,7 +43,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -108,7 +111,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -176,7 +179,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -246,7 +249,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -316,7 +319,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -384,7 +387,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -452,7 +455,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -520,7 +523,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -588,7 +591,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -656,7 +659,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -726,7 +729,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -794,7 +797,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -864,7 +867,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -934,7 +937,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1004,7 +1007,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1057,6 +1060,72 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3ListLibraries
+
+> ListLibrariesOutputBody V3ListLibraries(ctx).BinaryIds(binaryIds).Execute()
+
+Look up the libraries of binaries in the RevEng.AI library corpus.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	binaryIds := []int64{int64(123)} // []int64 | Binaries to look up, typically those a function-matching run found in the library corpus.
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.BinariesAPI.V3ListLibraries(context.Background()).BinaryIds(binaryIds).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BinariesAPI.V3ListLibraries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListLibraries`: ListLibrariesOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `BinariesAPI.V3ListLibraries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListLibrariesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **binaryIds** | **[]int64** | Binaries to look up, typically those a function-matching run found in the library corpus. | 
+
+### Return type
+
+[**ListLibrariesOutputBody**](ListLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3ListMalwareFamilies
 
 > ListMalwareFamiliesOutputBody V3ListMalwareFamilies(ctx).BinaryIds(binaryIds).Execute()
@@ -1074,7 +1143,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1123,9 +1192,141 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3ListTopLibraries
+
+> ListTopLibrariesOutputBody V3ListTopLibraries(ctx).Limit(limit).Execute()
+
+List the libraries most matched in the last 7 days.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	limit := int64(789) // int64 | Number of families to return. (optional) (default to 8)
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.BinariesAPI.V3ListTopLibraries(context.Background()).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BinariesAPI.V3ListTopLibraries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListTopLibraries`: ListTopLibrariesOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `BinariesAPI.V3ListTopLibraries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListTopLibrariesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int64** | Number of families to return. | [default to 8]
+
+### Return type
+
+[**ListTopLibrariesOutputBody**](ListTopLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3ListTopMalwareFamilies
+
+> ListTopFamiliesOutputBody V3ListTopMalwareFamilies(ctx).Limit(limit).Execute()
+
+List the malware families most matched in the last 7 days.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	limit := int64(789) // int64 | Number of families to return. (optional) (default to 8)
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.BinariesAPI.V3ListTopMalwareFamilies(context.Background()).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BinariesAPI.V3ListTopMalwareFamilies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListTopMalwareFamilies`: ListTopFamiliesOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `BinariesAPI.V3ListTopMalwareFamilies`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListTopMalwareFamiliesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int64** | Number of families to return. | [default to 8]
+
+### Return type
+
+[**ListTopFamiliesOutputBody**](ListTopFamiliesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3SearchBinaries
 
-> SearchBinariesOutputBody V3SearchBinaries(ctx).PartialName(partialName).PartialSha256(partialSha256).Tags(tags).ModelName(modelName).UserFilesOnly(userFilesOnly).ExcludeBinaryId(excludeBinaryId).UserIds(userIds).Limit(limit).Offset(offset).Execute()
+> SearchBinariesOutputBody V3SearchBinaries(ctx).PartialName(partialName).ExactName(exactName).PartialSha256(partialSha256).Tags(tags).ModelName(modelName).UserFilesOnly(userFilesOnly).ExcludeBinaryId(excludeBinaryId).UserIds(userIds).Limit(limit).Offset(offset).Execute()
 
 Search binaries
 
@@ -1140,11 +1341,12 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
 	partialName := "partialName_example" // string | Partial or full binary name to search for (optional)
+	exactName := "exactName_example" // string | Full binary name to match, ignoring case (optional)
 	partialSha256 := "partialSha256_example" // string | Partial or full SHA-256 hash to search for (optional)
 	tags := []*string{"Inner_example"} // []*string | Restrict results to binaries carrying at least one of these tags (optional)
 	modelName := "modelName_example" // string | Restrict results to binaries analysed with this model (optional)
@@ -1156,7 +1358,7 @@ func main() {
 
 	configuration := revengai.NewConfiguration()
 	apiClient := revengai.NewAPIClient(configuration)
-	resp, r, err := apiClient.BinariesAPI.V3SearchBinaries(context.Background()).PartialName(partialName).PartialSha256(partialSha256).Tags(tags).ModelName(modelName).UserFilesOnly(userFilesOnly).ExcludeBinaryId(excludeBinaryId).UserIds(userIds).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.BinariesAPI.V3SearchBinaries(context.Background()).PartialName(partialName).ExactName(exactName).PartialSha256(partialSha256).Tags(tags).ModelName(modelName).UserFilesOnly(userFilesOnly).ExcludeBinaryId(excludeBinaryId).UserIds(userIds).Limit(limit).Offset(offset).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BinariesAPI.V3SearchBinaries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1178,6 +1380,7 @@ Other parameters are passed through a pointer to a apiV3SearchBinariesRequest st
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **partialName** | **string** | Partial or full binary name to search for | 
+ **exactName** | **string** | Full binary name to match, ignoring case | 
  **partialSha256** | **string** | Partial or full SHA-256 hash to search for | 
  **tags** | **[]string** | Restrict results to binaries carrying at least one of these tags | 
  **modelName** | **string** | Restrict results to binaries analysed with this model | 
@@ -1222,7 +1425,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {

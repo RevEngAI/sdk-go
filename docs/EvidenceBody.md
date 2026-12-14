@@ -6,12 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AddedAt** | **time.Time** |  | 
 **AnalysisId** | Pointer to **int64** | The analysis held. Set for an analysis. | [optional] 
+**CanExtract** | Pointer to **bool** | Whether the file is an archive that can be extracted into its files. Describes the file only, not the reader&#39;s access. Set whenever the evidence holds a file. | [optional] 
 **CanSandboxAnalyse** | Pointer to **bool** | Whether the file&#39;s format can be run in the Windows sandbox. Describes the file only, not the reader&#39;s plan or access. Set for a file in the evidence list that is not being read as an analysis. | [optional] 
 **CanStaticAnalyse** | Pointer to **bool** | Whether the file&#39;s format can be statically analysed. Describes the file only, not the reader&#39;s plan or access. Set for a file in the evidence list that is not being read as an analysis. | [optional] 
 **EvidenceId** | **int64** |  | 
 **EvidenceType** | **string** |  | 
+**ExtractionStatus** | Pointer to **string** | How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting. | [optional] 
 **Mime** | Pointer to **string** | Media type of the file. Set whenever the evidence holds a file. | [optional] 
 **Name** | **string** | The name a file was added under, which it keeps once analysed, or else the binary&#39;s name for an analysis. | 
+**ParentEvidenceId** | Pointer to **int64** | The evidence this was derived from, in the same investigation. Set only for derived evidence. | [optional] 
+**RelationKind** | Pointer to **string** | How it was derived from its parent. Set whenever parent_evidence_id is. | [optional] 
 **Sha256** | Pointer to **string** | SHA-256 of the file. Set whenever the evidence holds a file. | [optional] 
 **SizeBytes** | Pointer to **int64** | Size of the file. Set whenever the evidence holds a file. | [optional] 
 
@@ -78,6 +82,31 @@ SetAnalysisId sets AnalysisId field to given value.
 `func (o *EvidenceBody) HasAnalysisId() bool`
 
 HasAnalysisId returns a boolean if a field has been set.
+
+### GetCanExtract
+
+`func (o *EvidenceBody) GetCanExtract() bool`
+
+GetCanExtract returns the CanExtract field if non-nil, zero value otherwise.
+
+### GetCanExtractOk
+
+`func (o *EvidenceBody) GetCanExtractOk() (*bool, bool)`
+
+GetCanExtractOk returns a tuple with the CanExtract field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanExtract
+
+`func (o *EvidenceBody) SetCanExtract(v bool)`
+
+SetCanExtract sets CanExtract field to given value.
+
+### HasCanExtract
+
+`func (o *EvidenceBody) HasCanExtract() bool`
+
+HasCanExtract returns a boolean if a field has been set.
 
 ### GetCanSandboxAnalyse
 
@@ -169,6 +198,31 @@ and a boolean to check if the value has been set.
 SetEvidenceType sets EvidenceType field to given value.
 
 
+### GetExtractionStatus
+
+`func (o *EvidenceBody) GetExtractionStatus() string`
+
+GetExtractionStatus returns the ExtractionStatus field if non-nil, zero value otherwise.
+
+### GetExtractionStatusOk
+
+`func (o *EvidenceBody) GetExtractionStatusOk() (*string, bool)`
+
+GetExtractionStatusOk returns a tuple with the ExtractionStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExtractionStatus
+
+`func (o *EvidenceBody) SetExtractionStatus(v string)`
+
+SetExtractionStatus sets ExtractionStatus field to given value.
+
+### HasExtractionStatus
+
+`func (o *EvidenceBody) HasExtractionStatus() bool`
+
+HasExtractionStatus returns a boolean if a field has been set.
+
 ### GetMime
 
 `func (o *EvidenceBody) GetMime() string`
@@ -213,6 +267,56 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetParentEvidenceId
+
+`func (o *EvidenceBody) GetParentEvidenceId() int64`
+
+GetParentEvidenceId returns the ParentEvidenceId field if non-nil, zero value otherwise.
+
+### GetParentEvidenceIdOk
+
+`func (o *EvidenceBody) GetParentEvidenceIdOk() (*int64, bool)`
+
+GetParentEvidenceIdOk returns a tuple with the ParentEvidenceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetParentEvidenceId
+
+`func (o *EvidenceBody) SetParentEvidenceId(v int64)`
+
+SetParentEvidenceId sets ParentEvidenceId field to given value.
+
+### HasParentEvidenceId
+
+`func (o *EvidenceBody) HasParentEvidenceId() bool`
+
+HasParentEvidenceId returns a boolean if a field has been set.
+
+### GetRelationKind
+
+`func (o *EvidenceBody) GetRelationKind() string`
+
+GetRelationKind returns the RelationKind field if non-nil, zero value otherwise.
+
+### GetRelationKindOk
+
+`func (o *EvidenceBody) GetRelationKindOk() (*string, bool)`
+
+GetRelationKindOk returns a tuple with the RelationKind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRelationKind
+
+`func (o *EvidenceBody) SetRelationKind(v string)`
+
+SetRelationKind sets RelationKind field to given value.
+
+### HasRelationKind
+
+`func (o *EvidenceBody) HasRelationKind() bool`
+
+HasRelationKind returns a boolean if a field has been set.
 
 ### GetSha256
 
