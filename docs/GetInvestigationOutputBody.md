@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Budget** | [**BudgetBody**](BudgetBody.md) |  | 
 **CaseType** | **string** |  | 
 **CreatedAt** | **time.Time** |  | 
+**HeadSeq** | **int64** | Highest seq of the investigation&#39;s event stream, or 0 when it has none. Subscribe to live events after it. | 
 **InvestigationId** | **int64** |  | 
 **Name** | **string** |  | 
 **OwnerId** | **int64** |  | 
@@ -23,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewGetInvestigationOutputBody
 
-`func NewGetInvestigationOutputBody(analysisIds []int64, budget BudgetBody, caseType string, createdAt time.Time, investigationId int64, name string, ownerId int64, ownerUsername string, rollup RollupBody, scope string, severity string, status string, teamId int64, updatedAt time.Time, ) *GetInvestigationOutputBody`
+`func NewGetInvestigationOutputBody(analysisIds []int64, budget BudgetBody, caseType string, createdAt time.Time, headSeq int64, investigationId int64, name string, ownerId int64, ownerUsername string, rollup RollupBody, scope string, severity string, status string, teamId int64, updatedAt time.Time, ) *GetInvestigationOutputBody`
 
 NewGetInvestigationOutputBody instantiates a new GetInvestigationOutputBody object
 This constructor will assign default values to properties that have it defined,
@@ -116,6 +117,26 @@ and a boolean to check if the value has been set.
 `func (o *GetInvestigationOutputBody) SetCreatedAt(v time.Time)`
 
 SetCreatedAt sets CreatedAt field to given value.
+
+
+### GetHeadSeq
+
+`func (o *GetInvestigationOutputBody) GetHeadSeq() int64`
+
+GetHeadSeq returns the HeadSeq field if non-nil, zero value otherwise.
+
+### GetHeadSeqOk
+
+`func (o *GetInvestigationOutputBody) GetHeadSeqOk() (*int64, bool)`
+
+GetHeadSeqOk returns a tuple with the HeadSeq field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeadSeq
+
+`func (o *GetInvestigationOutputBody) SetHeadSeq(v int64)`
+
+SetHeadSeq sets HeadSeq field to given value.
 
 
 ### GetInvestigationId

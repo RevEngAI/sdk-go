@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CollectionIds** | Pointer to **[]int64** | Restrict the candidate pool to binaries in these collection IDs. | [optional] 
 **Debug** | Pointer to **bool** | Restrict matches to candidates with auto/system debug symbols. Multi-platform models only; rejected for single-architecture models. | [optional] 
 **DebugTypes** | Pointer to **[]string** | Restrict matches to candidates with these debug source types. Accepted: SYSTEM, USER. | [optional] 
+**FunctionGroupIds** | Pointer to **[]int64** | Restrict the candidate pool to functions in any of these function groups of yours. A group that is empty, missing or not yours matches nothing. A request with function groups is never served from an earlier run. | [optional] 
 **FunctionIds** | Pointer to **[]int64** | Restrict the candidate pool to these function IDs. | [optional] 
 **IncludeUserDebug** | Pointer to **bool** | When debug is set, also match user-named functions (not only auto/system debug). No effect unless debug is true. | [optional] 
 **Platforms** | Pointer to **[]string** | Restrict matches to candidates whose binary was detected as one of these platforms. Matches all platforms if omitted; a binary whose detection has not run is never matched by a non-empty filter. | [optional] 
@@ -198,6 +199,41 @@ HasDebugTypes returns a boolean if a field has been set.
 `func (o *MatchFilters) UnsetDebugTypes()`
 
 UnsetDebugTypes ensures that no value is present for DebugTypes, not even an explicit nil
+### GetFunctionGroupIds
+
+`func (o *MatchFilters) GetFunctionGroupIds() []int64`
+
+GetFunctionGroupIds returns the FunctionGroupIds field if non-nil, zero value otherwise.
+
+### GetFunctionGroupIdsOk
+
+`func (o *MatchFilters) GetFunctionGroupIdsOk() (*[]int64, bool)`
+
+GetFunctionGroupIdsOk returns a tuple with the FunctionGroupIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFunctionGroupIds
+
+`func (o *MatchFilters) SetFunctionGroupIds(v []int64)`
+
+SetFunctionGroupIds sets FunctionGroupIds field to given value.
+
+### HasFunctionGroupIds
+
+`func (o *MatchFilters) HasFunctionGroupIds() bool`
+
+HasFunctionGroupIds returns a boolean if a field has been set.
+
+### SetFunctionGroupIdsNil
+
+`func (o *MatchFilters) SetFunctionGroupIdsNil(b bool)`
+
+ SetFunctionGroupIdsNil sets the value for FunctionGroupIds to be an explicit nil
+
+### UnsetFunctionGroupIds
+`func (o *MatchFilters) UnsetFunctionGroupIds()`
+
+UnsetFunctionGroupIds ensures that no value is present for FunctionGroupIds, not even an explicit nil
 ### GetFunctionIds
 
 `func (o *MatchFilters) GetFunctionIds() []int64`

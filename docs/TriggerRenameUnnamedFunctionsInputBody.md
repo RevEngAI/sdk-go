@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Limit** | Pointer to **int64** | Stop after this many functions. Omit to process every unnamed function in the analysis. | [optional] 
+**Limit** | Pointer to **int64** | Stop after this many functions. Omit it by sending an empty object to process every unnamed function in the analysis. | [optional] 
 
 ## Methods
 

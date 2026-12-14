@@ -10,17 +10,24 @@ Method | HTTP request | Description
 [**V3DeleteInvestigation**](InvestigationsAPI.md#V3DeleteInvestigation) | **Delete** /v3/investigations/{investigation_id} | Delete an investigation.
 [**V3DeleteInvestigationEvidence**](InvestigationsAPI.md#V3DeleteInvestigationEvidence) | **Delete** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
 [**V3DownloadInvestigationEvidence**](InvestigationsAPI.md#V3DownloadInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
+[**V3DownloadInvestigationExport**](InvestigationsAPI.md#V3DownloadInvestigationExport) | **Get** /v3/investigations/{investigation_id}/export/{task_id} | Download an investigation export.
+[**V3ExtractInvestigationEvidence**](InvestigationsAPI.md#V3ExtractInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract | Extract an archive held as evidence of an investigation.
 [**V3GetInvestigation**](InvestigationsAPI.md#V3GetInvestigation) | **Get** /v3/investigations/{investigation_id} | Get an investigation.
+[**V3GetInvestigationEvidence**](InvestigationsAPI.md#V3GetInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Get one piece of evidence of an investigation.
+[**V3GetInvestigationExportOperation**](InvestigationsAPI.md#V3GetInvestigationExportOperation) | **Get** /v3/operations/investigation-export/{task_id} | Get an investigation export operation.
 [**V3GetInvestigationFinding**](InvestigationsAPI.md#V3GetInvestigationFinding) | **Get** /v3/investigations/{investigation_id}/findings/{finding_id} | Get a finding of an investigation.
 [**V3ListInvestigationAgentRuns**](InvestigationsAPI.md#V3ListInvestigationAgentRuns) | **Get** /v3/investigations/agent-runs | List agent runs on investigations.
 [**V3ListInvestigationConversations**](InvestigationsAPI.md#V3ListInvestigationConversations) | **Get** /v3/investigations/{investigation_id}/conversations | List the conversations of an investigation.
+[**V3ListInvestigationEvents**](InvestigationsAPI.md#V3ListInvestigationEvents) | **Get** /v3/investigations/{investigation_id}/events | List an investigation&#39;s events.
 [**V3ListInvestigationEvidence**](InvestigationsAPI.md#V3ListInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence | List the evidence of an investigation.
 [**V3ListInvestigationFindings**](InvestigationsAPI.md#V3ListInvestigationFindings) | **Get** /v3/investigations/{investigation_id}/findings | List the findings of an investigation.
 [**V3ListInvestigationSpend**](InvestigationsAPI.md#V3ListInvestigationSpend) | **Get** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**V3ListInvestigations**](InvestigationsAPI.md#V3ListInvestigations) | **Get** /v3/investigations | List investigations.
 [**V3PatchInvestigation**](InvestigationsAPI.md#V3PatchInvestigation) | **Patch** /v3/investigations/{investigation_id} | Update an investigation.
+[**V3QueueInvestigationExport**](InvestigationsAPI.md#V3QueueInvestigationExport) | **Post** /v3/investigations/{investigation_id}:export | Start exporting an investigation.
 [**V3SetInvestigationBudget**](InvestigationsAPI.md#V3SetInvestigationBudget) | **Put** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
 [**V3UploadInvestigationEvidence**](InvestigationsAPI.md#V3UploadInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
+[**V3Websocket**](InvestigationsAPI.md#V3Websocket) | **Get** /v3/ws | Open the WebSocket.
 
 
 
@@ -41,7 +48,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -116,7 +123,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -182,7 +189,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -254,7 +261,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -322,7 +329,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -393,7 +400,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -447,6 +454,150 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3DownloadInvestigationExport
+
+> V3DownloadInvestigationExport(ctx, investigationId, taskId).Execute()
+
+Download an investigation export.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	taskId := "taskId_example" // string | Task ID returned by starting the export
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.InvestigationsAPI.V3DownloadInvestigationExport(context.Background(), investigationId, taskId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3DownloadInvestigationExport``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**taskId** | **string** | Task ID returned by starting the export | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3DownloadInvestigationExportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3ExtractInvestigationEvidence
+
+> V3ExtractInvestigationEvidence(ctx, investigationId, evidenceId).ExtractEvidenceInputBody(extractEvidenceInputBody).Execute()
+
+Extract an archive held as evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+	extractEvidenceInputBody := *revengai.NewExtractEvidenceInputBody() // ExtractEvidenceInputBody |  (optional)
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.InvestigationsAPI.V3ExtractInvestigationEvidence(context.Background(), investigationId, evidenceId).ExtractEvidenceInputBody(extractEvidenceInputBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3ExtractInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ExtractInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **extractEvidenceInputBody** | [**ExtractEvidenceInputBody**](ExtractEvidenceInputBody.md) |  | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3GetInvestigation
 
 > GetInvestigationOutputBody V3GetInvestigation(ctx, investigationId).Execute()
@@ -464,7 +615,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -517,6 +668,149 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3GetInvestigationEvidence
+
+> EvidenceBody V3GetInvestigationEvidence(ctx, investigationId, evidenceId).Execute()
+
+Get one piece of evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3GetInvestigationEvidence(context.Background(), investigationId, evidenceId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3GetInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3GetInvestigationEvidence`: EvidenceBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3GetInvestigationEvidence`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3GetInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3GetInvestigationExportOperation
+
+> OperationInvestigationExportMetadataInvestigationExportResult V3GetInvestigationExportOperation(ctx, taskId).Execute()
+
+Get an investigation export operation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	taskId := "taskId_example" // string | Task ID returned by starting the export
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3GetInvestigationExportOperation(context.Background(), taskId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3GetInvestigationExportOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3GetInvestigationExportOperation`: OperationInvestigationExportMetadataInvestigationExportResult
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3GetInvestigationExportOperation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**taskId** | **string** | Task ID returned by starting the export | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3GetInvestigationExportOperationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationInvestigationExportMetadataInvestigationExportResult**](OperationInvestigationExportMetadataInvestigationExportResult.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3GetInvestigationFinding
 
 > GetFindingOutputBody V3GetInvestigationFinding(ctx, investigationId, findingId).Execute()
@@ -534,7 +828,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -607,7 +901,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -685,7 +979,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -742,6 +1036,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3ListInvestigationEvents
+
+> ListEventsOutputBody V3ListInvestigationEvents(ctx, investigationId).After(after).Limit(limit).Execute()
+
+List an investigation's events.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	after := int64(789) // int64 | Return events with a seq greater than this. Pass the previous page's next_after; 0 starts at the first event. (optional) (default to 0)
+	limit := int64(789) // int64 | Most events to return. (optional) (default to 100)
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3ListInvestigationEvents(context.Background(), investigationId).After(after).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3ListInvestigationEvents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListInvestigationEvents`: ListEventsOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3ListInvestigationEvents`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListInvestigationEventsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **after** | **int64** | Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. | [default to 0]
+ **limit** | **int64** | Most events to return. | [default to 100]
+
+### Return type
+
+[**ListEventsOutputBody**](ListEventsOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3ListInvestigationEvidence
 
 > ListEvidenceOutputBody V3ListInvestigationEvidence(ctx, investigationId).Execute()
@@ -759,7 +1127,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -829,7 +1197,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -907,7 +1275,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -981,7 +1349,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1063,7 +1431,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1118,6 +1486,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3QueueInvestigationExport
+
+> OperationInvestigationExportMetadataInvestigationExportResult V3QueueInvestigationExport(ctx, investigationId).Execute()
+
+Start exporting an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3QueueInvestigationExport(context.Background(), investigationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3QueueInvestigationExport``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3QueueInvestigationExport`: OperationInvestigationExportMetadataInvestigationExportResult
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3QueueInvestigationExport`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3QueueInvestigationExportRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationInvestigationExportMetadataInvestigationExportResult**](OperationInvestigationExportMetadataInvestigationExportResult.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3SetInvestigationBudget
 
 > BudgetBody V3SetInvestigationBudget(ctx, investigationId).SetBudgetInputBody(setBudgetInputBody).Execute()
@@ -1135,7 +1573,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1207,7 +1645,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1255,6 +1693,70 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3Websocket
+
+> V3Websocket(ctx).WSClientMessage(wSClientMessage).Execute()
+
+Open the WebSocket.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	wSClientMessage := revengai.WSClientMessage{SubscribeMessage: revengai.NewSubscribeMessage(int64(123), int64(123), "Type_example")} // WSClientMessage |  (optional)
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.InvestigationsAPI.V3Websocket(context.Background()).WSClientMessage(wSClientMessage).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3Websocket``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3WebsocketRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wSClientMessage** | [**WSClientMessage**](WSClientMessage.md) |  | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

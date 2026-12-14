@@ -10,10 +10,15 @@ Name | Type | Description | Notes
 **BinaryName** | **string** | Binary filename | 
 **BinarySize** | **int64** | Binary size in bytes | 
 **Creation** | **time.Time** | When the analysis was created | 
+**DetectedArchitecture** | **string** | Detected instruction-set architecture; empty when unavailable | 
+**DetectedBinaryType** | **string** | Detected operating-system platform; empty when unavailable | 
 **IsOwner** | **bool** | True when the caller owns the analysis | 
 **ModelId** | **int64** | Model ID | 
+**ModelName** | **string** | Model name | 
 **Sha256Hash** | **string** | SHA-256 hash of the binary | 
 **Status** | **string** | Analysis status | 
+**SuppliedArchitecture** | **string** | User-supplied instruction-set architecture; \&quot;AUTO\&quot; when not overridden | 
+**SuppliedBinaryType** | **string** | User-supplied operating-system platform; \&quot;AUTO\&quot; when not overridden | 
 **Tags** | **[]string** | Tags associated with this binary | 
 **Username** | **string** | Username of the analysis owner | 
 
@@ -21,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewExample
 
-`func NewExample(analysisId int64, analysisScope string, binaryId int64, binaryName string, binarySize int64, creation time.Time, isOwner bool, modelId int64, sha256Hash string, status string, tags []*string, username string, ) *Example`
+`func NewExample(analysisId int64, analysisScope string, binaryId int64, binaryName string, binarySize int64, creation time.Time, detectedArchitecture string, detectedBinaryType string, isOwner bool, modelId int64, modelName string, sha256Hash string, status string, suppliedArchitecture string, suppliedBinaryType string, tags []*string, username string, ) *Example`
 
 NewExample instantiates a new Example object
 This constructor will assign default values to properties that have it defined,
@@ -156,6 +161,46 @@ and a boolean to check if the value has been set.
 SetCreation sets Creation field to given value.
 
 
+### GetDetectedArchitecture
+
+`func (o *Example) GetDetectedArchitecture() string`
+
+GetDetectedArchitecture returns the DetectedArchitecture field if non-nil, zero value otherwise.
+
+### GetDetectedArchitectureOk
+
+`func (o *Example) GetDetectedArchitectureOk() (*string, bool)`
+
+GetDetectedArchitectureOk returns a tuple with the DetectedArchitecture field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDetectedArchitecture
+
+`func (o *Example) SetDetectedArchitecture(v string)`
+
+SetDetectedArchitecture sets DetectedArchitecture field to given value.
+
+
+### GetDetectedBinaryType
+
+`func (o *Example) GetDetectedBinaryType() string`
+
+GetDetectedBinaryType returns the DetectedBinaryType field if non-nil, zero value otherwise.
+
+### GetDetectedBinaryTypeOk
+
+`func (o *Example) GetDetectedBinaryTypeOk() (*string, bool)`
+
+GetDetectedBinaryTypeOk returns a tuple with the DetectedBinaryType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDetectedBinaryType
+
+`func (o *Example) SetDetectedBinaryType(v string)`
+
+SetDetectedBinaryType sets DetectedBinaryType field to given value.
+
+
 ### GetIsOwner
 
 `func (o *Example) GetIsOwner() bool`
@@ -196,6 +241,26 @@ and a boolean to check if the value has been set.
 SetModelId sets ModelId field to given value.
 
 
+### GetModelName
+
+`func (o *Example) GetModelName() string`
+
+GetModelName returns the ModelName field if non-nil, zero value otherwise.
+
+### GetModelNameOk
+
+`func (o *Example) GetModelNameOk() (*string, bool)`
+
+GetModelNameOk returns a tuple with the ModelName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelName
+
+`func (o *Example) SetModelName(v string)`
+
+SetModelName sets ModelName field to given value.
+
+
 ### GetSha256Hash
 
 `func (o *Example) GetSha256Hash() string`
@@ -234,6 +299,46 @@ and a boolean to check if the value has been set.
 `func (o *Example) SetStatus(v string)`
 
 SetStatus sets Status field to given value.
+
+
+### GetSuppliedArchitecture
+
+`func (o *Example) GetSuppliedArchitecture() string`
+
+GetSuppliedArchitecture returns the SuppliedArchitecture field if non-nil, zero value otherwise.
+
+### GetSuppliedArchitectureOk
+
+`func (o *Example) GetSuppliedArchitectureOk() (*string, bool)`
+
+GetSuppliedArchitectureOk returns a tuple with the SuppliedArchitecture field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSuppliedArchitecture
+
+`func (o *Example) SetSuppliedArchitecture(v string)`
+
+SetSuppliedArchitecture sets SuppliedArchitecture field to given value.
+
+
+### GetSuppliedBinaryType
+
+`func (o *Example) GetSuppliedBinaryType() string`
+
+GetSuppliedBinaryType returns the SuppliedBinaryType field if non-nil, zero value otherwise.
+
+### GetSuppliedBinaryTypeOk
+
+`func (o *Example) GetSuppliedBinaryTypeOk() (*string, bool)`
+
+GetSuppliedBinaryTypeOk returns a tuple with the SuppliedBinaryType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSuppliedBinaryType
+
+`func (o *Example) SetSuppliedBinaryType(v string)`
+
+SetSuppliedBinaryType sets SuppliedBinaryType field to given value.
 
 
 ### GetTags

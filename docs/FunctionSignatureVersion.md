@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**SourceAnalysisId** | Pointer to **int64** | ID of the analysis the source function belongs to, when it could be resolved. | [optional] 
 **UpdatedAt** | Pointer to **time.Time** | When this version was written. Absent on a version that predates the recorded history. | [optional] 
 **UpdatedBy** | Pointer to [**HistoryActor**](HistoryActor.md) | Who wrote this version. Absent on a version that predates the recorded history. | [optional] 
 **Value** | [**FunctionSignatureEntry**](FunctionSignatureEntry.md) | The signature as it stood in this version. | 
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewFunctionSignatureVersionWithDefaults instantiates a new FunctionSignatureVersion object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetSourceAnalysisId
+
+`func (o *FunctionSignatureVersion) GetSourceAnalysisId() int64`
+
+GetSourceAnalysisId returns the SourceAnalysisId field if non-nil, zero value otherwise.
+
+### GetSourceAnalysisIdOk
+
+`func (o *FunctionSignatureVersion) GetSourceAnalysisIdOk() (*int64, bool)`
+
+GetSourceAnalysisIdOk returns a tuple with the SourceAnalysisId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceAnalysisId
+
+`func (o *FunctionSignatureVersion) SetSourceAnalysisId(v int64)`
+
+SetSourceAnalysisId sets SourceAnalysisId field to given value.
+
+### HasSourceAnalysisId
+
+`func (o *FunctionSignatureVersion) HasSourceAnalysisId() bool`
+
+HasSourceAnalysisId returns a boolean if a field has been set.
 
 ### GetUpdatedAt
 

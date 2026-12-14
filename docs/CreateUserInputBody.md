@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Credits** | Pointer to **int64** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to 100 credits | [optional] 
+**Credits** | Pointer to **int64** | Initial credit balance in credits (1 credit &#x3D; 1000 units); defaults to the tier&#39;s monthly allowance, or 100 credits for a tier without one | [optional] 
 **Email** | **string** | Email address | 
 **FirstName** | Pointer to **string** | First name | [optional] 
 **LastName** | Pointer to **string** | Last name | [optional] 

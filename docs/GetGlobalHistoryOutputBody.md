@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**History** | [**[]GlobalHistoryEntry**](GlobalHistoryEntry.md) | Replaced values, oldest first. | 
+**Versions** | [**[]GlobalVariableVersion**](GlobalVariableVersion.md) | Every version of the global, newest first. The first element is the current value, so the list is never empty; a global that has never been edited has that one element only. | 
 
 ## Methods
 
 ### NewGetGlobalHistoryOutputBody
 
-`func NewGetGlobalHistoryOutputBody(history []GlobalHistoryEntry, ) *GetGlobalHistoryOutputBody`
+`func NewGetGlobalHistoryOutputBody(versions []GlobalVariableVersion, ) *GetGlobalHistoryOutputBody`
 
 NewGetGlobalHistoryOutputBody instantiates a new GetGlobalHistoryOutputBody object
 This constructor will assign default values to properties that have it defined,
@@ -25,36 +25,26 @@ NewGetGlobalHistoryOutputBodyWithDefaults instantiates a new GetGlobalHistoryOut
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetHistory
+### GetVersions
 
-`func (o *GetGlobalHistoryOutputBody) GetHistory() []GlobalHistoryEntry`
+`func (o *GetGlobalHistoryOutputBody) GetVersions() []GlobalVariableVersion`
 
-GetHistory returns the History field if non-nil, zero value otherwise.
+GetVersions returns the Versions field if non-nil, zero value otherwise.
 
-### GetHistoryOk
+### GetVersionsOk
 
-`func (o *GetGlobalHistoryOutputBody) GetHistoryOk() (*[]GlobalHistoryEntry, bool)`
+`func (o *GetGlobalHistoryOutputBody) GetVersionsOk() (*[]GlobalVariableVersion, bool)`
 
-GetHistoryOk returns a tuple with the History field if it's non-nil, zero value otherwise
+GetVersionsOk returns a tuple with the Versions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetHistory
+### SetVersions
 
-`func (o *GetGlobalHistoryOutputBody) SetHistory(v []GlobalHistoryEntry)`
+`func (o *GetGlobalHistoryOutputBody) SetVersions(v []GlobalVariableVersion)`
 
-SetHistory sets History field to given value.
+SetVersions sets Versions field to given value.
 
 
-### SetHistoryNil
-
-`func (o *GetGlobalHistoryOutputBody) SetHistoryNil(b bool)`
-
- SetHistoryNil sets the value for History to be an explicit nil
-
-### UnsetHistory
-`func (o *GetGlobalHistoryOutputBody) UnsetHistory()`
-
-UnsetHistory ensures that no value is present for History, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

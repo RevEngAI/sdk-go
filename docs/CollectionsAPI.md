@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**V3CreateCollection**](CollectionsAPI.md#V3CreateCollection) | **Post** /v3/collections | Create a collection.
 [**V3DeleteCollection**](CollectionsAPI.md#V3DeleteCollection) | **Delete** /v3/collections/{collection_id} | Delete a collection.
 [**V3GetCollection**](CollectionsAPI.md#V3GetCollection) | **Get** /v3/collections/{collection_id} | Get a collection.
+[**V3ListCollectionAnalyses**](CollectionsAPI.md#V3ListCollectionAnalyses) | **Get** /v3/collections/{collection_id}/analyses | List the analyses in a collection
 [**V3ListCollections**](CollectionsAPI.md#V3ListCollections) | **Get** /v3/collections | List collections.
 [**V3PatchCollection**](CollectionsAPI.md#V3PatchCollection) | **Patch** /v3/collections/{collection_id} | Update a collection.
 [**V3PatchCollectionBinaries**](CollectionsAPI.md#V3PatchCollectionBinaries) | **Patch** /v3/collections/{collection_id}/binaries | Replace the binaries in a collection.
@@ -40,7 +41,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -106,7 +107,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -176,7 +177,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -256,7 +257,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -332,7 +333,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -404,7 +405,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -476,7 +477,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -548,7 +549,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -618,7 +619,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -684,7 +685,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -752,7 +753,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -815,6 +816,102 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3ListCollectionAnalyses
+
+> ListAnalysesOutputBody V3ListCollectionAnalyses(ctx, collectionId).SearchTerm(searchTerm).AnalysisScope(analysisScope).Status(status).ModelName(modelName).Usernames(usernames).Sha256Hash(sha256Hash).BinaryId(binaryId).Platform(platform).Architecture(architecture).PageSize(pageSize).NextPageToken(nextPageToken).OrderBy(orderBy).Order(order).Execute()
+
+List the analyses in a collection
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	collectionId := int64(789) // int64 | Collection ID
+	searchTerm := "searchTerm_example" // string |  (optional)
+	analysisScope := []string{"AnalysisScope_example"} // []string | Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+	status := []string{"Status_example"} // []string |  (optional)
+	modelName := []*string{"Inner_example"} // []*string |  (optional)
+	usernames := []*string{"Inner_example"} // []*string |  (optional)
+	sha256Hash := "sha256Hash_example" // string |  (optional)
+	binaryId := int64(789) // int64 | Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+	platform := []string{"Platform_example"} // []string | Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+	architecture := []string{"Architecture_example"} // []string | Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+	pageSize := int64(789) // int64 |  (optional) (default to 20)
+	nextPageToken := "nextPageToken_example" // string | Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+	orderBy := "orderBy_example" // string |  (optional) (default to "created")
+	order := "order_example" // string |  (optional) (default to "DESC")
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.CollectionsAPI.V3ListCollectionAnalyses(context.Background(), collectionId).SearchTerm(searchTerm).AnalysisScope(analysisScope).Status(status).ModelName(modelName).Usernames(usernames).Sha256Hash(sha256Hash).BinaryId(binaryId).Platform(platform).Architecture(architecture).PageSize(pageSize).NextPageToken(nextPageToken).OrderBy(orderBy).Order(order).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CollectionsAPI.V3ListCollectionAnalyses``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListCollectionAnalyses`: ListAnalysesOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `CollectionsAPI.V3ListCollectionAnalyses`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**collectionId** | **int64** | Collection ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListCollectionAnalysesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **searchTerm** | **string** |  | 
+ **analysisScope** | **[]string** | Leave empty to search your own, your team&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to | 
+ **status** | **[]string** |  | 
+ **modelName** | **[]string** |  | 
+ **usernames** | **[]string** |  | 
+ **sha256Hash** | **string** |  | 
+ **binaryId** | **int64** | Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort | 
+ **platform** | **[]string** | Restrict to binaries running on one of these operating-system platforms. Matches the uploader&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter | 
+ **architecture** | **[]string** | Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter | 
+ **pageSize** | **int64** |  | [default to 20]
+ **nextPageToken** | **string** | Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). | 
+ **orderBy** | **string** |  | [default to &quot;created&quot;]
+ **order** | **string** |  | [default to &quot;DESC&quot;]
+
+### Return type
+
+[**ListAnalysesOutputBody**](ListAnalysesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3ListCollections
 
 > ListCollectionsOutputBody V3ListCollections(ctx).SearchTerm(searchTerm).BinaryName(binaryName).BinarySha256(binarySha256).Tags(tags).UserIds(userIds).Filters(filters).Limit(limit).Offset(offset).OrderBy(orderBy).Order(order).Execute()
@@ -832,7 +929,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -916,7 +1013,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -988,7 +1085,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1060,7 +1157,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -1132,7 +1229,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {

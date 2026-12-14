@@ -35,7 +35,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -107,7 +107,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -179,7 +179,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -252,7 +252,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -325,7 +325,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -400,7 +400,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -473,7 +473,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -559,7 +559,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -636,7 +636,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -704,7 +704,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {
@@ -776,7 +776,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	revengai "github.com/RevEngAI/sdk-go/v4"
+	revengai "github.com/RevEngAI/sdk-go/v5"
 )
 
 func main() {

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Activity** | **[]int64** | Files added and findings recorded in each of the last 24 hours, oldest first. | 
 **AgentStatus** | **NullableString** | State of the agents as a whole: queued while every run is pending, running while any is pending or running, complete otherwise. Null when no agent has run. | 
 **Agents** | [**[]AgentBody**](AgentBody.md) | Agents run on the investigation&#39;s files that you may see, each with its state across the files. Empty until an agent has run. | 
-**FileCount** | **int64** | Files in the investigation, analyses and stored files alike, including analyses you could not see on your own. | 
+**FileCount** | **int64** | Files in the investigation, analyses and other files alike, including analyses you could not see on your own. | 
 **Findings** | [**FindingCountsBody**](FindingCountsBody.md) |  | 
 **FindingsSeverity** | **NullableString** | The highest severity among the findings, independent of the investigation&#39;s own severity. Null when there are no findings. | 
 **FirstFileName** | **NullableString** | Name of the first file added. Null when there is none. | 

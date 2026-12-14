@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MaxFunctionsToScan** | Pointer to **int64** | Stop after decompiling and scanning this many functions. Omit to process every function in the analysis. | [optional] 
+**MaxFunctionsToScan** | Pointer to **int64** | Stop after decompiling and scanning this many functions. Omit it by sending an empty object to process every function in the analysis. | [optional] 
 
 ## Methods
 
