@@ -4,8 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnalysisId** | Pointer to **int64** | Scopes the conversation to one of the investigation&#39;s analyses. Omit it to cover the whole investigation. | [optional] 
-**Title** | Pointer to **string** | A title for the conversation. When empty, one is generated from the first message. | [optional] 
+**Title** | Pointer to **string** | A title for the conversation. When empty, one is generated from the first message. Ignored when the investigation already has its conversation. | [optional] 
 
 ## Methods
 
@@ -25,31 +24,6 @@ will change when the set of required properties is changed
 NewCreateConversationInputBodyWithDefaults instantiates a new CreateConversationInputBody object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetAnalysisId
-
-`func (o *CreateConversationInputBody) GetAnalysisId() int64`
-
-GetAnalysisId returns the AnalysisId field if non-nil, zero value otherwise.
-
-### GetAnalysisIdOk
-
-`func (o *CreateConversationInputBody) GetAnalysisIdOk() (*int64, bool)`
-
-GetAnalysisIdOk returns a tuple with the AnalysisId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAnalysisId
-
-`func (o *CreateConversationInputBody) SetAnalysisId(v int64)`
-
-SetAnalysisId sets AnalysisId field to given value.
-
-### HasAnalysisId
-
-`func (o *CreateConversationInputBody) HasAnalysisId() bool`
-
-HasAnalysisId returns a boolean if a field has been set.
 
 ### GetTitle
 

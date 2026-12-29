@@ -35,7 +35,7 @@ type EvidenceBody struct {
 	ExtractionStatus *string `json:"extraction_status,omitempty"`
 	// Media type of the file. Set whenever the evidence holds a file.
 	Mime *string `json:"mime,omitempty"`
-	// The name a file was added under, which it keeps once analysed, or else the binary's name for an analysis.
+	// The file's name when the evidence holds a file, analysed or not: the name it was added under, or the one the owner gave it since. Otherwise the name of the analysis's binary.
 	Name string `json:"name"`
 	// The evidence this was derived from, in the same investigation. Set only for derived evidence.
 	ParentEvidenceId *int64 `json:"parent_evidence_id,omitempty"`

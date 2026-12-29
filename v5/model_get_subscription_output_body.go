@@ -32,6 +32,8 @@ type GetSubscriptionOutputBody struct {
 	Status string `json:"status"`
 	// User's effective tier.
 	Tier string `json:"tier"`
+	// The user's active trial (NONE only).
+	Trial *TrialSummary `json:"trial,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -232,6 +234,38 @@ func (o *GetSubscriptionOutputBody) SetTier(v string) {
 	o.Tier = v
 }
 
+// GetTrial returns the Trial field value if set, zero value otherwise.
+func (o *GetSubscriptionOutputBody) GetTrial() TrialSummary {
+	if o == nil || IsNil(o.Trial) {
+		var ret TrialSummary
+		return ret
+	}
+	return *o.Trial
+}
+
+// GetTrialOk returns a tuple with the Trial field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetSubscriptionOutputBody) GetTrialOk() (*TrialSummary, bool) {
+	if o == nil || IsNil(o.Trial) {
+		return nil, false
+	}
+	return o.Trial, true
+}
+
+// HasTrial returns a boolean if a field has been set.
+func (o *GetSubscriptionOutputBody) HasTrial() bool {
+	if o != nil && !IsNil(o.Trial) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrial gets a reference to the given TrialSummary and assigns it to the Trial field.
+func (o *GetSubscriptionOutputBody) SetTrial(v TrialSummary) {
+	o.Trial = &v
+}
+
 func (o GetSubscriptionOutputBody) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -256,6 +290,9 @@ func (o GetSubscriptionOutputBody) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["status"] = o.Status
 	toSerialize["tier"] = o.Tier
+	if !IsNil(o.Trial) {
+		toSerialize["trial"] = o.Trial
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -306,6 +343,7 @@ func (o *GetSubscriptionOutputBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "renews_at")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "tier")
+		delete(additionalProperties, "trial")
 		o.AdditionalProperties = additionalProperties
 	}
 

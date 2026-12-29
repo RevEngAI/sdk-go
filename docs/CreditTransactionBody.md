@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AgentType** | **NullableString** | The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged | 
 **Amount** | **NullableInt64** | Units charged or refunded (1000 units &#x3D; 1 credit). Null for a set | 
 **AnalysisDeleted** | **bool** | True when the analysis the charge paid for has been deleted, whether or not it has been purged yet | 
 **AnalysisId** | **NullableInt64** | Analysis the charge paid for. Null for user-level charges and sets | 
@@ -22,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewCreditTransactionBody
 
-`func NewCreditTransactionBody(amount NullableInt64, analysisDeleted bool, analysisId NullableInt64, analysisName NullableString, balanceAfter NullableInt64, balanceBefore NullableInt64, balanceChange NullableInt64, direction string, kind string, occurredAt time.Time, refunded bool, refundedAt NullableTime, transactionId int64, ) *CreditTransactionBody`
+`func NewCreditTransactionBody(agentType NullableString, amount NullableInt64, analysisDeleted bool, analysisId NullableInt64, analysisName NullableString, balanceAfter NullableInt64, balanceBefore NullableInt64, balanceChange NullableInt64, direction string, kind string, occurredAt time.Time, refunded bool, refundedAt NullableTime, transactionId int64, ) *CreditTransactionBody`
 
 NewCreditTransactionBody instantiates a new CreditTransactionBody object
 This constructor will assign default values to properties that have it defined,
@@ -37,6 +38,36 @@ NewCreditTransactionBodyWithDefaults instantiates a new CreditTransactionBody ob
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetAgentType
+
+`func (o *CreditTransactionBody) GetAgentType() string`
+
+GetAgentType returns the AgentType field if non-nil, zero value otherwise.
+
+### GetAgentTypeOk
+
+`func (o *CreditTransactionBody) GetAgentTypeOk() (*string, bool)`
+
+GetAgentTypeOk returns a tuple with the AgentType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgentType
+
+`func (o *CreditTransactionBody) SetAgentType(v string)`
+
+SetAgentType sets AgentType field to given value.
+
+
+### SetAgentTypeNil
+
+`func (o *CreditTransactionBody) SetAgentTypeNil(b bool)`
+
+ SetAgentTypeNil sets the value for AgentType to be an explicit nil
+
+### UnsetAgentType
+`func (o *CreditTransactionBody) UnsetAgentType()`
+
+UnsetAgentType ensures that no value is present for AgentType, not even an explicit nil
 ### GetAmount
 
 `func (o *CreditTransactionBody) GetAmount() int64`

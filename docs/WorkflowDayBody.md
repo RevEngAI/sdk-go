@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CryptographyBinary** | [**AgentCompletedBody**](AgentCompletedBody.md) | CRYPTOGRAPHY_BINARY agent-task stats for the day | 
 **Date** | **string** | Day this entry covers | 
 **ExecutionScan** | [**AgentCompletedBody**](AgentCompletedBody.md) | EXECUTION agent-task stats for the day | 
+**Fileio** | [**AgentCompletedBody**](AgentCompletedBody.md) | FILEIO agent-task stats for the day | 
 **FilesystemScan** | [**AgentCompletedBody**](AgentCompletedBody.md) | FILESYSTEM agent-task stats for the day | 
 **NetworkingScan** | [**AgentCompletedBody**](AgentCompletedBody.md) | NETWORKING agent-task stats for the day | 
 **Protocols** | [**AgentCompletedBody**](AgentCompletedBody.md) | PROTOCOLS agent-task stats for the day | 
@@ -23,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewWorkflowDayBody
 
-`func NewWorkflowDayBody(analyseCapabilities AgentCompletedBody, cryptoScan AgentCompletedBody, cryptographyBinary AgentCompletedBody, date string, executionScan AgentCompletedBody, filesystemScan AgentCompletedBody, networkingScan AgentCompletedBody, protocols AgentCompletedBody, remediation AgentCompletedBody, renameUnnamedFunctions AgentCompletedBody, reportAnalysis ReportAnalysisBody, secrets AgentCompletedBody, securityScan AgentCompletedBody, triage AgentCompletedBody, ) *WorkflowDayBody`
+`func NewWorkflowDayBody(analyseCapabilities AgentCompletedBody, cryptoScan AgentCompletedBody, cryptographyBinary AgentCompletedBody, date string, executionScan AgentCompletedBody, fileio AgentCompletedBody, filesystemScan AgentCompletedBody, networkingScan AgentCompletedBody, protocols AgentCompletedBody, remediation AgentCompletedBody, renameUnnamedFunctions AgentCompletedBody, reportAnalysis ReportAnalysisBody, secrets AgentCompletedBody, securityScan AgentCompletedBody, triage AgentCompletedBody, ) *WorkflowDayBody`
 
 NewWorkflowDayBody instantiates a new WorkflowDayBody object
 This constructor will assign default values to properties that have it defined,
@@ -136,6 +137,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkflowDayBody) SetExecutionScan(v AgentCompletedBody)`
 
 SetExecutionScan sets ExecutionScan field to given value.
+
+
+### GetFileio
+
+`func (o *WorkflowDayBody) GetFileio() AgentCompletedBody`
+
+GetFileio returns the Fileio field if non-nil, zero value otherwise.
+
+### GetFileioOk
+
+`func (o *WorkflowDayBody) GetFileioOk() (*AgentCompletedBody, bool)`
+
+GetFileioOk returns a tuple with the Fileio field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFileio
+
+`func (o *WorkflowDayBody) SetFileio(v AgentCompletedBody)`
+
+SetFileio sets Fileio field to given value.
 
 
 ### GetFilesystemScan

@@ -2171,7 +2171,6 @@ Bulk variant — pass `function_ids` as a query parameter (comma-separated or re
 **Error codes:**
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetFunctionsCalleesCallersRequest
@@ -2266,17 +2265,6 @@ func (a *FunctionsCoreAPIService) GetFunctionsCalleesCallersExecute(r ApiGetFunc
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v APIError
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v APIError
@@ -3612,7 +3600,7 @@ func (r ApiV3GetAnalysisFuncMapsRequest) Execute() (*GetFunctionMapsOutputBody, 
 /*
 V3GetAnalysisFuncMaps Get function ID/address maps for an analysis
 
-Returns three maps built from every function in the analysis's binary: function ID to virtual address, its inverse, and virtual address to mangled name. Empty maps for a binary with no functions yet.
+Returns maps built from every function in the analysis's binary: function ID to virtual address, its inverse, and virtual address to function name, plus function ID to address space for functions outside the primary space. Empty maps for a binary with no functions yet.
 
 **Error codes:**
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied

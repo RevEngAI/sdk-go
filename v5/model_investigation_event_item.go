@@ -18,18 +18,107 @@ import (
 // InvestigationEventItem - An event of an investigation's stream. `type` selects the variant and so the shape of `data`.
 type InvestigationEventItem struct {
 	AgentRunUpdatedEvent *AgentRunUpdatedEvent
+	ChatMessageEvent *ChatMessageEvent
+	ChatRunEvent *ChatRunEvent
+	ChatToolCallEvent *ChatToolCallEvent
+	ChatToolConfirmationEvent *ChatToolConfirmationEvent
+	ChatToolResultEvent *ChatToolResultEvent
+	EvidenceAddedEvent *EvidenceAddedEvent
+	EvidenceAnalysisAttachedEvent *EvidenceAnalysisAttachedEvent
+	EvidenceExtractionChangedEvent *EvidenceExtractionChangedEvent
+	EvidenceRemovedEvent *EvidenceRemovedEvent
+	EvidenceRenamedEvent *EvidenceRenamedEvent
+	FindingAddedEvent *FindingAddedEvent
 	InvestigationCaseTypeChangedEvent *InvestigationCaseTypeChangedEvent
 	InvestigationCreatedEvent *InvestigationCreatedEvent
 	InvestigationNameChangedEvent *InvestigationNameChangedEvent
 	InvestigationScopeChangedEvent *InvestigationScopeChangedEvent
 	InvestigationSeverityChangedEvent *InvestigationSeverityChangedEvent
 	InvestigationStatusChangedEvent *InvestigationStatusChangedEvent
+	SandboxRunUpdatedEvent *SandboxRunUpdatedEvent
 }
 
 // AgentRunUpdatedEventAsInvestigationEventItem is a convenience function that returns AgentRunUpdatedEvent wrapped in InvestigationEventItem
 func AgentRunUpdatedEventAsInvestigationEventItem(v *AgentRunUpdatedEvent) InvestigationEventItem {
 	return InvestigationEventItem{
 		AgentRunUpdatedEvent: v,
+	}
+}
+
+// ChatMessageEventAsInvestigationEventItem is a convenience function that returns ChatMessageEvent wrapped in InvestigationEventItem
+func ChatMessageEventAsInvestigationEventItem(v *ChatMessageEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		ChatMessageEvent: v,
+	}
+}
+
+// ChatRunEventAsInvestigationEventItem is a convenience function that returns ChatRunEvent wrapped in InvestigationEventItem
+func ChatRunEventAsInvestigationEventItem(v *ChatRunEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		ChatRunEvent: v,
+	}
+}
+
+// ChatToolCallEventAsInvestigationEventItem is a convenience function that returns ChatToolCallEvent wrapped in InvestigationEventItem
+func ChatToolCallEventAsInvestigationEventItem(v *ChatToolCallEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		ChatToolCallEvent: v,
+	}
+}
+
+// ChatToolConfirmationEventAsInvestigationEventItem is a convenience function that returns ChatToolConfirmationEvent wrapped in InvestigationEventItem
+func ChatToolConfirmationEventAsInvestigationEventItem(v *ChatToolConfirmationEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		ChatToolConfirmationEvent: v,
+	}
+}
+
+// ChatToolResultEventAsInvestigationEventItem is a convenience function that returns ChatToolResultEvent wrapped in InvestigationEventItem
+func ChatToolResultEventAsInvestigationEventItem(v *ChatToolResultEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		ChatToolResultEvent: v,
+	}
+}
+
+// EvidenceAddedEventAsInvestigationEventItem is a convenience function that returns EvidenceAddedEvent wrapped in InvestigationEventItem
+func EvidenceAddedEventAsInvestigationEventItem(v *EvidenceAddedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		EvidenceAddedEvent: v,
+	}
+}
+
+// EvidenceAnalysisAttachedEventAsInvestigationEventItem is a convenience function that returns EvidenceAnalysisAttachedEvent wrapped in InvestigationEventItem
+func EvidenceAnalysisAttachedEventAsInvestigationEventItem(v *EvidenceAnalysisAttachedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		EvidenceAnalysisAttachedEvent: v,
+	}
+}
+
+// EvidenceExtractionChangedEventAsInvestigationEventItem is a convenience function that returns EvidenceExtractionChangedEvent wrapped in InvestigationEventItem
+func EvidenceExtractionChangedEventAsInvestigationEventItem(v *EvidenceExtractionChangedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		EvidenceExtractionChangedEvent: v,
+	}
+}
+
+// EvidenceRemovedEventAsInvestigationEventItem is a convenience function that returns EvidenceRemovedEvent wrapped in InvestigationEventItem
+func EvidenceRemovedEventAsInvestigationEventItem(v *EvidenceRemovedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		EvidenceRemovedEvent: v,
+	}
+}
+
+// EvidenceRenamedEventAsInvestigationEventItem is a convenience function that returns EvidenceRenamedEvent wrapped in InvestigationEventItem
+func EvidenceRenamedEventAsInvestigationEventItem(v *EvidenceRenamedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		EvidenceRenamedEvent: v,
+	}
+}
+
+// FindingAddedEventAsInvestigationEventItem is a convenience function that returns FindingAddedEvent wrapped in InvestigationEventItem
+func FindingAddedEventAsInvestigationEventItem(v *FindingAddedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		FindingAddedEvent: v,
 	}
 }
 
@@ -75,6 +164,13 @@ func InvestigationStatusChangedEventAsInvestigationEventItem(v *InvestigationSta
 	}
 }
 
+// SandboxRunUpdatedEventAsInvestigationEventItem is a convenience function that returns SandboxRunUpdatedEvent wrapped in InvestigationEventItem
+func SandboxRunUpdatedEventAsInvestigationEventItem(v *SandboxRunUpdatedEvent) InvestigationEventItem {
+	return InvestigationEventItem{
+		SandboxRunUpdatedEvent: v,
+	}
+}
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *InvestigationEventItem) UnmarshalJSON(data []byte) error {
@@ -95,6 +191,193 @@ func (dst *InvestigationEventItem) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.AgentRunUpdatedEvent = nil
+	}
+
+	// try to unmarshal data into ChatMessageEvent
+	err = newStrictDecoder(data).Decode(&dst.ChatMessageEvent)
+	if err == nil {
+		jsonChatMessageEvent, _ := json.Marshal(dst.ChatMessageEvent)
+		if string(jsonChatMessageEvent) == "{}" { // empty struct
+			dst.ChatMessageEvent = nil
+		} else {
+			if err = validator.Validate(dst.ChatMessageEvent); err != nil {
+				dst.ChatMessageEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ChatMessageEvent = nil
+	}
+
+	// try to unmarshal data into ChatRunEvent
+	err = newStrictDecoder(data).Decode(&dst.ChatRunEvent)
+	if err == nil {
+		jsonChatRunEvent, _ := json.Marshal(dst.ChatRunEvent)
+		if string(jsonChatRunEvent) == "{}" { // empty struct
+			dst.ChatRunEvent = nil
+		} else {
+			if err = validator.Validate(dst.ChatRunEvent); err != nil {
+				dst.ChatRunEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ChatRunEvent = nil
+	}
+
+	// try to unmarshal data into ChatToolCallEvent
+	err = newStrictDecoder(data).Decode(&dst.ChatToolCallEvent)
+	if err == nil {
+		jsonChatToolCallEvent, _ := json.Marshal(dst.ChatToolCallEvent)
+		if string(jsonChatToolCallEvent) == "{}" { // empty struct
+			dst.ChatToolCallEvent = nil
+		} else {
+			if err = validator.Validate(dst.ChatToolCallEvent); err != nil {
+				dst.ChatToolCallEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ChatToolCallEvent = nil
+	}
+
+	// try to unmarshal data into ChatToolConfirmationEvent
+	err = newStrictDecoder(data).Decode(&dst.ChatToolConfirmationEvent)
+	if err == nil {
+		jsonChatToolConfirmationEvent, _ := json.Marshal(dst.ChatToolConfirmationEvent)
+		if string(jsonChatToolConfirmationEvent) == "{}" { // empty struct
+			dst.ChatToolConfirmationEvent = nil
+		} else {
+			if err = validator.Validate(dst.ChatToolConfirmationEvent); err != nil {
+				dst.ChatToolConfirmationEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ChatToolConfirmationEvent = nil
+	}
+
+	// try to unmarshal data into ChatToolResultEvent
+	err = newStrictDecoder(data).Decode(&dst.ChatToolResultEvent)
+	if err == nil {
+		jsonChatToolResultEvent, _ := json.Marshal(dst.ChatToolResultEvent)
+		if string(jsonChatToolResultEvent) == "{}" { // empty struct
+			dst.ChatToolResultEvent = nil
+		} else {
+			if err = validator.Validate(dst.ChatToolResultEvent); err != nil {
+				dst.ChatToolResultEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ChatToolResultEvent = nil
+	}
+
+	// try to unmarshal data into EvidenceAddedEvent
+	err = newStrictDecoder(data).Decode(&dst.EvidenceAddedEvent)
+	if err == nil {
+		jsonEvidenceAddedEvent, _ := json.Marshal(dst.EvidenceAddedEvent)
+		if string(jsonEvidenceAddedEvent) == "{}" { // empty struct
+			dst.EvidenceAddedEvent = nil
+		} else {
+			if err = validator.Validate(dst.EvidenceAddedEvent); err != nil {
+				dst.EvidenceAddedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EvidenceAddedEvent = nil
+	}
+
+	// try to unmarshal data into EvidenceAnalysisAttachedEvent
+	err = newStrictDecoder(data).Decode(&dst.EvidenceAnalysisAttachedEvent)
+	if err == nil {
+		jsonEvidenceAnalysisAttachedEvent, _ := json.Marshal(dst.EvidenceAnalysisAttachedEvent)
+		if string(jsonEvidenceAnalysisAttachedEvent) == "{}" { // empty struct
+			dst.EvidenceAnalysisAttachedEvent = nil
+		} else {
+			if err = validator.Validate(dst.EvidenceAnalysisAttachedEvent); err != nil {
+				dst.EvidenceAnalysisAttachedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EvidenceAnalysisAttachedEvent = nil
+	}
+
+	// try to unmarshal data into EvidenceExtractionChangedEvent
+	err = newStrictDecoder(data).Decode(&dst.EvidenceExtractionChangedEvent)
+	if err == nil {
+		jsonEvidenceExtractionChangedEvent, _ := json.Marshal(dst.EvidenceExtractionChangedEvent)
+		if string(jsonEvidenceExtractionChangedEvent) == "{}" { // empty struct
+			dst.EvidenceExtractionChangedEvent = nil
+		} else {
+			if err = validator.Validate(dst.EvidenceExtractionChangedEvent); err != nil {
+				dst.EvidenceExtractionChangedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EvidenceExtractionChangedEvent = nil
+	}
+
+	// try to unmarshal data into EvidenceRemovedEvent
+	err = newStrictDecoder(data).Decode(&dst.EvidenceRemovedEvent)
+	if err == nil {
+		jsonEvidenceRemovedEvent, _ := json.Marshal(dst.EvidenceRemovedEvent)
+		if string(jsonEvidenceRemovedEvent) == "{}" { // empty struct
+			dst.EvidenceRemovedEvent = nil
+		} else {
+			if err = validator.Validate(dst.EvidenceRemovedEvent); err != nil {
+				dst.EvidenceRemovedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EvidenceRemovedEvent = nil
+	}
+
+	// try to unmarshal data into EvidenceRenamedEvent
+	err = newStrictDecoder(data).Decode(&dst.EvidenceRenamedEvent)
+	if err == nil {
+		jsonEvidenceRenamedEvent, _ := json.Marshal(dst.EvidenceRenamedEvent)
+		if string(jsonEvidenceRenamedEvent) == "{}" { // empty struct
+			dst.EvidenceRenamedEvent = nil
+		} else {
+			if err = validator.Validate(dst.EvidenceRenamedEvent); err != nil {
+				dst.EvidenceRenamedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EvidenceRenamedEvent = nil
+	}
+
+	// try to unmarshal data into FindingAddedEvent
+	err = newStrictDecoder(data).Decode(&dst.FindingAddedEvent)
+	if err == nil {
+		jsonFindingAddedEvent, _ := json.Marshal(dst.FindingAddedEvent)
+		if string(jsonFindingAddedEvent) == "{}" { // empty struct
+			dst.FindingAddedEvent = nil
+		} else {
+			if err = validator.Validate(dst.FindingAddedEvent); err != nil {
+				dst.FindingAddedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.FindingAddedEvent = nil
 	}
 
 	// try to unmarshal data into InvestigationCaseTypeChangedEvent
@@ -199,15 +482,44 @@ func (dst *InvestigationEventItem) UnmarshalJSON(data []byte) error {
 		dst.InvestigationStatusChangedEvent = nil
 	}
 
+	// try to unmarshal data into SandboxRunUpdatedEvent
+	err = newStrictDecoder(data).Decode(&dst.SandboxRunUpdatedEvent)
+	if err == nil {
+		jsonSandboxRunUpdatedEvent, _ := json.Marshal(dst.SandboxRunUpdatedEvent)
+		if string(jsonSandboxRunUpdatedEvent) == "{}" { // empty struct
+			dst.SandboxRunUpdatedEvent = nil
+		} else {
+			if err = validator.Validate(dst.SandboxRunUpdatedEvent); err != nil {
+				dst.SandboxRunUpdatedEvent = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.SandboxRunUpdatedEvent = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.AgentRunUpdatedEvent = nil
+		dst.ChatMessageEvent = nil
+		dst.ChatRunEvent = nil
+		dst.ChatToolCallEvent = nil
+		dst.ChatToolConfirmationEvent = nil
+		dst.ChatToolResultEvent = nil
+		dst.EvidenceAddedEvent = nil
+		dst.EvidenceAnalysisAttachedEvent = nil
+		dst.EvidenceExtractionChangedEvent = nil
+		dst.EvidenceRemovedEvent = nil
+		dst.EvidenceRenamedEvent = nil
+		dst.FindingAddedEvent = nil
 		dst.InvestigationCaseTypeChangedEvent = nil
 		dst.InvestigationCreatedEvent = nil
 		dst.InvestigationNameChangedEvent = nil
 		dst.InvestigationScopeChangedEvent = nil
 		dst.InvestigationSeverityChangedEvent = nil
 		dst.InvestigationStatusChangedEvent = nil
+		dst.SandboxRunUpdatedEvent = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(InvestigationEventItem)")
 	} else if match == 1 {
@@ -221,6 +533,50 @@ func (dst *InvestigationEventItem) UnmarshalJSON(data []byte) error {
 func (src InvestigationEventItem) MarshalJSON() ([]byte, error) {
 	if src.AgentRunUpdatedEvent != nil {
 		return json.Marshal(&src.AgentRunUpdatedEvent)
+	}
+
+	if src.ChatMessageEvent != nil {
+		return json.Marshal(&src.ChatMessageEvent)
+	}
+
+	if src.ChatRunEvent != nil {
+		return json.Marshal(&src.ChatRunEvent)
+	}
+
+	if src.ChatToolCallEvent != nil {
+		return json.Marshal(&src.ChatToolCallEvent)
+	}
+
+	if src.ChatToolConfirmationEvent != nil {
+		return json.Marshal(&src.ChatToolConfirmationEvent)
+	}
+
+	if src.ChatToolResultEvent != nil {
+		return json.Marshal(&src.ChatToolResultEvent)
+	}
+
+	if src.EvidenceAddedEvent != nil {
+		return json.Marshal(&src.EvidenceAddedEvent)
+	}
+
+	if src.EvidenceAnalysisAttachedEvent != nil {
+		return json.Marshal(&src.EvidenceAnalysisAttachedEvent)
+	}
+
+	if src.EvidenceExtractionChangedEvent != nil {
+		return json.Marshal(&src.EvidenceExtractionChangedEvent)
+	}
+
+	if src.EvidenceRemovedEvent != nil {
+		return json.Marshal(&src.EvidenceRemovedEvent)
+	}
+
+	if src.EvidenceRenamedEvent != nil {
+		return json.Marshal(&src.EvidenceRenamedEvent)
+	}
+
+	if src.FindingAddedEvent != nil {
+		return json.Marshal(&src.FindingAddedEvent)
 	}
 
 	if src.InvestigationCaseTypeChangedEvent != nil {
@@ -247,6 +603,10 @@ func (src InvestigationEventItem) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.InvestigationStatusChangedEvent)
 	}
 
+	if src.SandboxRunUpdatedEvent != nil {
+		return json.Marshal(&src.SandboxRunUpdatedEvent)
+	}
+
 	return nil, nil // no data in oneOf schemas
 }
 
@@ -257,6 +617,50 @@ func (obj *InvestigationEventItem) GetActualInstance() (interface{}) {
 	}
 	if obj.AgentRunUpdatedEvent != nil {
 		return obj.AgentRunUpdatedEvent
+	}
+
+	if obj.ChatMessageEvent != nil {
+		return obj.ChatMessageEvent
+	}
+
+	if obj.ChatRunEvent != nil {
+		return obj.ChatRunEvent
+	}
+
+	if obj.ChatToolCallEvent != nil {
+		return obj.ChatToolCallEvent
+	}
+
+	if obj.ChatToolConfirmationEvent != nil {
+		return obj.ChatToolConfirmationEvent
+	}
+
+	if obj.ChatToolResultEvent != nil {
+		return obj.ChatToolResultEvent
+	}
+
+	if obj.EvidenceAddedEvent != nil {
+		return obj.EvidenceAddedEvent
+	}
+
+	if obj.EvidenceAnalysisAttachedEvent != nil {
+		return obj.EvidenceAnalysisAttachedEvent
+	}
+
+	if obj.EvidenceExtractionChangedEvent != nil {
+		return obj.EvidenceExtractionChangedEvent
+	}
+
+	if obj.EvidenceRemovedEvent != nil {
+		return obj.EvidenceRemovedEvent
+	}
+
+	if obj.EvidenceRenamedEvent != nil {
+		return obj.EvidenceRenamedEvent
+	}
+
+	if obj.FindingAddedEvent != nil {
+		return obj.FindingAddedEvent
 	}
 
 	if obj.InvestigationCaseTypeChangedEvent != nil {
@@ -283,6 +687,10 @@ func (obj *InvestigationEventItem) GetActualInstance() (interface{}) {
 		return obj.InvestigationStatusChangedEvent
 	}
 
+	if obj.SandboxRunUpdatedEvent != nil {
+		return obj.SandboxRunUpdatedEvent
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -291,6 +699,50 @@ func (obj *InvestigationEventItem) GetActualInstance() (interface{}) {
 func (obj InvestigationEventItem) GetActualInstanceValue() (interface{}) {
 	if obj.AgentRunUpdatedEvent != nil {
 		return *obj.AgentRunUpdatedEvent
+	}
+
+	if obj.ChatMessageEvent != nil {
+		return *obj.ChatMessageEvent
+	}
+
+	if obj.ChatRunEvent != nil {
+		return *obj.ChatRunEvent
+	}
+
+	if obj.ChatToolCallEvent != nil {
+		return *obj.ChatToolCallEvent
+	}
+
+	if obj.ChatToolConfirmationEvent != nil {
+		return *obj.ChatToolConfirmationEvent
+	}
+
+	if obj.ChatToolResultEvent != nil {
+		return *obj.ChatToolResultEvent
+	}
+
+	if obj.EvidenceAddedEvent != nil {
+		return *obj.EvidenceAddedEvent
+	}
+
+	if obj.EvidenceAnalysisAttachedEvent != nil {
+		return *obj.EvidenceAnalysisAttachedEvent
+	}
+
+	if obj.EvidenceExtractionChangedEvent != nil {
+		return *obj.EvidenceExtractionChangedEvent
+	}
+
+	if obj.EvidenceRemovedEvent != nil {
+		return *obj.EvidenceRemovedEvent
+	}
+
+	if obj.EvidenceRenamedEvent != nil {
+		return *obj.EvidenceRenamedEvent
+	}
+
+	if obj.FindingAddedEvent != nil {
+		return *obj.FindingAddedEvent
 	}
 
 	if obj.InvestigationCaseTypeChangedEvent != nil {
@@ -315,6 +767,10 @@ func (obj InvestigationEventItem) GetActualInstanceValue() (interface{}) {
 
 	if obj.InvestigationStatusChangedEvent != nil {
 		return *obj.InvestigationStatusChangedEvent
+	}
+
+	if obj.SandboxRunUpdatedEvent != nil {
+		return *obj.SandboxRunUpdatedEvent
 	}
 
 	// all schemas are nil

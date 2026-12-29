@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Actor** | [**EventActorBody**](EventActorBody.md) |  | 
 **AnalysisId** | Pointer to **int64** | Analysis the event is about. | [optional] 
 **CreatedAt** | **time.Time** |  | 
-**Data** | [**AgentRunUpdatedData**](AgentRunUpdatedData.md) |  | 
+**Data** | [**ChatToolConfirmationData**](ChatToolConfirmationData.md) |  | 
 **EvidenceId** | Pointer to **int64** | Evidence the event is about. | [optional] 
 **Seq** | **int64** | Position in the investigation&#39;s event stream. | 
 **TaskId** | Pointer to **string** | Task the event is about. | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewInvestigationEventItem
 
-`func NewInvestigationEventItem(actor EventActorBody, createdAt time.Time, data AgentRunUpdatedData, seq int64, type_ string, ) *InvestigationEventItem`
+`func NewInvestigationEventItem(actor EventActorBody, createdAt time.Time, data ChatToolConfirmationData, seq int64, type_ string, ) *InvestigationEventItem`
 
 NewInvestigationEventItem instantiates a new InvestigationEventItem object
 This constructor will assign default values to properties that have it defined,
@@ -99,20 +99,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetData
 
-`func (o *InvestigationEventItem) GetData() AgentRunUpdatedData`
+`func (o *InvestigationEventItem) GetData() ChatToolConfirmationData`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *InvestigationEventItem) GetDataOk() (*AgentRunUpdatedData, bool)`
+`func (o *InvestigationEventItem) GetDataOk() (*ChatToolConfirmationData, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *InvestigationEventItem) SetData(v AgentRunUpdatedData)`
+`func (o *InvestigationEventItem) SetData(v ChatToolConfirmationData)`
 
 SetData sets Data field to given value.
 

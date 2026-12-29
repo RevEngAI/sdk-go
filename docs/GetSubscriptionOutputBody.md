@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **RenewsAt** | Pointer to **time.Time** | Next billing date (ACTIVE only). | [optional] 
 **Status** | **string** | Subscription state. | 
 **Tier** | **string** | User&#39;s effective tier. | 
+**Trial** | Pointer to [**TrialSummary**](TrialSummary.md) | The user&#39;s active trial (NONE only). | [optional] 
 
 ## Methods
 
@@ -169,6 +170,31 @@ and a boolean to check if the value has been set.
 
 SetTier sets Tier field to given value.
 
+
+### GetTrial
+
+`func (o *GetSubscriptionOutputBody) GetTrial() TrialSummary`
+
+GetTrial returns the Trial field if non-nil, zero value otherwise.
+
+### GetTrialOk
+
+`func (o *GetSubscriptionOutputBody) GetTrialOk() (*TrialSummary, bool)`
+
+GetTrialOk returns a tuple with the Trial field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTrial
+
+`func (o *GetSubscriptionOutputBody) SetTrial(v TrialSummary)`
+
+SetTrial sets Trial field to given value.
+
+### HasTrial
+
+`func (o *GetSubscriptionOutputBody) HasTrial() bool`
+
+HasTrial returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

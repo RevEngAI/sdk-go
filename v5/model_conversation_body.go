@@ -26,7 +26,7 @@ type ConversationBody struct {
 	ConversationUuid string `json:"conversation_uuid"`
 	CreatedAt time.Time `json:"created_at"`
 	InvestigationId int64 `json:"investigation_id"`
-	// The user who started the conversation, and the only one who can send messages in it.
+	// The user who started the conversation.
 	StarterId int64 `json:"starter_id"`
 	StarterUsername string `json:"starter_username"`
 	Title string `json:"title"`

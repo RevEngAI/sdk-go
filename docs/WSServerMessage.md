@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Event** | [**InvestigationEventItem**](InvestigationEventItem.md) |  | 
 **InvestigationId** | **int64** | The investigation the failed frame was about. Absent when the frame could not be read. | 
 **Type** | **string** |  | 
+**Data** | [**ChatDelta**](ChatDelta.md) | Part of a chat reply as it is written. Never stored: a client that misses one waits for the reply&#39;s chat.message event. | 
 **Reason** | **string** | access_revoked: the caller can no longer see the investigation. | 
 **Code** | **string** |  | 
 
@@ -14,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewWSServerMessage
 
-`func NewWSServerMessage(event InvestigationEventItem, investigationId int64, type_ string, reason string, code string, ) *WSServerMessage`
+`func NewWSServerMessage(event InvestigationEventItem, investigationId int64, type_ string, data ChatDelta, reason string, code string, ) *WSServerMessage`
 
 NewWSServerMessage instantiates a new WSServerMessage object
 This constructor will assign default values to properties that have it defined,
@@ -87,6 +88,26 @@ and a boolean to check if the value has been set.
 `func (o *WSServerMessage) SetType(v string)`
 
 SetType sets Type field to given value.
+
+
+### GetData
+
+`func (o *WSServerMessage) GetData() ChatDelta`
+
+GetData returns the Data field if non-nil, zero value otherwise.
+
+### GetDataOk
+
+`func (o *WSServerMessage) GetDataOk() (*ChatDelta, bool)`
+
+GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetData
+
+`func (o *WSServerMessage) SetData(v ChatDelta)`
+
+SetData sets Data field to given value.
 
 
 ### GetReason

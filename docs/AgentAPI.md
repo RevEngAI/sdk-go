@@ -22,8 +22,10 @@ Method | HTTP request | Description
 [**GetReportAnalysisResultV2AnalysesAnalysisIdAgentReportAnalysisGet**](AgentAPI.md#GetReportAnalysisResultV2AnalysesAnalysisIdAgentReportAnalysisGet) | **Get** /v2/analyses/{analysis_id}/agent/report-analysis | Get Report Analysis Result
 [**GetSecretsResultV2AnalysesAnalysisIdAgentSecretsGet**](AgentAPI.md#GetSecretsResultV2AnalysesAnalysisIdAgentSecretsGet) | **Get** /v2/analyses/{analysis_id}/agent/secrets | Get Secrets Result
 [**GetTriageResultV2AnalysesAnalysisIdAgentTriageGet**](AgentAPI.md#GetTriageResultV2AnalysesAnalysisIdAgentTriageGet) | **Get** /v2/analyses/{analysis_id}/agent/triage | Get Triage Result
+[**V3AddAnalysisIoc**](AgentAPI.md#V3AddAnalysisIoc) | **Post** /v3/analyses/{analysis_id}/iocs | Add an indicator of compromise to an analysis.
 [**V3CancelRenameUnnamedFunctions**](AgentAPI.md#V3CancelRenameUnnamedFunctions) | **Post** /v3/analyses/{analysis_id}/agents/rename-unnamed-functions/cancel | Cancel the rename-unnamed-functions agent.
 [**V3CancelSecurityScanOperation**](AgentAPI.md#V3CancelSecurityScanOperation) | **Post** /v3/operations/security-scan/{analysis_id}:cancel | Cancel a security-scan operation.
+[**V3DeleteAnalysisIoc**](AgentAPI.md#V3DeleteAnalysisIoc) | **Delete** /v3/analyses/{analysis_id}/iocs/{ioc_id} | Delete a user-added indicator of compromise.
 [**V3GetBinaryAgentFeedback**](AgentAPI.md#V3GetBinaryAgentFeedback) | **Get** /v3/analyses/{analysis_id}/agents/{agent}/feedback | Get the caller&#39;s feedback on an agent&#39;s output.
 [**V3GetCapabilitiesOperation**](AgentAPI.md#V3GetCapabilitiesOperation) | **Get** /v3/operations/capabilities/{analysis_id} | Get a capabilities operation.
 [**V3GetCryptoExplainOperation**](AgentAPI.md#V3GetCryptoExplainOperation) | **Get** /v3/operations/crypto-explain/{function_id} | Get a crypto-explain operation.
@@ -31,6 +33,7 @@ Method | HTTP request | Description
 [**V3GetCryptographyOperation**](AgentAPI.md#V3GetCryptographyOperation) | **Get** /v3/operations/cryptography/{analysis_id} | Get a cryptography operation.
 [**V3GetExecutionExplainOperation**](AgentAPI.md#V3GetExecutionExplainOperation) | **Get** /v3/operations/execution-explain/{function_id} | Get an execution-explain operation.
 [**V3GetExecutionScanOperation**](AgentAPI.md#V3GetExecutionScanOperation) | **Get** /v3/operations/execution-scan/{analysis_id} | Get an execution-scan operation.
+[**V3GetFileioOperation**](AgentAPI.md#V3GetFileioOperation) | **Get** /v3/operations/fileio/{analysis_id} | Get a fileio operation.
 [**V3GetFilesystemAnalyseOperation**](AgentAPI.md#V3GetFilesystemAnalyseOperation) | **Get** /v3/operations/filesystem-analyse/{function_id} | Get a filesystem-analyse operation.
 [**V3GetFilesystemScanOperation**](AgentAPI.md#V3GetFilesystemScanOperation) | **Get** /v3/operations/filesystem-scan/{analysis_id} | Get a filesystem-scan operation.
 [**V3GetNetworkingExplainOperation**](AgentAPI.md#V3GetNetworkingExplainOperation) | **Get** /v3/operations/networking-explain/{function_id} | Get a networking-explain operation.
@@ -44,6 +47,7 @@ Method | HTTP request | Description
 [**V3GetSecretsOperation**](AgentAPI.md#V3GetSecretsOperation) | **Get** /v3/operations/secrets/{analysis_id} | Get a secrets operation.
 [**V3GetSecurityScanOperation**](AgentAPI.md#V3GetSecurityScanOperation) | **Get** /v3/operations/security-scan/{analysis_id} | Get a security-scan operation.
 [**V3GetTriageOperation**](AgentAPI.md#V3GetTriageOperation) | **Get** /v3/operations/triage/{analysis_id} | Get a triage operation.
+[**V3ListAnalysisIocs**](AgentAPI.md#V3ListAnalysisIocs) | **Get** /v3/analyses/{analysis_id}/iocs | List an analysis&#39;s indicators of compromise.
 [**V3ListOperationPrerequisites**](AgentAPI.md#V3ListOperationPrerequisites) | **Get** /v3/operation-prerequisites | List operation prerequisites.
 [**V3RunCapabilities**](AgentAPI.md#V3RunCapabilities) | **Post** /v3/analyses/{analysis_id}/capabilities:run | Run the capabilities agent.
 [**V3RunCryptoExplain**](AgentAPI.md#V3RunCryptoExplain) | **Post** /v3/functions/{function_id}/crypto-explain:run | Run the crypto-explain agent.
@@ -51,6 +55,7 @@ Method | HTTP request | Description
 [**V3RunCryptography**](AgentAPI.md#V3RunCryptography) | **Post** /v3/analyses/{analysis_id}/cryptography:run | Run the cryptography agent.
 [**V3RunExecutionExplain**](AgentAPI.md#V3RunExecutionExplain) | **Post** /v3/functions/{function_id}/execution-explain:run | Run the execution-explain agent.
 [**V3RunExecutionScan**](AgentAPI.md#V3RunExecutionScan) | **Post** /v3/analyses/{analysis_id}/execution-scan:run | Run the execution-scan agent.
+[**V3RunFileio**](AgentAPI.md#V3RunFileio) | **Post** /v3/analyses/{analysis_id}/fileio:run | Run the fileio agent.
 [**V3RunFilesystemAnalyse**](AgentAPI.md#V3RunFilesystemAnalyse) | **Post** /v3/functions/{function_id}/filesystem-analyse:run | Run the filesystem-analyse agent.
 [**V3RunFilesystemScan**](AgentAPI.md#V3RunFilesystemScan) | **Post** /v3/analyses/{analysis_id}/filesystem-scan:run | Run the filesystem-scan agent.
 [**V3RunNetworkingExplain**](AgentAPI.md#V3RunNetworkingExplain) | **Post** /v3/functions/{function_id}/networking-explain:run | Run the networking-explain agent.
@@ -62,6 +67,7 @@ Method | HTTP request | Description
 [**V3RunSecurityScan**](AgentAPI.md#V3RunSecurityScan) | **Post** /v3/analyses/{analysis_id}/security-scan:run | Run the security-scan agent.
 [**V3RunTriage**](AgentAPI.md#V3RunTriage) | **Post** /v3/analyses/{analysis_id}/triage:run | Run the triage agent.
 [**V3TriggerRenameUnnamedFunctions**](AgentAPI.md#V3TriggerRenameUnnamedFunctions) | **Post** /v3/analyses/{analysis_id}/agents/rename-unnamed-functions | Run the rename-unnamed-functions agent.
+[**V3UpdateAnalysisIoc**](AgentAPI.md#V3UpdateAnalysisIoc) | **Patch** /v3/analyses/{analysis_id}/iocs/{ioc_id} | Edit a user-added indicator of compromise.
 [**V3UpsertBinaryAgentFeedback**](AgentAPI.md#V3UpsertBinaryAgentFeedback) | **Put** /v3/analyses/{analysis_id}/agents/{agent}/feedback | Record feedback on an agent&#39;s output.
 
 
@@ -1298,6 +1304,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3AddAnalysisIoc
+
+> AnalysisIOC V3AddAnalysisIoc(ctx, analysisId).AddIOCInputBody(addIOCInputBody).Execute()
+
+Add an indicator of compromise to an analysis.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+	addIOCInputBody := *revengai.NewAddIOCInputBody("Description_example", "Type_example", "Value_example") // AddIOCInputBody | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentAPI.V3AddAnalysisIoc(context.Background(), analysisId).AddIOCInputBody(addIOCInputBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3AddAnalysisIoc``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3AddAnalysisIoc`: AnalysisIOC
+	fmt.Fprintf(os.Stdout, "Response from `AgentAPI.V3AddAnalysisIoc`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3AddAnalysisIocRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **addIOCInputBody** | [**AddIOCInputBody**](AddIOCInputBody.md) |  | 
+
+### Return type
+
+[**AnalysisIOC**](AnalysisIOC.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3CancelRenameUnnamedFunctions
 
 > V3CancelRenameUnnamedFunctions(ctx, analysisId).Execute()
@@ -1414,6 +1492,77 @@ Other parameters are passed through a pointer to a apiV3CancelSecurityScanOperat
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3DeleteAnalysisIoc
+
+> V3DeleteAnalysisIoc(ctx, analysisId, iocId).Execute()
+
+Delete a user-added indicator of compromise.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+	iocId := int64(789) // int64 | ID of a user-added indicator
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	r, err := apiClient.AgentAPI.V3DeleteAnalysisIoc(context.Background(), analysisId, iocId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3DeleteAnalysisIoc``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+**iocId** | **int64** | ID of a user-added indicator | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3DeleteAnalysisIocRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
 
 
 ### Return type
@@ -1912,6 +2061,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationExecutionScanMetadataExecutionScanResult**](OperationExecutionScanMetadataExecutionScanResult.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3GetFileioOperation
+
+> OperationMetadataReportResult V3GetFileioOperation(ctx, analysisId).Execute()
+
+Get a fileio operation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentAPI.V3GetFileioOperation(context.Background(), analysisId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3GetFileioOperation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3GetFileioOperation`: OperationMetadataReportResult
+	fmt.Fprintf(os.Stdout, "Response from `AgentAPI.V3GetFileioOperation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3GetFileioOperationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationMetadataReportResult**](OperationMetadataReportResult.md)
 
 ### Authorization
 
@@ -2837,6 +3056,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## V3ListAnalysisIocs
+
+> ListIOCsOutputBody V3ListAnalysisIocs(ctx, analysisId).Execute()
+
+List an analysis's indicators of compromise.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentAPI.V3ListAnalysisIocs(context.Background(), analysisId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3ListAnalysisIocs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3ListAnalysisIocs`: ListIOCsOutputBody
+	fmt.Fprintf(os.Stdout, "Response from `AgentAPI.V3ListAnalysisIocs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3ListAnalysisIocsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ListIOCsOutputBody**](ListIOCsOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## V3ListOperationPrerequisites
 
 > ListOperationPrerequisitesOutputBody V3ListOperationPrerequisites(ctx).Execute()
@@ -3317,6 +3606,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3RunFileio
+
+> OperationMetadataReportResult V3RunFileio(ctx, analysisId).Execute()
+
+Run the fileio agent.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentAPI.V3RunFileio(context.Background(), analysisId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3RunFileio``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3RunFileio`: OperationMetadataReportResult
+	fmt.Fprintf(os.Stdout, "Response from `AgentAPI.V3RunFileio`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3RunFileioRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationMetadataReportResult**](OperationMetadataReportResult.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4091,6 +4450,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StatusBody**](StatusBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3UpdateAnalysisIoc
+
+> AnalysisIOC V3UpdateAnalysisIoc(ctx, analysisId, iocId).UpdateIOCInputBody(updateIOCInputBody).Execute()
+
+Edit a user-added indicator of compromise.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	analysisId := int64(789) // int64 | Analysis ID
+	iocId := int64(789) // int64 | ID of a user-added indicator
+	updateIOCInputBody := *revengai.NewUpdateIOCInputBody() // UpdateIOCInputBody | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentAPI.V3UpdateAnalysisIoc(context.Background(), analysisId, iocId).UpdateIOCInputBody(updateIOCInputBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentAPI.V3UpdateAnalysisIoc``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3UpdateAnalysisIoc`: AnalysisIOC
+	fmt.Fprintf(os.Stdout, "Response from `AgentAPI.V3UpdateAnalysisIoc`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**analysisId** | **int64** | Analysis ID | 
+**iocId** | **int64** | ID of a user-added indicator | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3UpdateAnalysisIocRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **updateIOCInputBody** | [**UpdateIOCInputBody**](UpdateIOCInputBody.md) |  | 
+
+### Return type
+
+[**AnalysisIOC**](AnalysisIOC.md)
 
 ### Authorization
 

@@ -18,9 +18,7 @@ var _ MappedNullable = &CreateConversationInputBody{}
 
 // CreateConversationInputBody struct for CreateConversationInputBody
 type CreateConversationInputBody struct {
-	// Scopes the conversation to one of the investigation's analyses. Omit it to cover the whole investigation.
-	AnalysisId *int64 `json:"analysis_id,omitempty"`
-	// A title for the conversation. When empty, one is generated from the first message.
+	// A title for the conversation. When empty, one is generated from the first message. Ignored when the investigation already has its conversation.
 	Title *string `json:"title,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -42,38 +40,6 @@ func NewCreateConversationInputBody() *CreateConversationInputBody {
 func NewCreateConversationInputBodyWithDefaults() *CreateConversationInputBody {
 	this := CreateConversationInputBody{}
 	return &this
-}
-
-// GetAnalysisId returns the AnalysisId field value if set, zero value otherwise.
-func (o *CreateConversationInputBody) GetAnalysisId() int64 {
-	if o == nil || IsNil(o.AnalysisId) {
-		var ret int64
-		return ret
-	}
-	return *o.AnalysisId
-}
-
-// GetAnalysisIdOk returns a tuple with the AnalysisId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateConversationInputBody) GetAnalysisIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.AnalysisId) {
-		return nil, false
-	}
-	return o.AnalysisId, true
-}
-
-// HasAnalysisId returns a boolean if a field has been set.
-func (o *CreateConversationInputBody) HasAnalysisId() bool {
-	if o != nil && !IsNil(o.AnalysisId) {
-		return true
-	}
-
-	return false
-}
-
-// SetAnalysisId gets a reference to the given int64 and assigns it to the AnalysisId field.
-func (o *CreateConversationInputBody) SetAnalysisId(v int64) {
-	o.AnalysisId = &v
 }
 
 // GetTitle returns the Title field value if set, zero value otherwise.
@@ -118,9 +84,6 @@ func (o CreateConversationInputBody) MarshalJSON() ([]byte, error) {
 
 func (o CreateConversationInputBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AnalysisId) {
-		toSerialize["analysis_id"] = o.AnalysisId
-	}
 	if !IsNil(o.Title) {
 		toSerialize["title"] = o.Title
 	}
@@ -146,7 +109,6 @@ func (o *CreateConversationInputBody) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "analysis_id")
 		delete(additionalProperties, "title")
 		o.AdditionalProperties = additionalProperties
 	}

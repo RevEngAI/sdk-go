@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **FunctionId** | **int64** | Function ID to rename | 
 **NewMangledName** | Pointer to **string** | New mangled function name | [optional] 
 **NewName** | **string** | New function name | 
+**SourceFunctionId** | Pointer to **int64** | ID of the function this name was transferred from. The caller must be able to read it. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ and a boolean to check if the value has been set.
 
 SetNewName sets NewName field to given value.
 
+
+### GetSourceFunctionId
+
+`func (o *BatchRenameItem) GetSourceFunctionId() int64`
+
+GetSourceFunctionId returns the SourceFunctionId field if non-nil, zero value otherwise.
+
+### GetSourceFunctionIdOk
+
+`func (o *BatchRenameItem) GetSourceFunctionIdOk() (*int64, bool)`
+
+GetSourceFunctionIdOk returns a tuple with the SourceFunctionId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceFunctionId
+
+`func (o *BatchRenameItem) SetSourceFunctionId(v int64)`
+
+SetSourceFunctionId sets SourceFunctionId field to given value.
+
+### HasSourceFunctionId
+
+`func (o *BatchRenameItem) HasSourceFunctionId() bool`
+
+HasSourceFunctionId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

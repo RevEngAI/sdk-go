@@ -19,6 +19,7 @@ import (
 type WSServerMessage struct {
 	ErrorMessage *ErrorMessage
 	EventMessage *EventMessage
+	LiveMessage *LiveMessage
 	SubscribedMessage *SubscribedMessage
 	UnsubscribedMessage *UnsubscribedMessage
 }
@@ -34,6 +35,13 @@ func ErrorMessageAsWSServerMessage(v *ErrorMessage) WSServerMessage {
 func EventMessageAsWSServerMessage(v *EventMessage) WSServerMessage {
 	return WSServerMessage{
 		EventMessage: v,
+	}
+}
+
+// LiveMessageAsWSServerMessage is a convenience function that returns LiveMessage wrapped in WSServerMessage
+func LiveMessageAsWSServerMessage(v *LiveMessage) WSServerMessage {
+	return WSServerMessage{
+		LiveMessage: v,
 	}
 }
 
@@ -90,6 +98,23 @@ func (dst *WSServerMessage) UnmarshalJSON(data []byte) error {
 		dst.EventMessage = nil
 	}
 
+	// try to unmarshal data into LiveMessage
+	err = newStrictDecoder(data).Decode(&dst.LiveMessage)
+	if err == nil {
+		jsonLiveMessage, _ := json.Marshal(dst.LiveMessage)
+		if string(jsonLiveMessage) == "{}" { // empty struct
+			dst.LiveMessage = nil
+		} else {
+			if err = validator.Validate(dst.LiveMessage); err != nil {
+				dst.LiveMessage = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.LiveMessage = nil
+	}
+
 	// try to unmarshal data into SubscribedMessage
 	err = newStrictDecoder(data).Decode(&dst.SubscribedMessage)
 	if err == nil {
@@ -128,6 +153,7 @@ func (dst *WSServerMessage) UnmarshalJSON(data []byte) error {
 		// reset to nil
 		dst.ErrorMessage = nil
 		dst.EventMessage = nil
+		dst.LiveMessage = nil
 		dst.SubscribedMessage = nil
 		dst.UnsubscribedMessage = nil
 
@@ -147,6 +173,10 @@ func (src WSServerMessage) MarshalJSON() ([]byte, error) {
 
 	if src.EventMessage != nil {
 		return json.Marshal(&src.EventMessage)
+	}
+
+	if src.LiveMessage != nil {
+		return json.Marshal(&src.LiveMessage)
 	}
 
 	if src.SubscribedMessage != nil {
@@ -173,6 +203,10 @@ func (obj *WSServerMessage) GetActualInstance() (interface{}) {
 		return obj.EventMessage
 	}
 
+	if obj.LiveMessage != nil {
+		return obj.LiveMessage
+	}
+
 	if obj.SubscribedMessage != nil {
 		return obj.SubscribedMessage
 	}
@@ -193,6 +227,10 @@ func (obj WSServerMessage) GetActualInstanceValue() (interface{}) {
 
 	if obj.EventMessage != nil {
 		return *obj.EventMessage
+	}
+
+	if obj.LiveMessage != nil {
+		return *obj.LiveMessage
 	}
 
 	if obj.SubscribedMessage != nil {

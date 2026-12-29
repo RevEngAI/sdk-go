@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **EvidenceType** | **string** |  | 
 **ExtractionStatus** | Pointer to **string** | How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting. | [optional] 
 **Mime** | Pointer to **string** | Media type of the file. Set whenever the evidence holds a file. | [optional] 
-**Name** | **string** | The name a file was added under, which it keeps once analysed, or else the binary&#39;s name for an analysis. | 
+**Name** | **string** | The file&#39;s name when the evidence holds a file, analysed or not: the name it was added under, or the one the owner gave it since. Otherwise the name of the analysis&#39;s binary. | 
 **ParentEvidenceId** | Pointer to **int64** | The evidence this was derived from, in the same investigation. Set only for derived evidence. | [optional] 
 **RelationKind** | Pointer to **string** | How it was derived from its parent. Set whenever parent_evidence_id is. | [optional] 
 **Sha256** | Pointer to **string** | SHA-256 of the file. Set whenever the evidence holds a file. | [optional] 
