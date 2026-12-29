@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AnalysisRequirements** | [**[]AnalysisRequirement**](AnalysisRequirement.md) | Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined. | 
 **Filename** | **string** | Original filename inside the upload | 
 **Sha256Hash** | **string** | Content hash of the recovered file | 
 **Size** | **int64** | File size (in bytes) | 
@@ -12,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewExtractedBinary
 
-`func NewExtractedBinary(filename string, sha256Hash string, size int64, ) *ExtractedBinary`
+`func NewExtractedBinary(analysisRequirements []AnalysisRequirement, filename string, sha256Hash string, size int64, ) *ExtractedBinary`
 
 NewExtractedBinary instantiates a new ExtractedBinary object
 This constructor will assign default values to properties that have it defined,
@@ -27,6 +28,36 @@ NewExtractedBinaryWithDefaults instantiates a new ExtractedBinary object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetAnalysisRequirements
+
+`func (o *ExtractedBinary) GetAnalysisRequirements() []AnalysisRequirement`
+
+GetAnalysisRequirements returns the AnalysisRequirements field if non-nil, zero value otherwise.
+
+### GetAnalysisRequirementsOk
+
+`func (o *ExtractedBinary) GetAnalysisRequirementsOk() (*[]AnalysisRequirement, bool)`
+
+GetAnalysisRequirementsOk returns a tuple with the AnalysisRequirements field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAnalysisRequirements
+
+`func (o *ExtractedBinary) SetAnalysisRequirements(v []AnalysisRequirement)`
+
+SetAnalysisRequirements sets AnalysisRequirements field to given value.
+
+
+### SetAnalysisRequirementsNil
+
+`func (o *ExtractedBinary) SetAnalysisRequirementsNil(b bool)`
+
+ SetAnalysisRequirementsNil sets the value for AnalysisRequirements to be an explicit nil
+
+### UnsetAnalysisRequirements
+`func (o *ExtractedBinary) UnsetAnalysisRequirements()`
+
+UnsetAnalysisRequirements ensures that no value is present for AnalysisRequirements, not even an explicit nil
 ### GetFilename
 
 `func (o *ExtractedBinary) GetFilename() string`

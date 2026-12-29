@@ -22,6 +22,8 @@ type EventActorBody struct {
 	Kind string `json:"kind"`
 	TaskId *string `json:"task_id,omitempty"`
 	UserId *int64 `json:"user_id,omitempty"`
+	// The username of the user in user_id. Absent when there is no user, or the user no longer exists.
+	Username *string `json:"username,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -133,6 +135,38 @@ func (o *EventActorBody) SetUserId(v int64) {
 	o.UserId = &v
 }
 
+// GetUsername returns the Username field value if set, zero value otherwise.
+func (o *EventActorBody) GetUsername() string {
+	if o == nil || IsNil(o.Username) {
+		var ret string
+		return ret
+	}
+	return *o.Username
+}
+
+// GetUsernameOk returns a tuple with the Username field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventActorBody) GetUsernameOk() (*string, bool) {
+	if o == nil || IsNil(o.Username) {
+		return nil, false
+	}
+	return o.Username, true
+}
+
+// HasUsername returns a boolean if a field has been set.
+func (o *EventActorBody) HasUsername() bool {
+	if o != nil && !IsNil(o.Username) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsername gets a reference to the given string and assigns it to the Username field.
+func (o *EventActorBody) SetUsername(v string) {
+	o.Username = &v
+}
+
 func (o EventActorBody) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -149,6 +183,9 @@ func (o EventActorBody) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.UserId) {
 		toSerialize["user_id"] = o.UserId
+	}
+	if !IsNil(o.Username) {
+		toSerialize["username"] = o.Username
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -196,6 +233,7 @@ func (o *EventActorBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "task_id")
 		delete(additionalProperties, "user_id")
+		delete(additionalProperties, "username")
 		o.AdditionalProperties = additionalProperties
 	}
 

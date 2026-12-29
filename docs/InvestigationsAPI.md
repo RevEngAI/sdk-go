@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**V3AnalyseInvestigationEvidence**](InvestigationsAPI.md#V3AnalyseInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 [**V3CreateInvestigation**](InvestigationsAPI.md#V3CreateInvestigation) | **Post** /v3/investigations | Create an investigation.
-[**V3CreateInvestigationConversation**](InvestigationsAPI.md#V3CreateInvestigationConversation) | **Post** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
+[**V3CreateInvestigationConversation**](InvestigationsAPI.md#V3CreateInvestigationConversation) | **Post** /v3/investigations/{investigation_id}/conversations | Get or start the conversation of an investigation.
 [**V3DeleteInvestigation**](InvestigationsAPI.md#V3DeleteInvestigation) | **Delete** /v3/investigations/{investigation_id} | Delete an investigation.
 [**V3DeleteInvestigationEvidence**](InvestigationsAPI.md#V3DeleteInvestigationEvidence) | **Delete** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
 [**V3DownloadInvestigationEvidence**](InvestigationsAPI.md#V3DownloadInvestigationEvidence) | **Get** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**V3ListInvestigationSpend**](InvestigationsAPI.md#V3ListInvestigationSpend) | **Get** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**V3ListInvestigations**](InvestigationsAPI.md#V3ListInvestigations) | **Get** /v3/investigations | List investigations.
 [**V3PatchInvestigation**](InvestigationsAPI.md#V3PatchInvestigation) | **Patch** /v3/investigations/{investigation_id} | Update an investigation.
+[**V3PatchInvestigationEvidence**](InvestigationsAPI.md#V3PatchInvestigationEvidence) | **Patch** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Rename a piece of evidence of an investigation.
 [**V3QueueInvestigationExport**](InvestigationsAPI.md#V3QueueInvestigationExport) | **Post** /v3/investigations/{investigation_id}:export | Start exporting an investigation.
 [**V3SetInvestigationBudget**](InvestigationsAPI.md#V3SetInvestigationBudget) | **Put** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
 [**V3UploadInvestigationEvidence**](InvestigationsAPI.md#V3UploadInvestigationEvidence) | **Post** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
@@ -176,7 +177,7 @@ Name | Type | Description  | Notes
 
 > ConversationBody V3CreateInvestigationConversation(ctx, investigationId).CreateConversationInputBody(createConversationInputBody).Execute()
 
-Start a conversation in an investigation.
+Get or start the conversation of an investigation.
 
 
 
@@ -1471,6 +1472,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InvestigationBody**](InvestigationBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## V3PatchInvestigationEvidence
+
+> EvidenceBody V3PatchInvestigationEvidence(ctx, investigationId, evidenceId).PatchEvidenceInputBody(patchEvidenceInputBody).Execute()
+
+Rename a piece of evidence of an investigation.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	revengai "github.com/RevEngAI/sdk-go/v5"
+)
+
+func main() {
+	investigationId := int64(789) // int64 | 
+	evidenceId := int64(789) // int64 | 
+	patchEvidenceInputBody := *revengai.NewPatchEvidenceInputBody("Name_example") // PatchEvidenceInputBody | 
+
+	configuration := revengai.NewConfiguration()
+	apiClient := revengai.NewAPIClient(configuration)
+	resp, r, err := apiClient.InvestigationsAPI.V3PatchInvestigationEvidence(context.Background(), investigationId, evidenceId).PatchEvidenceInputBody(patchEvidenceInputBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InvestigationsAPI.V3PatchInvestigationEvidence``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `V3PatchInvestigationEvidence`: EvidenceBody
+	fmt.Fprintf(os.Stdout, "Response from `InvestigationsAPI.V3PatchInvestigationEvidence`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**investigationId** | **int64** |  | 
+**evidenceId** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiV3PatchInvestigationEvidenceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **patchEvidenceInputBody** | [**PatchEvidenceInputBody**](PatchEvidenceInputBody.md) |  | 
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
 
 ### Authorization
 

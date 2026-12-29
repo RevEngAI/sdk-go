@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Description** | **string** | What the indicator means | 
 **FunctionId** | **NullableInt64** | ID of the function it was found in. Null when the source does not resolve to one. | 
 **FunctionName** | **NullableString** | Name of the function it was found in. Null when the source does not resolve to one. | 
-**Source** | **NullableString** | Where in the binary it was found, usually a hex address. Null when the agent did not report one. | 
+**Source** | **NullableString** | Where in the binary it was found, usually a hex address. Null when none was recorded. | 
 **Type** | **string** | Indicator type | 
 **Value** | **string** | The indicator itself | 
 

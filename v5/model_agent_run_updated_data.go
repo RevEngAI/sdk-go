@@ -20,8 +20,7 @@ var _ MappedNullable = &AgentRunUpdatedData{}
 // AgentRunUpdatedData struct for AgentRunUpdatedData
 type AgentRunUpdatedData struct {
 	FailureReason NullableString `json:"failure_reason"`
-	New string `json:"new"`
-	Old NullableString `json:"old"`
+	Status string `json:"status"`
 	TaskName string `json:"task_name"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,11 +31,10 @@ type _AgentRunUpdatedData AgentRunUpdatedData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentRunUpdatedData(failureReason NullableString, new string, old NullableString, taskName string) *AgentRunUpdatedData {
+func NewAgentRunUpdatedData(failureReason NullableString, status string, taskName string) *AgentRunUpdatedData {
 	this := AgentRunUpdatedData{}
 	this.FailureReason = failureReason
-	this.New = new
-	this.Old = old
+	this.Status = status
 	this.TaskName = taskName
 	return &this
 }
@@ -75,54 +73,28 @@ func (o *AgentRunUpdatedData) SetFailureReason(v string) {
 	o.FailureReason.Set(&v)
 }
 
-// GetNew returns the New field value
-func (o *AgentRunUpdatedData) GetNew() string {
+// GetStatus returns the Status field value
+func (o *AgentRunUpdatedData) GetStatus() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.New
+	return o.Status
 }
 
-// GetNewOk returns a tuple with the New field value
+// GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *AgentRunUpdatedData) GetNewOk() (*string, bool) {
+func (o *AgentRunUpdatedData) GetStatusOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.New, true
+	return &o.Status, true
 }
 
-// SetNew sets field value
-func (o *AgentRunUpdatedData) SetNew(v string) {
-	o.New = v
-}
-
-// GetOld returns the Old field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *AgentRunUpdatedData) GetOld() string {
-	if o == nil || o.Old.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.Old.Get()
-}
-
-// GetOldOk returns a tuple with the Old field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AgentRunUpdatedData) GetOldOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Old.Get(), o.Old.IsSet()
-}
-
-// SetOld sets field value
-func (o *AgentRunUpdatedData) SetOld(v string) {
-	o.Old.Set(&v)
+// SetStatus sets field value
+func (o *AgentRunUpdatedData) SetStatus(v string) {
+	o.Status = v
 }
 
 // GetTaskName returns the TaskName field value
@@ -160,8 +132,7 @@ func (o AgentRunUpdatedData) MarshalJSON() ([]byte, error) {
 func (o AgentRunUpdatedData) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["failure_reason"] = o.FailureReason.Get()
-	toSerialize["new"] = o.New
-	toSerialize["old"] = o.Old.Get()
+	toSerialize["status"] = o.Status
 	toSerialize["task_name"] = o.TaskName
 
 	for key, value := range o.AdditionalProperties {
@@ -177,8 +148,7 @@ func (o *AgentRunUpdatedData) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"failure_reason",
-		"new",
-		"old",
+		"status",
 		"task_name",
 	}
 
@@ -210,8 +180,7 @@ func (o *AgentRunUpdatedData) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "failure_reason")
-		delete(additionalProperties, "new")
-		delete(additionalProperties, "old")
+		delete(additionalProperties, "status")
 		delete(additionalProperties, "task_name")
 		o.AdditionalProperties = additionalProperties
 	}

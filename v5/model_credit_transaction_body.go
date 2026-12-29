@@ -20,6 +20,8 @@ var _ MappedNullable = &CreditTransactionBody{}
 
 // CreditTransactionBody struct for CreditTransactionBody
 type CreditTransactionBody struct {
+	// The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged
+	AgentType NullableString `json:"agent_type"`
 	// Units charged or refunded (1000 units = 1 credit). Null for a set
 	Amount NullableInt64 `json:"amount"`
 	// True when the analysis the charge paid for has been deleted, whether or not it has been purged yet
@@ -55,8 +57,9 @@ type _CreditTransactionBody CreditTransactionBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreditTransactionBody(amount NullableInt64, analysisDeleted bool, analysisId NullableInt64, analysisName NullableString, balanceAfter NullableInt64, balanceBefore NullableInt64, balanceChange NullableInt64, direction string, kind string, occurredAt time.Time, refunded bool, refundedAt NullableTime, transactionId int64) *CreditTransactionBody {
+func NewCreditTransactionBody(agentType NullableString, amount NullableInt64, analysisDeleted bool, analysisId NullableInt64, analysisName NullableString, balanceAfter NullableInt64, balanceBefore NullableInt64, balanceChange NullableInt64, direction string, kind string, occurredAt time.Time, refunded bool, refundedAt NullableTime, transactionId int64) *CreditTransactionBody {
 	this := CreditTransactionBody{}
+	this.AgentType = agentType
 	this.Amount = amount
 	this.AnalysisDeleted = analysisDeleted
 	this.AnalysisId = analysisId
@@ -79,6 +82,32 @@ func NewCreditTransactionBody(amount NullableInt64, analysisDeleted bool, analys
 func NewCreditTransactionBodyWithDefaults() *CreditTransactionBody {
 	this := CreditTransactionBody{}
 	return &this
+}
+
+// GetAgentType returns the AgentType field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CreditTransactionBody) GetAgentType() string {
+	if o == nil || o.AgentType.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.AgentType.Get()
+}
+
+// GetAgentTypeOk returns a tuple with the AgentType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreditTransactionBody) GetAgentTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AgentType.Get(), o.AgentType.IsSet()
+}
+
+// SetAgentType sets field value
+func (o *CreditTransactionBody) SetAgentType(v string) {
+	o.AgentType.Set(&v)
 }
 
 // GetAmount returns the Amount field value
@@ -417,6 +446,7 @@ func (o CreditTransactionBody) MarshalJSON() ([]byte, error) {
 
 func (o CreditTransactionBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["agent_type"] = o.AgentType.Get()
 	toSerialize["amount"] = o.Amount.Get()
 	toSerialize["analysis_deleted"] = o.AnalysisDeleted
 	toSerialize["analysis_id"] = o.AnalysisId.Get()
@@ -443,6 +473,7 @@ func (o *CreditTransactionBody) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"agent_type",
 		"amount",
 		"analysis_deleted",
 		"analysis_id",
@@ -485,6 +516,7 @@ func (o *CreditTransactionBody) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent_type")
 		delete(additionalProperties, "amount")
 		delete(additionalProperties, "analysis_deleted")
 		delete(additionalProperties, "analysis_id")

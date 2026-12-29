@@ -29,6 +29,8 @@ type WorkflowDayBody struct {
 	Date string `json:"date"`
 	// EXECUTION agent-task stats for the day
 	ExecutionScan AgentCompletedBody `json:"execution_scan"`
+	// FILEIO agent-task stats for the day
+	Fileio AgentCompletedBody `json:"fileio"`
 	// FILESYSTEM agent-task stats for the day
 	FilesystemScan AgentCompletedBody `json:"filesystem_scan"`
 	// NETWORKING agent-task stats for the day
@@ -56,13 +58,14 @@ type _WorkflowDayBody WorkflowDayBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkflowDayBody(analyseCapabilities AgentCompletedBody, cryptoScan AgentCompletedBody, cryptographyBinary AgentCompletedBody, date string, executionScan AgentCompletedBody, filesystemScan AgentCompletedBody, networkingScan AgentCompletedBody, protocols AgentCompletedBody, remediation AgentCompletedBody, renameUnnamedFunctions AgentCompletedBody, reportAnalysis ReportAnalysisBody, secrets AgentCompletedBody, securityScan AgentCompletedBody, triage AgentCompletedBody) *WorkflowDayBody {
+func NewWorkflowDayBody(analyseCapabilities AgentCompletedBody, cryptoScan AgentCompletedBody, cryptographyBinary AgentCompletedBody, date string, executionScan AgentCompletedBody, fileio AgentCompletedBody, filesystemScan AgentCompletedBody, networkingScan AgentCompletedBody, protocols AgentCompletedBody, remediation AgentCompletedBody, renameUnnamedFunctions AgentCompletedBody, reportAnalysis ReportAnalysisBody, secrets AgentCompletedBody, securityScan AgentCompletedBody, triage AgentCompletedBody) *WorkflowDayBody {
 	this := WorkflowDayBody{}
 	this.AnalyseCapabilities = analyseCapabilities
 	this.CryptoScan = cryptoScan
 	this.CryptographyBinary = cryptographyBinary
 	this.Date = date
 	this.ExecutionScan = executionScan
+	this.Fileio = fileio
 	this.FilesystemScan = filesystemScan
 	this.NetworkingScan = networkingScan
 	this.Protocols = protocols
@@ -201,6 +204,30 @@ func (o *WorkflowDayBody) GetExecutionScanOk() (*AgentCompletedBody, bool) {
 // SetExecutionScan sets field value
 func (o *WorkflowDayBody) SetExecutionScan(v AgentCompletedBody) {
 	o.ExecutionScan = v
+}
+
+// GetFileio returns the Fileio field value
+func (o *WorkflowDayBody) GetFileio() AgentCompletedBody {
+	if o == nil {
+		var ret AgentCompletedBody
+		return ret
+	}
+
+	return o.Fileio
+}
+
+// GetFileioOk returns a tuple with the Fileio field value
+// and a boolean to check if the value has been set.
+func (o *WorkflowDayBody) GetFileioOk() (*AgentCompletedBody, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Fileio, true
+}
+
+// SetFileio sets field value
+func (o *WorkflowDayBody) SetFileio(v AgentCompletedBody) {
+	o.Fileio = v
 }
 
 // GetFilesystemScan returns the FilesystemScan field value
@@ -434,6 +461,7 @@ func (o WorkflowDayBody) ToMap() (map[string]interface{}, error) {
 	toSerialize["cryptography_binary"] = o.CryptographyBinary
 	toSerialize["date"] = o.Date
 	toSerialize["execution_scan"] = o.ExecutionScan
+	toSerialize["fileio"] = o.Fileio
 	toSerialize["filesystem_scan"] = o.FilesystemScan
 	toSerialize["networking_scan"] = o.NetworkingScan
 	toSerialize["protocols"] = o.Protocols
@@ -461,6 +489,7 @@ func (o *WorkflowDayBody) UnmarshalJSON(data []byte) (err error) {
 		"cryptography_binary",
 		"date",
 		"execution_scan",
+		"fileio",
 		"filesystem_scan",
 		"networking_scan",
 		"protocols",
@@ -504,6 +533,7 @@ func (o *WorkflowDayBody) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cryptography_binary")
 		delete(additionalProperties, "date")
 		delete(additionalProperties, "execution_scan")
+		delete(additionalProperties, "fileio")
 		delete(additionalProperties, "filesystem_scan")
 		delete(additionalProperties, "networking_scan")
 		delete(additionalProperties, "protocols")

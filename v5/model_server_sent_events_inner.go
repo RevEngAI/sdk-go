@@ -34,6 +34,7 @@ type ServerSentEventsInner struct {
 	EventTOOLCALLPROGRESS *EventTOOLCALLPROGRESS
 	EventTOOLCALLRESULT *EventTOOLCALLRESULT
 	EventTOOLCALLSTART *EventTOOLCALLSTART
+	EventTOOLCONFIRMATIONANSWERED *EventTOOLCONFIRMATIONANSWERED
 	EventTOOLCONFIRMATIONREQUIRED *EventTOOLCONFIRMATIONREQUIRED
 }
 
@@ -153,6 +154,13 @@ func EventTOOLCALLRESULTAsServerSentEventsInner(v *EventTOOLCALLRESULT) ServerSe
 func EventTOOLCALLSTARTAsServerSentEventsInner(v *EventTOOLCALLSTART) ServerSentEventsInner {
 	return ServerSentEventsInner{
 		EventTOOLCALLSTART: v,
+	}
+}
+
+// EventTOOLCONFIRMATIONANSWEREDAsServerSentEventsInner is a convenience function that returns EventTOOLCONFIRMATIONANSWERED wrapped in ServerSentEventsInner
+func EventTOOLCONFIRMATIONANSWEREDAsServerSentEventsInner(v *EventTOOLCONFIRMATIONANSWERED) ServerSentEventsInner {
+	return ServerSentEventsInner{
+		EventTOOLCONFIRMATIONANSWERED: v,
 	}
 }
 
@@ -457,6 +465,23 @@ func (dst *ServerSentEventsInner) UnmarshalJSON(data []byte) error {
 		dst.EventTOOLCALLSTART = nil
 	}
 
+	// try to unmarshal data into EventTOOLCONFIRMATIONANSWERED
+	err = newStrictDecoder(data).Decode(&dst.EventTOOLCONFIRMATIONANSWERED)
+	if err == nil {
+		jsonEventTOOLCONFIRMATIONANSWERED, _ := json.Marshal(dst.EventTOOLCONFIRMATIONANSWERED)
+		if string(jsonEventTOOLCONFIRMATIONANSWERED) == "{}" { // empty struct
+			dst.EventTOOLCONFIRMATIONANSWERED = nil
+		} else {
+			if err = validator.Validate(dst.EventTOOLCONFIRMATIONANSWERED); err != nil {
+				dst.EventTOOLCONFIRMATIONANSWERED = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.EventTOOLCONFIRMATIONANSWERED = nil
+	}
+
 	// try to unmarshal data into EventTOOLCONFIRMATIONREQUIRED
 	err = newStrictDecoder(data).Decode(&dst.EventTOOLCONFIRMATIONREQUIRED)
 	if err == nil {
@@ -493,6 +518,7 @@ func (dst *ServerSentEventsInner) UnmarshalJSON(data []byte) error {
 		dst.EventTOOLCALLPROGRESS = nil
 		dst.EventTOOLCALLRESULT = nil
 		dst.EventTOOLCALLSTART = nil
+		dst.EventTOOLCONFIRMATIONANSWERED = nil
 		dst.EventTOOLCONFIRMATIONREQUIRED = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(ServerSentEventsInner)")
@@ -571,6 +597,10 @@ func (src ServerSentEventsInner) MarshalJSON() ([]byte, error) {
 
 	if src.EventTOOLCALLSTART != nil {
 		return json.Marshal(&src.EventTOOLCALLSTART)
+	}
+
+	if src.EventTOOLCONFIRMATIONANSWERED != nil {
+		return json.Marshal(&src.EventTOOLCONFIRMATIONANSWERED)
 	}
 
 	if src.EventTOOLCONFIRMATIONREQUIRED != nil {
@@ -653,6 +683,10 @@ func (obj *ServerSentEventsInner) GetActualInstance() (interface{}) {
 		return obj.EventTOOLCALLSTART
 	}
 
+	if obj.EventTOOLCONFIRMATIONANSWERED != nil {
+		return obj.EventTOOLCONFIRMATIONANSWERED
+	}
+
 	if obj.EventTOOLCONFIRMATIONREQUIRED != nil {
 		return obj.EventTOOLCONFIRMATIONREQUIRED
 	}
@@ -729,6 +763,10 @@ func (obj ServerSentEventsInner) GetActualInstanceValue() (interface{}) {
 
 	if obj.EventTOOLCALLSTART != nil {
 		return *obj.EventTOOLCALLSTART
+	}
+
+	if obj.EventTOOLCONFIRMATIONANSWERED != nil {
+		return *obj.EventTOOLCONFIRMATIONANSWERED
 	}
 
 	if obj.EventTOOLCONFIRMATIONREQUIRED != nil {

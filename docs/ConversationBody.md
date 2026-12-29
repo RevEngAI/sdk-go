@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ConversationUuid** | **string** | Use with the /v2/conversations endpoints to read, stream and send messages. | 
 **CreatedAt** | **time.Time** |  | 
 **InvestigationId** | **int64** |  | 
-**StarterId** | **int64** | The user who started the conversation, and the only one who can send messages in it. | 
+**StarterId** | **int64** | The user who started the conversation. | 
 **StarterUsername** | **string** |  | 
 **Title** | **string** |  | 
 **UpdatedAt** | **time.Time** | When the conversation was last active: its newest message or event, or a change such as a new title. | 

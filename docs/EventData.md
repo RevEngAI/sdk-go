@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **MessageId** | Pointer to **string** |  | [optional] 
 **Delta** | Pointer to **string** |  | [optional] 
 **ToolArgs** | Pointer to **string** |  | [optional] 
-**ToolCallId** | Pointer to **string** |  | [optional] 
+**ToolCallId** | **string** |  | 
 **ToolName** | Pointer to **string** |  | [optional] 
 **BinaryName** | **string** |  | 
 **FunctionName** | Pointer to **string** |  | [optional] 
@@ -35,12 +35,13 @@ Name | Type | Description | Notes
 **InvestigationId** | **int64** |  | 
 **TaskId** | **string** |  | 
 **UpdatedAt** | **time.Time** |  | 
+**Approved** | **bool** |  | 
 
 ## Methods
 
 ### NewEventData
 
-`func NewEventData(error_ string, binaryName string, agent AgentRunUpdateAgent, analysisId int64, createdAt time.Time, investigationId int64, taskId string, updatedAt time.Time, ) *EventData`
+`func NewEventData(error_ string, toolCallId string, binaryName string, agent AgentRunUpdateAgent, analysisId int64, createdAt time.Time, investigationId int64, taskId string, updatedAt time.Time, approved bool, ) *EventData`
 
 NewEventData instantiates a new EventData object
 This constructor will assign default values to properties that have it defined,
@@ -344,11 +345,6 @@ and a boolean to check if the value has been set.
 
 SetToolCallId sets ToolCallId field to given value.
 
-### HasToolCallId
-
-`func (o *EventData) HasToolCallId() bool`
-
-HasToolCallId returns a boolean if a field has been set.
 
 ### GetToolName
 
@@ -788,6 +784,26 @@ and a boolean to check if the value has been set.
 `func (o *EventData) SetUpdatedAt(v time.Time)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
+
+
+### GetApproved
+
+`func (o *EventData) GetApproved() bool`
+
+GetApproved returns the Approved field if non-nil, zero value otherwise.
+
+### GetApprovedOk
+
+`func (o *EventData) GetApprovedOk() (*bool, bool)`
+
+GetApprovedOk returns a tuple with the Approved field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApproved
+
+`func (o *EventData) SetApproved(v bool)`
+
+SetApproved sets Approved field to given value.
 
 
 

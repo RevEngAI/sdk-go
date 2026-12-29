@@ -19,6 +19,8 @@ var _ MappedNullable = &ExtractedBinary{}
 
 // ExtractedBinary struct for ExtractedBinary
 type ExtractedBinary struct {
+	// Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined.
+	AnalysisRequirements []AnalysisRequirement `json:"analysis_requirements"`
 	// Original filename inside the upload
 	Filename string `json:"filename"`
 	// Content hash of the recovered file
@@ -34,8 +36,9 @@ type _ExtractedBinary ExtractedBinary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewExtractedBinary(filename string, sha256Hash string, size int64) *ExtractedBinary {
+func NewExtractedBinary(analysisRequirements []AnalysisRequirement, filename string, sha256Hash string, size int64) *ExtractedBinary {
 	this := ExtractedBinary{}
+	this.AnalysisRequirements = analysisRequirements
 	this.Filename = filename
 	this.Sha256Hash = sha256Hash
 	this.Size = size
@@ -48,6 +51,32 @@ func NewExtractedBinary(filename string, sha256Hash string, size int64) *Extract
 func NewExtractedBinaryWithDefaults() *ExtractedBinary {
 	this := ExtractedBinary{}
 	return &this
+}
+
+// GetAnalysisRequirements returns the AnalysisRequirements field value
+// If the value is explicit nil, the zero value for []AnalysisRequirement will be returned
+func (o *ExtractedBinary) GetAnalysisRequirements() []AnalysisRequirement {
+	if o == nil {
+		var ret []AnalysisRequirement
+		return ret
+	}
+
+	return o.AnalysisRequirements
+}
+
+// GetAnalysisRequirementsOk returns a tuple with the AnalysisRequirements field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExtractedBinary) GetAnalysisRequirementsOk() ([]AnalysisRequirement, bool) {
+	if o == nil || IsNil(o.AnalysisRequirements) {
+		return nil, false
+	}
+	return o.AnalysisRequirements, true
+}
+
+// SetAnalysisRequirements sets field value
+func (o *ExtractedBinary) SetAnalysisRequirements(v []AnalysisRequirement) {
+	o.AnalysisRequirements = v
 }
 
 // GetFilename returns the Filename field value
@@ -132,6 +161,9 @@ func (o ExtractedBinary) MarshalJSON() ([]byte, error) {
 
 func (o ExtractedBinary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AnalysisRequirements != nil {
+		toSerialize["analysis_requirements"] = o.AnalysisRequirements
+	}
 	toSerialize["filename"] = o.Filename
 	toSerialize["sha_256_hash"] = o.Sha256Hash
 	toSerialize["size"] = o.Size
@@ -148,6 +180,7 @@ func (o *ExtractedBinary) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"analysis_requirements",
 		"filename",
 		"sha_256_hash",
 		"size",
@@ -180,6 +213,7 @@ func (o *ExtractedBinary) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "analysis_requirements")
 		delete(additionalProperties, "filename")
 		delete(additionalProperties, "sha_256_hash")
 		delete(additionalProperties, "size")

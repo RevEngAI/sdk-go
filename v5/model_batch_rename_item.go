@@ -25,6 +25,8 @@ type BatchRenameItem struct {
 	NewMangledName *string `json:"new_mangled_name,omitempty"`
 	// New function name
 	NewName string `json:"new_name"`
+	// ID of the function this name was transferred from. The caller must be able to read it.
+	SourceFunctionId *int64 `json:"source_function_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -129,6 +131,38 @@ func (o *BatchRenameItem) SetNewName(v string) {
 	o.NewName = v
 }
 
+// GetSourceFunctionId returns the SourceFunctionId field value if set, zero value otherwise.
+func (o *BatchRenameItem) GetSourceFunctionId() int64 {
+	if o == nil || IsNil(o.SourceFunctionId) {
+		var ret int64
+		return ret
+	}
+	return *o.SourceFunctionId
+}
+
+// GetSourceFunctionIdOk returns a tuple with the SourceFunctionId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BatchRenameItem) GetSourceFunctionIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.SourceFunctionId) {
+		return nil, false
+	}
+	return o.SourceFunctionId, true
+}
+
+// HasSourceFunctionId returns a boolean if a field has been set.
+func (o *BatchRenameItem) HasSourceFunctionId() bool {
+	if o != nil && !IsNil(o.SourceFunctionId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceFunctionId gets a reference to the given int64 and assigns it to the SourceFunctionId field.
+func (o *BatchRenameItem) SetSourceFunctionId(v int64) {
+	o.SourceFunctionId = &v
+}
+
 func (o BatchRenameItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -144,6 +178,9 @@ func (o BatchRenameItem) ToMap() (map[string]interface{}, error) {
 		toSerialize["new_mangled_name"] = o.NewMangledName
 	}
 	toSerialize["new_name"] = o.NewName
+	if !IsNil(o.SourceFunctionId) {
+		toSerialize["source_function_id"] = o.SourceFunctionId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -191,6 +228,7 @@ func (o *BatchRenameItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "function_id")
 		delete(additionalProperties, "new_mangled_name")
 		delete(additionalProperties, "new_name")
+		delete(additionalProperties, "source_function_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

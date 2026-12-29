@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Kind** | **string** |  | 
 **TaskId** | Pointer to **string** |  | [optional] 
 **UserId** | Pointer to **int64** |  | [optional] 
+**Username** | Pointer to **string** | The username of the user in user_id. Absent when there is no user, or the user no longer exists. | [optional] 
 
 ## Methods
 
@@ -96,6 +97,31 @@ SetUserId sets UserId field to given value.
 `func (o *EventActorBody) HasUserId() bool`
 
 HasUserId returns a boolean if a field has been set.
+
+### GetUsername
+
+`func (o *EventActorBody) GetUsername() string`
+
+GetUsername returns the Username field if non-nil, zero value otherwise.
+
+### GetUsernameOk
+
+`func (o *EventActorBody) GetUsernameOk() (*string, bool)`
+
+GetUsernameOk returns a tuple with the Username field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUsername
+
+`func (o *EventActorBody) SetUsername(v string)`
+
+SetUsername sets Username field to given value.
+
+### HasUsername
+
+`func (o *EventActorBody) HasUsername() bool`
+
+HasUsername returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

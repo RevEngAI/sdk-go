@@ -25,7 +25,7 @@ type GetFunctionMapsOutputBody struct {
 	FunctionMap map[string]int64 `json:"function_map"`
 	// Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.
 	InverseFunctionMap map[string]int64 `json:"inverse_function_map"`
-	// Virtual address (as a string key) to mangled function name. Empty string for a function with no mangled name.
+	// Virtual address (as a string key) to function name: the mangled name, or the function name for a function with no mangled name.
 	NameMap map[string]string `json:"name_map"`
 	AdditionalProperties map[string]interface{}
 }

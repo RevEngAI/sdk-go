@@ -34,6 +34,7 @@ type EventData struct {
 	ToolCallProgressData *ToolCallProgressData
 	ToolCallResultData *ToolCallResultData
 	ToolCallStartData *ToolCallStartData
+	ToolConfirmationAnsweredData *ToolConfirmationAnsweredData
 	ToolConfirmationRequiredData *ToolConfirmationRequiredData
 }
 
@@ -261,6 +262,19 @@ func (dst *EventData) UnmarshalJSON(data []byte) error {
 		dst.ToolCallStartData = nil
 	}
 
+	// try to unmarshal JSON data into ToolConfirmationAnsweredData
+	err = json.Unmarshal(data, &dst.ToolConfirmationAnsweredData);
+	if err == nil {
+		jsonToolConfirmationAnsweredData, _ := json.Marshal(dst.ToolConfirmationAnsweredData)
+		if string(jsonToolConfirmationAnsweredData) == "{}" { // empty struct
+			dst.ToolConfirmationAnsweredData = nil
+		} else {
+			return nil // data stored in dst.ToolConfirmationAnsweredData, return on the first match
+		}
+	} else {
+		dst.ToolConfirmationAnsweredData = nil
+	}
+
 	// try to unmarshal JSON data into ToolConfirmationRequiredData
 	err = json.Unmarshal(data, &dst.ToolConfirmationRequiredData);
 	if err == nil {
@@ -345,6 +359,10 @@ func (src EventData) MarshalJSON() ([]byte, error) {
 
 	if src.ToolCallStartData != nil {
 		return json.Marshal(&src.ToolCallStartData)
+	}
+
+	if src.ToolConfirmationAnsweredData != nil {
+		return json.Marshal(&src.ToolConfirmationAnsweredData)
 	}
 
 	if src.ToolConfirmationRequiredData != nil {

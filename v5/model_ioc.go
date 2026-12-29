@@ -25,7 +25,7 @@ type IOC struct {
 	FunctionId NullableInt64 `json:"function_id"`
 	// Name of the function it was found in. Null when the source does not resolve to one.
 	FunctionName NullableString `json:"function_name"`
-	// Where in the binary it was found, usually a hex address. Null when the agent did not report one.
+	// Where in the binary it was found, usually a hex address. Null when none was recorded.
 	Source NullableString `json:"source"`
 	// Indicator type
 	Type string `json:"type"`
